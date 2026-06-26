@@ -1577,7 +1577,8 @@ button, .cta-button {
   animation: scrollMarquee 60s linear infinite;
 }
 
-.certifications-track:hover {
+.certifications-track:hover,
+.certifications-track:focus-within {
   animation-play-state: paused;
 }
 
