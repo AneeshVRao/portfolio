@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   /* ── Backgrounds ────────────────────────────── */
   --bg-dark:         #0d0d0d;
   --bg-light:        #f5f0eb;
@@ -62,6 +63,7 @@
 /* ── System Prefers Dark Mode ───────────────── */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg-white:      #111111;
     --bg-card:       #1a1a1a;
     --bg-light:      #161616;
@@ -95,6 +97,7 @@
 
 /* ── Explicit Dark Theme Override ───────────── */
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg-white:      #111111;
   --bg-card:       #1a1a1a;
   --bg-light:      #161616;

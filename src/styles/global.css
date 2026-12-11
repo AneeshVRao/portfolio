@@ -196,6 +196,27 @@ button, .cta-button {
   vertical-align: middle;
 }
 
+.navbar-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  z-index: 101;
+  transition: opacity 0.3s ease;
+}
+
+.navbar__logo:focus-visible,
+.navbar__link:focus-visible,
+.navbar__cta:focus-visible,
+.skip-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .navbar__menu {
   display: flex;
   align-items: center;
@@ -1369,7 +1390,8 @@ button, .cta-button {
   }
 }
 
-@media (max-width: 768px) {
+/* nav collapses to the burger below 1024px: the full menu needs ~850px */
+@media (max-width: 1023px) {
   .navbar__burger {
     display: flex;
   }
@@ -1417,7 +1439,9 @@ button, .cta-button {
   .navbar--theme-light .navbar__menu--active .navbar__link {
     color: var(--text-primary);
   }
+}
 
+@media (max-width: 768px) {
   .stats-grid,
   .pain-cards,
   .method-cards,
@@ -1566,7 +1590,7 @@ button, .cta-button {
   display: none;
 }
 
-@media (min-width: 769px) {
+@media (min-width: 1024px) {
   .theme-toggle--mobile {
     display: none;
   }
