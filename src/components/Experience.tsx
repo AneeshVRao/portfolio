@@ -48,7 +48,7 @@ export default function Experience() {
                           <span className="timeline-card__period">{item.period}</span>
                           <span className="timeline-card__badge" style={{
                             background: item.type === 'education' ? 'var(--icon-teal-bg)' : 'var(--accent-light)',
-                            color: item.type === 'education' ? 'var(--icon-teal)' : 'var(--accent)'
+                            color: item.type === 'education' ? 'var(--icon-teal-text)' : 'var(--accent-text)'
                           }}>
                             {item.type === 'education' ? 'Education' : 'Achievement & Work'}
                           </span>

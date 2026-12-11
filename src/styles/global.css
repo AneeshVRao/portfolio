@@ -1067,6 +1067,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
   font-size: 13px;
   font-weight: 600;
   padding: 8px 18px;
@@ -1882,7 +1883,7 @@ button {
 .timeline-card__period {
   font-size: 13px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .timeline-card__badge {
