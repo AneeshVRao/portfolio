@@ -66,20 +66,6 @@ p {
 }
 
 /* Dark Section Heading overrides */
-.dark-section {
-  background: var(--bg-dark);
-  color: var(--text-on-dark);
-}
-.dark-section h1,
-.dark-section h2,
-.dark-section h3,
-.dark-section .section-heading {
-  color: var(--text-on-dark);
-}
-.dark-section p,
-.dark-section .section-sub {
-  color: rgba(245, 240, 235, 0.8);
-}
 
 /* ── Global Components & Helpers ────────────── */
 a {
@@ -87,7 +73,7 @@ a {
   text-decoration: none;
 }
 
-button, .cta-button {
+button {
   cursor: pointer;
   border: none;
   background: none;
@@ -555,12 +541,6 @@ button, .cta-button {
 }
 
 /* ── Pain Points Section ────────────────────── */
-.pain-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 64px;
-  align-items: center;
-}
 
 .pain__checklist-btn {
   display: inline-flex;
@@ -585,93 +565,7 @@ button, .cta-button {
   box-shadow: 0 8px 24px rgba(192, 82, 10, 0.35);
 }
 
-.pain-cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.pain-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  padding: 28px 24px;
-  border-radius: 20px;
-  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
-              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.3s ease;
-}
-
-.pain-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
-  border-color: rgba(192, 82, 10, 0.15);
-}
-
-.pain-card__icon {
-  font-size: 28px;
-  margin-bottom: 16px;
-}
-
-.pain-card__title {
-  font-family: var(--font-body);
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 8px;
-}
-
-.pain-card__sub {
-  font-size: 13px;
-  color: var(--text-secondary);
-  line-height: 1.5;
-}
-
 /* ── Method Section ─────────────────────────── */
-.method-grid-top {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 40px;
-  margin-bottom: 48px;
-}
-
-.method-cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
-}
-
-.method-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.method-card__image {
-  height: 220px;
-  width: 100%;
-  object-fit: cover;
-}
-
-.method-card__body {
-  padding: 28px;
-}
-
-.method-card__num {
-  font-family: var(--font-script);
-  font-size: 26px;
-  color: var(--accent);
-  margin-bottom: 12px;
-}
-
-.method-card__title {
-  font-family: var(--font-body);
-  font-size: 18px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
 
 /* ── Skills Section ─────────────────────────── */
 .skills-cats {
@@ -738,97 +632,6 @@ button, .cta-button {
 }
 
 /* ── Testimonials Section ───────────────────── */
-.testimonials__slider {
-  max-width: 960px;
-  margin: 48px auto 0;
-  position: relative;
-}
-
-.testimonials__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-}
-
-.testimonial-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 32px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.testimonial-card__quote-icon {
-  position: absolute;
-  top: 24px;
-  right: 28px;
-  font-family: var(--font-display);
-  font-size: 64px;
-  color: var(--accent);
-  opacity: 0.15;
-  line-height: 0.8;
-}
-
-.testimonial-card__quote {
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-  font-style: italic;
-  margin-bottom: 24px;
-}
-
-.testimonial-card__author {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.testimonial-card__avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--border-strong);
-}
-
-.testimonial-card__name {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.testimonial-card__role {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.testimonials__nav {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 40px;
-}
-
-.testimonials__nav-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--border-strong);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-primary);
-  background: var(--bg-white);
-}
-
-.testimonials__nav-btn:hover {
-  background: var(--accent);
-  color: #ffffff;
-  border-color: var(--accent);
-}
 
 /* ── FAQ Section ────────────────────────────── */
 .faq-grid {
@@ -1316,27 +1119,9 @@ button, .cta-button {
   box-shadow: 0 6px 18px rgba(192, 82, 10, 0.2);
 }
 
-.projects-reveal {
-  overflow: hidden;
-  transition: max-height 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.5s ease;
-}
-
-.projects-reveal--hidden {
-  max-height: 0;
-  opacity: 0;
-}
-
-.projects-reveal--visible {
-  max-height: 2000px;
-  opacity: 1;
-}
-
 /* ── Responsive Queries ─────────────────────── */
 @media (max-width: 1024px) {
   .about-grid,
-  .pain-grid,
-  .method-grid-top,
   .faq-grid {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -1349,10 +1134,6 @@ button, .cta-button {
   
   .footer-logo {
     display: none;
-  }
-  
-  .testimonials__grid {
-    grid-template-columns: 1fr;
   }
 
   .projects-featured-grid {
@@ -1419,8 +1200,6 @@ button, .cta-button {
 
 @media (max-width: 768px) {
   .stats-grid,
-  .pain-cards,
-  .method-cards,
   .projects-standard-grid {
     grid-template-columns: 1fr;
   }

@@ -71,46 +71,6 @@
   --contrib-level-4: #059669;
 }
 
-/* ── System Prefers Dark Mode ───────────────── */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg-white:      #111111;
-    --bg-card:       #1a1a1a;
-    --bg-light:      #161616;
-    --bg-dark:       #080808;
-    --text-primary:  #f0ece6;
-    --text-secondary:#a09890;
-    --text-muted:    #9b948d;
-    --border:        rgba(255, 255, 255, 0.07);
-    --border-strong: rgba(255, 255, 255, 0.14);
-    --accent:        #e06820;
-    --accent-hover:  #ff853c;
-    --accent-strong:       #c0520a;
-    --accent-strong-hover: #a3440a;
-    --accent-text:         #ef8040;
-    --icon-teal-text:      #3fb39f;
-    --color-oss-text:      #a5b4fc;
-    --accent-light:  rgba(224, 104, 32, 0.14);
-    --color-oss:     #818cf8;
-    --color-oss-bg:  rgba(129, 140, 248, 0.12);
-    --bg-ghost:        rgba(255, 255, 255, 0.04);
-    --bg-ghost-hover:  rgba(255, 255, 255, 0.08);
-    --bg-tag:          rgba(255, 255, 255, 0.05);
-    --border-tag:      rgba(255, 255, 255, 0.03);
-    --bg-image-wrap:   rgba(255, 255, 255, 0.02);
-    --navbar-bg-dark:  rgba(8, 8, 8, 0.85);
-    --navbar-bg-light: rgba(17, 17, 17, 0.88);
-    --navbar-bg-beige: rgba(22, 22, 22, 0.88);
-
-    --contrib-level-0: #161b22;
-    --contrib-level-1: #064e3b;
-    --contrib-level-2: #047857;
-    --contrib-level-3: #10b981;
-    --contrib-level-4: #34d399;
-  }
-}
-
 /* ── Explicit Dark Theme Override ───────────── */
 [data-theme="dark"] {
   color-scheme: dark;
