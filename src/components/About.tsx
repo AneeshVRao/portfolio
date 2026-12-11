@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from 'react'
-import { useInView, motion, AnimatePresence } from 'framer-motion'
+import { useInView, useReducedMotion, motion, AnimatePresence } from 'framer-motion'
 import { aboutData } from '../data/about'
 import FadeUp from './ui/FadeUp'
 import SectionEyebrow from './ui/SectionEyebrow'
@@ -8,11 +8,12 @@ function StatCounter({ target, valueString }: { target: number; valueString: str
   const [count, setCount] = useState(0)
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, margin: '-50px' })
+  const reduceMotion = useReducedMotion()
 
   const suffix = valueString.replace(/[0-9]/g, '')
 
   useEffect(() => {
-    if (!inView) return
+    if (!inView || reduceMotion) return
     const end = target
     const duration = 1200
     const startTime = performance.now()
@@ -37,12 +38,11 @@ function StatCounter({ target, valueString }: { target: number; valueString: str
     return () => {
       if (frameId) cancelAnimationFrame(frameId)
     }
-  }, [inView, target])
+  }, [inView, target, reduceMotion])
 
   return (
     <span ref={ref} className="stat-val">
-      {count}
-      {suffix}
+      {reduceMotion ? valueString : <>{count}{suffix}</>}
     </span>
   )
 }

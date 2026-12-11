@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import heroPhoto from '../assets/images/hero-photo.jpg'
 import { hero } from '../data/hero'
 
@@ -8,9 +8,11 @@ const roles = hero.roles.map((label, i) => ({ num: String(i + 1).padStart(2, '0'
 const phrase = hero.greeting
 
 export default function Hero() {
-  const [typedText, setTypedText] = useState('')
+  const reduceMotion = useReducedMotion()
+  // reduced motion: greeting is final at once, no typewriter
+  const [typedText, setTypedText] = useState(() => (reduceMotion ? phrase : ''))
   const [startTyping, setStartTyping] = useState(false)
-  const [showCursor, setShowCursor] = useState(true)
+  const [showCursor, setShowCursor] = useState(!reduceMotion)
 
   const { scrollY } = useScroll()
   const [isMobile, setIsMobile] = useState(() =>
@@ -45,9 +47,10 @@ export default function Hero() {
 
   useEffect(() => {
     // Delay start of typing until after page load curtain slides up
+    if (reduceMotion) return
     const t = window.setTimeout(() => setStartTyping(true), 1800)
     return () => window.clearTimeout(t)
-  }, [])
+  }, [reduceMotion])
 
   useEffect(() => {
     if (!startTyping) return

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { AnimatePresence } from 'framer-motion'
+import { AnimatePresence, MotionConfig } from 'framer-motion'
 import PageCurtain from './components/PageCurtain'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -14,9 +14,6 @@ import { site } from './data/site'
 
 function App() {
   const [isLoading, setIsLoading] = useState(true)
-
-  const [cursor, setCursor] = useState({ x: -999, y: -999 })
-  const [isOnDark, setIsOnDark] = useState(false)
 
   useEffect(() => {
     let timeoutId: ReturnType<typeof setTimeout> | undefined
@@ -42,45 +39,9 @@ function App() {
     }
   }, [])
 
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      const hero = document.getElementById('hero')
-      const contact = document.getElementById('contact')
-      if (hero) {
-        const rect = hero.getBoundingClientRect()
-        hero.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`)
-        hero.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`)
-      }
-      if (contact) {
-        const rect = contact.getBoundingClientRect()
-        contact.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`)
-        contact.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`)
-      }
-    }
-    window.addEventListener('mousemove', handleMouseMove, { passive: true })
-    return () => window.removeEventListener('mousemove', handleMouseMove)
-  }, [])
-
-  useEffect(() => {
-    const onMove = (e: MouseEvent) => {
-      setCursor({ x: e.clientX, y: e.clientY })
-      const el = document.elementFromPoint(e.clientX, e.clientY)
-      setIsOnDark(!!el?.closest('.dark-section, .hero, .footer-body'))
-    }
-    window.addEventListener('mousemove', onMove)
-    return () => window.removeEventListener('mousemove', onMove)
-  }, [])
-
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <a href="#main" className="skip-link">{site.skipLink}</a>
-      {isOnDark && (
-        <div
-          className="cursor-glow"
-          style={{ left: cursor.x, top: cursor.y }}
-          aria-hidden="true"
-        />
-      )}
       <AnimatePresence mode="wait">
         {isLoading && <PageCurtain />}
       </AnimatePresence>
@@ -95,7 +56,7 @@ function App() {
         <FAQ />
       </main>
       <ContactFooter />
-    </>
+    </MotionConfig>
   )
 }
 

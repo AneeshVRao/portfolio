@@ -112,7 +112,9 @@ button, .cta-button {
   align-items: center;
   border-radius: 16px;
   border: 1px solid transparent;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-property: top, height, border-radius, background-color, border-color, box-shadow, color, backdrop-filter;
+  transition-duration: 0.4s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   color: #ffffff;
   background: transparent;
 }
@@ -176,7 +178,7 @@ button, .cta-button {
   font-weight: 800;
   font-size: 20px;
   letter-spacing: 0.05em;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   align-items: center;
 }
@@ -206,7 +208,7 @@ button, .cta-button {
   position: relative;
   padding: 4px 0;
   opacity: 0.85;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .navbar__link:hover {
@@ -247,7 +249,7 @@ button, .cta-button {
   font-size: 13px;
   border-radius: 999px;
   padding: 8px 20px;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .navbar__cta:hover {
@@ -1934,19 +1936,6 @@ button, .cta-button {
   overflow: hidden;
 }
 
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(192, 82, 10, 0.08),
-    transparent 80%
-  );
-  pointer-events: none;
-  z-index: 2;
-}
-
 .hero-overlay-grain {
   position: absolute;
   inset: 0;
@@ -1954,24 +1943,6 @@ button, .cta-button {
   pointer-events: none;
   z-index: 3;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
-
-/* ── Contact Section Mouse Spotlight Glow ── */
-section#contact {
-  position: relative;
-}
-
-section#contact::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(192, 82, 10, 0.06),
-    transparent 80%
-  );
-  pointer-events: none;
-  z-index: 1;
 }
 
 /* ── Experience Timeline ─────────────────────── */
@@ -2329,27 +2300,6 @@ img {
   }
 }
 
-.cursor-glow {
-  position: fixed;
-  width: 400px;
-  height: 400px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(192, 82, 10, 0.10) 0%,
-    rgba(192, 82, 10, 0.04) 40%,
-    transparent 70%
-  );
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: 0;
-  transition: opacity 0.3s ease;
-}
-
-@media (max-width: 768px) {
-  .cursor-glow { display: none; }
-}
-
 .skip-link {
   position: absolute;
   top: -40px;
@@ -2384,7 +2334,7 @@ img {
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   font-family: var(--font-body);
 }
 
@@ -2417,8 +2367,8 @@ img {
     animation: none;
   }
 
-  .cursor-glow {
-    display: none;
+  .location-pulse {
+    animation: none;
   }
 }
 
