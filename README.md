@@ -32,7 +32,7 @@ Deployed on GitHub Pages with a custom domain.
 - **Projects** — Featured + standard grid with expand/collapse, GitHub redirect card
 - **Experience** — Education and achievement timeline (NIT Warangal + DPS Doha)
 - **FAQ** — Accordion
-- **Contact** — EmailJS form, marquee footer
+- **Contact** — mailto link, marquee footer
 
 ---
 
@@ -60,7 +60,7 @@ Playwright tests verify:
 - About stats
 - Projects expand/collapse (4 → 12 → 4)
 - FAQ accordion
-- Contact form submission
+- Contact email link
 
 ---
 
@@ -71,13 +71,6 @@ GitHub Pages serves at `aneesh.codes`.
 
 ```
 main branch  →  npm run build  →  gh-pages branch  →  aneesh.codes
-```
-
-Environment variables required (add as GitHub Actions secrets):
-```
-VITE_EMAILJS_SERVICE_ID
-VITE_EMAILJS_TEMPLATE_ID
-VITE_EMAILJS_PUBLIC_KEY
 ```
 
 ---

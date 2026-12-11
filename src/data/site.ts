@@ -12,4 +12,19 @@ export const site = {
   ],
   navCta: 'Download résumé',
   themeToggle: { toDark: 'Switch to dark theme', toLight: 'Switch to light theme' },
+  email: { address: 'aneeshvrao2017@gmail.com', href: 'mailto:aneeshvrao2017@gmail.com', cta: 'Email me' },
+  footer: {
+    marquee: 'Contact Me · ',
+    marqueePause: 'Pause scrolling banner',
+    marqueePlay: 'Play scrolling banner',
+    emailTitle: 'Email',
+    phoneTitle: 'Phone',
+    headline: 'Want to build something together?',
+    copyright: 'Aneesh Venkatesha Rao. All Rights Reserved.',
+    social: {
+      linkedin: { href: 'https://www.linkedin.com/in/aneesh-venkatesha-rao/', label: 'LinkedIn Profile (opens in a new tab)' },
+      github: { href: 'https://github.com/AneeshVRao', label: 'GitHub Profile (opens in a new tab)' },
+      email: 'Send Email',
+    },
+  },
 }

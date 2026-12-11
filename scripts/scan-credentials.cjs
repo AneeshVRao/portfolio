@@ -26,8 +26,6 @@ walkDir(path.join(__dirname, '../src'), (filePath) => {
     if (/service_[a-zA-Z0-9]+|template_[a-zA-Z0-9]+|Bearer\s+[a-zA-Z0-9_-]+/.test(line)) {
       const isOk = 
         line.includes('import.meta.env') || 
-        line.includes('service_default') || 
-        line.includes('template_contact') ||
         line.includes('service_id') || 
         line.includes('template_id') || 
         line.includes('template_params');

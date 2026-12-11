@@ -893,8 +893,35 @@ button, .cta-button {
   align-items: center;
 }
 
-.marquee-track:hover .marquee-text {
+.marquee-track:hover .marquee-text,
+.marquee-track.is-paused .marquee-text {
   animation-play-state: paused;
+}
+
+.marquee-banner {
+  position: relative;
+}
+
+.marquee-pause {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--bg-dark);
+  color: var(--text-on-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.marquee-pause:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .marquee-text {
@@ -959,57 +986,6 @@ button, .cta-button {
   font-weight: 700;
   margin-bottom: 24px;
   color: #ffffff;
-}
-
-.footer-form {
-  display: flex;
-  align-items: center;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 4px;
-  max-width: 480px;
-}
-
-.footer-input {
-  flex: 1;
-  background: transparent;
-  border: none;
-  outline: none;
-  padding: 12px 20px;
-  color: #ffffff;
-  font-family: var(--font-body);
-  font-size: 14px;
-}
-
-.footer-input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
-}
-
-.footer-input:focus-visible,
-.footer-submit:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.footer-submit {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  outline: none;
-  cursor: pointer;
-  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.footer-submit:hover {
-  background: var(--accent-hover);
-  transform: scale(1.08);
 }
 
 .footer-bottom {
@@ -1991,15 +1967,6 @@ button, .cta-button {
 }
 
 /* ── Accessibility & Focus Styles ────────────── */
-.footer-form {
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.footer-form:focus-within {
-  border-color: var(--accent) !important;
-  box-shadow: 0 0 0 3px var(--accent-light) !important;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
