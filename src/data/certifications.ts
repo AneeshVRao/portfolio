@@ -16,7 +16,7 @@ export const certifications: Certification[] = [
     title: 'Smart India Hackathon 2025 (National Finalist)',
     issuer: 'Smart India Hackathon',
     date: 'Dec 2025',
-    skills: ['Top 5 Rank', 'Selected from 75K+ Submissions', 'Team Lead'],
+    skills: ['National Finalist', '1,360 finalists of 1.4 lakh+ teams', 'Top 5 in problem statement', 'Team co-lead (web app)'],
     image: 'sih-hackathon.png'
   },
   {

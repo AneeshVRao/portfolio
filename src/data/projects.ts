@@ -4,7 +4,6 @@
 //  To remove: delete the object.
 //  To reorder: drag objects up/down (order = display order).
 //  To edit: change the properties of the objects.
-//  Portfolio is placed as the 10th project.
 // ─────────────────────────────────────────────────────────────
 
 export type ProjectStatus = 'shipped' | 'in-progress' | 'open-source' | 'archived'
@@ -32,7 +31,7 @@ export const projects: Project[] = [
     description: 'An autonomous codebase indexing and semantic search system. It parses source files into AST-aware chunks using tree-sitter, maps internal import dependency graphs, enriches nodes with git metadata, and stores vector embeddings in pgvector. Implements a hybrid lexical-semantic search query pipeline with Cohere reranking for precise developer contextual answers.',
     tags: ['Python', 'tree-sitter', 'pgvector', 'FastAPI', 'Cohere'],
     status: 'shipped',
-    year: 2025,
+    year: 2026,
     liveUrl: 'https://pypi.org/project/contextcraft-py/',
     repoUrl: 'https://github.com/AneeshVRao/ContextCraft',
     image: 'projects/contextcraft.png',
@@ -41,13 +40,12 @@ export const projects: Project[] = [
   {
     id: 'shabdsetu',
     title: 'ShabdSetu',
-    tagline: 'AI-powered language learning platform for Indian languages.',
-    description: "An AI-powered Indic language learning platform built for Indian regional languages. It utilizes AI4Bharat's state-of-the-art IndicTrans2 models for translation, indic-transliteration for automated phonetic scripts, and the Web Speech API for real-time word-level pronunciation feedback. Integrates a gamified achievements engine, custom dashboards, and user-driven dialect contribution pipelines.",
-    tags: ['Next.js', 'FastAPI', 'TypeScript', 'Tailwind CSS', 'Clerk'],
-    status: 'open-source',
-    year: 2026,
+    tagline: 'Gamified language-learning platform for 10 Indian languages.',
+    description: 'A gamified language-learning platform for 10 Indian languages, built on a 3-tier translation fallback (local IndicTrans2, then the Hugging Face API, then Google Translate). It reaches 95%+ accuracy across 800+ curated phrases, with auto-romanization and pronunciation scoring.',
+    tags: ['Next.js', 'FastAPI', 'IndicTrans2', 'Whisper', 'Firebase'],
+    status: 'shipped',
+    year: 2025,
     liveUrl: 'https://shabdsetu.vercel.app',
-    repoUrl: 'https://github.com/AneeshVRao/ShabdSetu',
     image: 'projects/shabdsetu.png',
     featured: true,
   },
@@ -58,7 +56,7 @@ export const projects: Project[] = [
     description: 'A modern VS Code AI copilot supporting dual voice and text interactions in 11 Indian regional languages. Powered by Amazon Bedrock Nova Pro and Amazon Transcribe for highly accurate voice-to-text, it acts as a localized developer companion. Features include syntax highlighting, localized explanations, and one-click code modification insertion.',
     tags: ['TypeScript', 'VS Code Extension', 'AWS Lambda', 'Amazon Bedrock', 'Python'],
     status: 'shipped',
-    year: 2025,
+    year: 2026,
     repoUrl: 'https://github.com/ashb155/dev-saarathi',
     image: 'projects/dev-saarathi.png',
     featured: true,
@@ -71,7 +69,7 @@ export const projects: Project[] = [
     tags: ['Go', 'Load Balancing', 'Networking', 'Reverse Proxy', 'Concurrency'],
     status: 'open-source',
     year: 2025,
-    repoUrl: 'https://github.com/AneeshVRao/nexus-lb',
+    repoUrl: 'https://github.com/AneeshVRao/Nexus',
     image: 'projects/nexus.png',
     featured: true,
   },
@@ -118,11 +116,11 @@ export const projects: Project[] = [
     id: 'prodscrape',
     title: 'ProdScrape',
     tagline: 'Automated web scraper to find suppliers from Indian trade and export portals.',
-    description: 'An automated web scraping pipeline built to extract supplier information from public Indian trade portals. Built with BeautifulSoup and Scrapy, it features request throttling, user-agent rotation to handle rate limits, and automated duplicate removal. It parses raw HTML tables into cleaned CSV/Excel files for supplier analysis.',
-    tags: ['Python', 'BeautifulSoup', 'Scrapy', 'YAML', 'Pandas'],
+    description: 'Searches IndiaMART, the Indian Trade Portal and DGFT for manufacturers and suppliers, removes duplicates, and exports clean supplier lists with contact details to CSV or Excel. New sources are added through YAML configuration.',
+    tags: ['Python', 'BeautifulSoup', 'Requests', 'Pandas', 'YAML'],
     status: 'open-source',
     year: 2025,
-    repoUrl: 'https://github.com/AneeshVRao/product-supplier-scraper',
+    repoUrl: 'https://github.com/AVR-codes/ProdScrape',
     image: 'projects/prodscrape.png',
     featured: false,
   },

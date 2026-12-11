@@ -8,17 +8,17 @@ export const faqs: FAQItem[] = [
   {
     id: 'faq-1',
     q: "What is your primary engineering focus?",
-    a: "I work at the intersection of systems software and web technology. I build high-performance web applications using React, Go, and Python/FastAPI, and design hardware prototypes using Verilog RTL for FPGA simulation."
+    a: "I work where AI systems, backend software and hardware meet. I build web applications with React, Go and Python/FastAPI, and design hardware prototypes in Verilog RTL for FPGA simulation."
   },
   {
     id: 'faq-2',
     q: "Are you open to internships or freelance work?",
-    a: "Yes! I am actively looking for summer engineering internships, research opportunities in hardware/AI systems, and freelance full-stack development projects."
+    a: "Open to AI / backend internships in 2027. I'm also interested in research on hardware/AI systems; email is the fastest way to reach me."
   },
   {
     id: 'faq-3',
     q: "How do you manage development projects alongside college?",
-    a: "I block out coding hours after classes and on weekends, and I rely heavily on automation—testing, linting, and CI/CD pipelines. If a test can check my code for me, I don't have to spend hours manually debugging."
+    a: "Fixed coding blocks after classes and on weekends, and CI (lint, type checks, tests) so mistakes surface before I do."
   },
   {
     id: 'faq-4',
