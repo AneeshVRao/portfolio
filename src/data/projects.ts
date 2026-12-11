@@ -25,6 +25,20 @@ export interface Project {
 export const projects: Project[] = [
   // ── Featured (4 Projects) ──────────────────────────────────
   {
+    id: 'uktam',
+    title: 'Uktam.ai',
+    tagline: 'Offline, on-device speech-to-speech translation for Indian languages.',
+    // TODO(Aneesh): DECISIONS says 8 languages; the uktam-web README lists 6 (Hindi, Kannada, Malayalam, Marathi, Tamil, Telugu). Confirm the count.
+    description: 'Speech-to-speech translation across 8 Indian languages that runs entirely on the phone, so no audio leaves the device. Built on Sherpa-ONNX and llama.cpp with Sarvam Translate; the Android app is live and an iOS port is in progress.',
+    tags: ['Android', 'Sherpa-ONNX', 'llama.cpp', 'Sarvam Translate', 'On-device AI'],
+    status: 'shipped',
+    year: 2026,
+    liveUrl: 'https://play.google.com/store/apps/details?id=ai.uktam',
+    repoUrl: 'https://github.com/Uktam-ai/uktam-web',
+    image: 'projects/uktam.webp',
+    featured: true,
+  },
+  {
     id: 'contextcraft',
     title: 'ContextCraft',
     tagline: 'CLI + API + Web UI that indexes codebases with tree-sitter, pgvector, and Cohere.',
@@ -35,6 +49,17 @@ export const projects: Project[] = [
     liveUrl: 'https://pypi.org/project/contextcraft-py/',
     repoUrl: 'https://github.com/AneeshVRao/ContextCraft',
     image: 'projects/contextcraft.png',
+    featured: true,
+  },
+  {
+    id: 'riskmesh',
+    title: 'RiskMesh',
+    tagline: 'Finds coordinated payment-abuse rings in a transaction graph and hands them to an analyst.',
+    description: 'Built for the Razorpay AI Buildathon (Track 02, AI Risk Manager). It links accounts, devices, IPs, cards and merchants into one graph and scores each connected group on eight signals; the rule-based scorer was benchmarked first, and the XGBoost and GraphSAGE versions tested after it did not beat it on held-out data.',
+    tags: ['Python', 'FastAPI', 'Graph analytics', 'XGBoost', 'React'],
+    status: 'open-source',
+    year: 2026,
+    repoUrl: 'https://github.com/AneeshVRao/RiskMesh',
     featured: true,
   },
   {
@@ -49,6 +74,8 @@ export const projects: Project[] = [
     image: 'projects/shabdsetu.png',
     featured: true,
   },
+
+  // ── Standard ──────────────────────────────────────────────
   {
     id: 'dev-saarathi',
     title: 'Dev-Saarathi',
@@ -59,7 +86,7 @@ export const projects: Project[] = [
     year: 2026,
     repoUrl: 'https://github.com/ashb155/dev-saarathi',
     image: 'projects/dev-saarathi.png',
-    featured: true,
+    featured: false,
   },
   {
     id: 'nexus',
@@ -71,10 +98,32 @@ export const projects: Project[] = [
     year: 2025,
     repoUrl: 'https://github.com/AneeshVRao/Nexus',
     image: 'projects/nexus.png',
-    featured: true,
+    featured: false,
+  },
+  {
+    id: 'stratos',
+    title: 'Stratos',
+    tagline: 'Football tactics explained at your level, in your language.',
+    // TODO(Aneesh): DECISIONS says "IBM AI Builders Challenge" and 6 languages; the fifa-ibm README says IBM "AI Inside the Match" Hackathon and 10 languages. Confirm both.
+    description: 'A team project for the IBM AI Builders Challenge: a D3 match timeline where any card, goal or formation change can be explained by a chat that answers in 6 languages. Runs IBM Granite on watsonx.ai with Docling, ChromaDB and Langflow.',
+    tags: ['IBM Granite', 'watsonx.ai', 'Docling', 'ChromaDB', 'Langflow'],
+    status: 'open-source',
+    year: 2026,
+    repoUrl: 'https://github.com/ashb155/fifa-ibm',
+    featured: false,
+  },
+  {
+    id: 'mixxx-tap-tempo',
+    title: 'Mixxx tap-tempo study',
+    tagline: 'How accurately do tap-tempo estimators recover the BPM?',
+    description: 'A simulation plus recorded tapping data comparing BPM estimators for Mixxx issue #10010, proposed on the Mixxx issue tracker. On real taps the differences were modest: pooled RMS error of 1.91 to 2.20 BPM across 6 sessions by 2 tappers.',
+    tags: ['Python', 'NumPy', 'Matplotlib', 'Simulation', 'Statistics'],
+    status: 'open-source',
+    year: 2026,
+    repoUrl: 'https://github.com/AneeshVRao/mixxx-tap-tempo-sim',
+    featured: false,
   },
 
-  // ── Standard (7 Projects) ──────────────────────────────────
   {
     id: 'humanify',
     title: 'Humanify',

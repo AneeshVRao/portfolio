@@ -75,7 +75,8 @@ test('banned copy', () => {
 })
 
 test('no emoji in data', () => {
-  const hits = walk('src/data').filter(f => /\p{Extended_Pictographic}/u.test(read(f)))
+  // U+2197 (↗) is a text arrow used in link labels, not an emoji
+  const hits = walk('src/data').filter(f => /(?!\u2197)\p{Extended_Pictographic}/u.test(read(f)))
   assert.deepEqual(hits, [])
 })
 

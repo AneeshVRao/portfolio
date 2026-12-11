@@ -56,6 +56,8 @@ export default function ProjectCard({ project, variant, onClick }: Props) {
         </div>
         <h3 className="project-card__title">{project.title}</h3>
         <p className="project-card__tagline">{project.tagline}</p>
+        {/* featured card without a screenshot shows its description instead of an empty band */}
+        {variant === 'featured' && !project.image && <p className="project-card__desc">{project.description}</p>}
         <div className="project-card__tags">
           {project.tags.map(t => <span key={t} className="project-tag">{t}</span>)}
         </div>
