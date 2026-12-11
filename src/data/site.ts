@@ -13,6 +13,8 @@ export const site = {
   ],
   navCta: 'Download résumé',
   themeToggle: { toDark: 'Switch to dark theme', toLight: 'Switch to light theme' },
+  phone: { display: '+91 9611476544', href: 'tel:+919611476544', reveal: 'Reveal Phone Number' },
+  menu: 'Menu',
   email: { address: 'aneeshvrao2017@gmail.com', href: 'mailto:aneeshvrao2017@gmail.com', cta: 'Email me' },
   footer: {
     marquee: 'Contact Me · ',

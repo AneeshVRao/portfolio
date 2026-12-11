@@ -48,7 +48,7 @@ export default function ContactFooter() {
               <div className="footer-col__title">{footer.phoneTitle}</div>
               <div className="footer-col__value">
                 {showPhone ? (
-                  <a href="tel:+919611476544">+91 9611476544</a>
+                  <a href={site.phone.href}>{site.phone.display}</a>
                 ) : (
                   <button 
                     onClick={() => setShowPhone(true)}
@@ -63,9 +63,8 @@ export default function ContactFooter() {
                       padding: 0,
                       textAlign: 'left'
                     }}
-                    aria-label="Reveal phone number"
                   >
-                    Reveal Phone Number
+                    {site.phone.reveal}
                   </button>
                 )}
               </div>
@@ -73,7 +72,7 @@ export default function ContactFooter() {
 
             {/* Column 2: Empty or monogram logo */}
             <div className="footer-logo" aria-hidden="true">
-              AVR
+              {site.monogram}
             </div>
 
             {/* Column 3: CTA */}

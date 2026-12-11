@@ -112,7 +112,7 @@ export default function Navbar() {
               variants={{ rest: { letterSpacing: '0.05em' }, hover: { letterSpacing: '0.18em' } }}
               transition={{ type: 'spring', stiffness: 300, damping: 20 }}
             >
-              AVR
+              {site.monogram}
             </motion.span>
             <motion.span
               className="navbar__logo-dot"
@@ -135,7 +135,7 @@ export default function Navbar() {
             <button
               className="navbar__burger"
               onClick={() => setMenuActive(!menuActive)}
-              aria-label="Menu"
+              aria-label={site.menu}
               aria-expanded={menuActive}
               aria-controls="nav-menu"
               style={{ margin: 0 }}

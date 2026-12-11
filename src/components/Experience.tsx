@@ -1,20 +1,18 @@
 import { Briefcase, GraduationCap, Rocket, School } from 'lucide-react'
-import { experienceData } from '../data/experience'
-
-const ICONS = { 'graduation-cap': GraduationCap, briefcase: Briefcase, school: School, rocket: Rocket }
+import { experienceData, experienceSection } from '../data/experience'
 import FadeUp from './ui/FadeUp'
 import SectionEyebrow from './ui/SectionEyebrow'
+
+const ICONS = { 'graduation-cap': GraduationCap, briefcase: Briefcase, school: School, rocket: Rocket }
 
 export default function Experience() {
   return (
     <section id="experience" aria-label="Education and experience" style={{ background: 'var(--bg-light)', padding: '80px 0', overflow: 'hidden' }}>
       <div className="container">
         <FadeUp>
-          <SectionEyebrow>Journey</SectionEyebrow>
-          <h2 className="section-heading">Experience & Timeline</h2>
-          <p className="section-sub">
-            A chronological summary of my academic milestones, independent engineering work, and leadership credentials.
-          </p>
+          <SectionEyebrow>{experienceSection.eyebrow}</SectionEyebrow>
+          <h2 className="section-heading">{experienceSection.heading}</h2>
+          <p className="section-sub">{experienceSection.sub}</p>
         </FadeUp>
 
         <div className="timeline-container">
@@ -50,7 +48,7 @@ export default function Experience() {
                             background: item.type === 'education' ? 'var(--icon-teal-bg)' : 'var(--accent-light)',
                             color: item.type === 'education' ? 'var(--icon-teal-text)' : 'var(--accent-text)'
                           }}>
-                            {item.type === 'education' ? 'Education' : 'Achievement & Work'}
+                            {item.type === 'education' ? experienceSection.badges.education : experienceSection.badges.work}
                           </span>
                         </div>
                         <h3 className="timeline-card__title">{item.title}</h3>
@@ -69,7 +67,7 @@ export default function Experience() {
                           <div className="timeline-card__links">
                             {item.links.map(link => (
                               <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="project-btn project-btn--ghost">
-                                {link.label} ↗
+                                {link.label} ↗<span className="sr-only">{experienceSection.newTab}</span>
                               </a>
                             ))}
                           </div>

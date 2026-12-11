@@ -17,6 +17,14 @@ export interface TimelineItem {
   links?: TimelineLink[]
 }
 
+export const experienceSection = {
+  eyebrow: 'Journey',
+  heading: 'Experience & Timeline',
+  sub: 'A chronological summary of my academic milestones, independent engineering work, and leadership credentials.',
+  badges: { education: 'Education', work: 'Achievement & Work' },
+  newTab: ' (opens in a new tab)',
+}
+
 export const experienceData: TimelineItem[] = [
   {
     id: 'uktam-cofounder',
