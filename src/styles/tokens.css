@@ -10,6 +10,17 @@
   --accent:          #c0520a;
   --accent-hover:    #a3440a;
   --accent-light:    rgba(192, 82, 10, 0.12);
+  /* fills behind white text, AA in both themes */
+  --accent-strong:       #c0520a;
+  --accent-strong-hover: #a3440a;
+  --on-accent:           #ffffff;
+  /* accent-coloured text on --accent-light tints */
+  --accent-text:         #a3440a;
+  /* accent on always-dark surfaces (hero) */
+  --accent-on-dark:      #e06820;
+  --icon-teal-text:      #136155;
+  --color-oss-text:      #4f46e5;
+  --text-on-dark-muted:  rgba(245, 240, 235, 0.72);
 
   /* ── Text ───────────────────────────────────── */
   --text-primary:    #1a1a1a;
@@ -75,6 +86,11 @@
     --border-strong: rgba(255, 255, 255, 0.14);
     --accent:        #e06820;
     --accent-hover:  #ff853c;
+    --accent-strong:       #c0520a;
+    --accent-strong-hover: #a3440a;
+    --accent-text:         #ef8040;
+    --icon-teal-text:      #3fb39f;
+    --color-oss-text:      #a5b4fc;
     --accent-light:  rgba(224, 104, 32, 0.14);
     --color-oss:     #818cf8;
     --color-oss-bg:  rgba(129, 140, 248, 0.12);
@@ -109,6 +125,11 @@
   --border-strong: rgba(255, 255, 255, 0.14);
   --accent:        #e06820;
   --accent-hover:  #ff853c;
+  --accent-strong:       #c0520a;
+  --accent-strong-hover: #a3440a;
+  --accent-text:         #ef8040;
+  --icon-teal-text:      #3fb39f;
+  --color-oss-text:      #a5b4fc;
   --accent-light:  rgba(224, 104, 32, 0.14);
   --color-oss:     #818cf8;
   --color-oss-bg:  rgba(129, 140, 248, 0.12);

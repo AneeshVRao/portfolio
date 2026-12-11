@@ -130,7 +130,7 @@ export default function ContactFooter() {
             </FadeUp>
 
             {/* Column 2: Empty or monogram logo */}
-            <div className="footer-logo">
+            <div className="footer-logo" aria-hidden="true">
               AVR
             </div>
 

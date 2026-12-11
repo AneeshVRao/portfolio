@@ -243,7 +243,7 @@ export default function About() {
                 </div>
                 <div className="stat-label" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
                   <span>{aboutData.githubCard.label}</span>
-                  <span style={{ 
+                  <span aria-hidden="true" style={{ 
                     fontSize: '10px', 
                     color: 'var(--accent)', 
                     transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)',

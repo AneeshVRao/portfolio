@@ -23,9 +23,9 @@ export interface Project {
 }
 
 export const STATUS_LABELS: Record<ProjectStatus, { label: string; color: string; bg: string }> = {
-  'shipped':     { label: 'Shipped',     color: 'var(--icon-teal)',  bg: 'var(--icon-teal-bg)' },
+  'shipped':     { label: 'Shipped',     color: 'var(--icon-teal-text)',  bg: 'var(--icon-teal-bg)' },
   'in-progress': { label: 'In Progress', color: 'var(--accent)',     bg: 'var(--accent-light)' },
-  'open-source': { label: 'Open Source', color: 'var(--color-oss)',  bg: 'var(--color-oss-bg)' },
+  'open-source': { label: 'Open Source', color: 'var(--color-oss-text)',  bg: 'var(--color-oss-bg)' },
   'archived':    { label: 'Archived',    color: 'var(--text-muted)', bg: 'var(--bg-tag)' },
 }
 
