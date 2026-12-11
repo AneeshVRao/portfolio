@@ -8,7 +8,6 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "prepare": "node -e \"if (!process.env.CI && require('fs').existsSync('./scripts/setup-hooks.cjs')) require('./scripts/setup-hooks.cjs')\"",
     "test": "node --test tests/data.test.ts",
     "test:links": "node --test tests/links.test.ts"
   },
@@ -28,7 +27,6 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
-    "playwright": "^1.60.0",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.59.2",
     "vite": "^8.0.12"
