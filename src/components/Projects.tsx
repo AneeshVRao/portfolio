@@ -205,6 +205,7 @@ export default function Projects() {
                     width={800}
                     height={450}
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
               )}

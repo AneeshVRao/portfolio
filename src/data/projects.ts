@@ -72,7 +72,7 @@ export const projects: Project[] = [
     year: 2026,
     liveUrl: 'https://pypi.org/project/contextcraft-py/',
     repoUrl: 'https://github.com/AneeshVRao/ContextCraft',
-    image: 'projects/contextcraft.png',
+    image: 'projects/contextcraft.webp',
     featured: true,
   },
   {
@@ -95,7 +95,7 @@ export const projects: Project[] = [
     status: 'shipped',
     year: 2025,
     liveUrl: 'https://shabdsetu.vercel.app',
-    image: 'projects/shabdsetu.png',
+    image: 'projects/shabdsetu.webp',
     featured: true,
   },
 
@@ -109,7 +109,7 @@ export const projects: Project[] = [
     status: 'shipped',
     year: 2026,
     repoUrl: 'https://github.com/ashb155/dev-saarathi',
-    image: 'projects/dev-saarathi.png',
+    image: 'projects/dev-saarathi.webp',
     featured: false,
   },
   {
@@ -121,7 +121,7 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2025,
     repoUrl: 'https://github.com/AneeshVRao/Nexus',
-    image: 'projects/nexus.png',
+    image: 'projects/nexus.webp',
     featured: false,
   },
   {
@@ -158,7 +158,7 @@ export const projects: Project[] = [
     year: 2025,
     liveUrl: 'https://humanify-kohl.vercel.app',
     repoUrl: 'https://github.com/AneeshVRao/Humanify',
-    image: 'projects/humanify.png',
+    image: 'projects/humanify.webp',
     featured: false,
   },
   {
@@ -170,7 +170,7 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2024,
     repoUrl: 'https://github.com/AneeshVRao/BayesianIMC-Core',
-    image: 'projects/bayesianimc-core.png',
+    image: 'projects/bayesianimc-core.webp',
     featured: false,
   },
   {
@@ -182,7 +182,7 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2025,
     repoUrl: 'https://github.com/AneeshVRao/Chrono',
-    image: 'projects/chrono.png',
+    image: 'projects/chrono.webp',
     featured: false,
   },
   {
@@ -194,7 +194,7 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2025,
     repoUrl: 'https://github.com/AVR-codes/ProdScrape',
-    image: 'projects/prodscrape.png',
+    image: 'projects/prodscrape.webp',
     featured: false,
   },
   {
@@ -206,7 +206,7 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2025,
     repoUrl: 'https://github.com/AneeshVRao/Glyph',
-    image: 'projects/glyph.png',
+    image: 'projects/glyph.webp',
     featured: false,
   },
   {
@@ -218,7 +218,7 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2026,
     repoUrl: 'https://github.com/AneeshVRao/portfolio',
-    image: 'projects/portfolio.png',
+    image: 'projects/portfolio.webp',
     featured: false,
   },
   {
@@ -230,7 +230,7 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2026,
     repoUrl: 'https://github.com/akulasahasra75/FPGA--Brain-Tumor-Segmentation',
-    image: 'projects/fpga-brain-tumor-segmentation.png',
+    image: 'projects/fpga-brain-tumor-segmentation.webp',
     featured: false,
   }
 ]

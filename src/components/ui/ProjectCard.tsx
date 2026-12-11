@@ -21,6 +21,7 @@ export default function ProjectCard({ project, variant, onClick }: Props) {
             src={getImageUrl(project.image)} 
             alt={project.title} 
             loading="lazy"
+            decoding="async"
             width={600}
             height={338}
           />

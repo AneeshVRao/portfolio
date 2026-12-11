@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import heroPhoto from '../assets/images/hero-photo.jpg'
+import heroPhoto from '../assets/images/hero-photo.webp'
 import { hero } from '../data/hero'
 
 const roles = hero.roles.map((label, i) => ({ num: String(i + 1).padStart(2, '0'), label, active: i === 0 }))

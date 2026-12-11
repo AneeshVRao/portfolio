@@ -73,6 +73,7 @@ function CertCard({ c, award = false }: { c: Certification; award?: boolean }) {
           alt={c.title} 
           className="cert-card__image"
           loading="lazy"
+          decoding="async"
           width={220}
           height={110}
         />
