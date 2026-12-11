@@ -58,7 +58,7 @@ export default function Projects() {
         </FadeUp>
 
         {/* Project Technology Filter Bar */}
-        <div className="project-filters" role="group" aria-label="Filter projects by technology">
+        <div className="project-filters" role="group" aria-label={projectsSection.filterLabel}>
           {allTags.map(tag => (
             <button
               key={tag}
@@ -192,7 +192,7 @@ export default function Projects() {
               <button
                 className="project-modal__close-btn"
                 onClick={() => setSelectedProject(null)}
-                aria-label="Close modal"
+                aria-label={projectsSection.closeModal}
               >
                 <X size={18} />
               </button>
@@ -252,7 +252,7 @@ export default function Projects() {
                       className="project-btn project-btn--ghost"
                       aria-label={`View ${selectedProject.title} source code on GitHub (opens in a new tab)`}
                     >
-                      <GithubIcon size={14} /> Source Code
+                      <GithubIcon size={14} /> {projectsSection.sourceCode}
                     </a>
                   )}
                 </div>

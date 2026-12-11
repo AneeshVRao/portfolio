@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { site } from '../data/site'
 
 export default function PageCurtain() {
   return (
@@ -42,7 +43,7 @@ export default function PageCurtain() {
             textShadow: '0 4px 20px rgba(192, 82, 10, 0.3)',
           }}
         >
-          AVR
+          {site.monogram}
         </motion.div>
 
         {/* Loading progress indicator */}

@@ -108,7 +108,7 @@ function GithubContributions({
       <div className="github-contrib-header">
         <h4 className="github-contrib-title">{aboutData.githubCard.panelTitle}</h4>
         <span className="github-contrib-count">
-          {loading ? 'Fetching...' : aboutData.githubCard.panelCaption.replace('{n}', formatContributions(totalContributions))}
+          {loading ? aboutData.githubCard.loadingShort : aboutData.githubCard.panelCaption.replace('{n}', formatContributions(totalContributions))}
         </span>
       </div>
 
@@ -116,7 +116,7 @@ function GithubContributions({
         {loading ? (
           <div className="github-contrib-loading">
             <div className="github-contrib-spinner"></div>
-            <span>Syncing activity with GitHub...</span>
+            <span>{aboutData.githubCard.loadingGrid}</span>
           </div>
         ) : (
           <div className="github-contrib-grid">
@@ -134,13 +134,13 @@ function GithubContributions({
       {!loading && (
         <div className="github-contrib-footer">
           <div className="github-contrib-legend">
-            <span>Less</span>
+            <span>{aboutData.githubCard.legendLess}</span>
             <div className="contrib-cell contrib-level-0" />
             <div className="contrib-cell contrib-level-1" />
             <div className="contrib-cell contrib-level-2" />
             <div className="contrib-cell contrib-level-3" />
             <div className="contrib-cell contrib-level-4" />
-            <span>More</span>
+            <span>{aboutData.githubCard.legendMore}</span>
           </div>
         </div>
       )}
@@ -160,7 +160,7 @@ export default function About() {
 
   useEffect(() => {
     const controller = new AbortController()
-    fetch('https://github-contributions-api.jogruber.de/v4/AneeshVRao', { signal: controller.signal })
+    fetch(`https://github-contributions-api.jogruber.de/v4/${aboutData.githubCard.user}`, { signal: controller.signal })
       .then(res => {
         if (!res.ok) throw new Error('API response error')
         return res.json()
@@ -191,7 +191,7 @@ export default function About() {
           {/* Left Column: Headline copy */}
           <FadeUp>
             <SectionEyebrow>{aboutData.eyebrow}</SectionEyebrow>
-            <h2 id="about-heading" className="sr-only">About Me</h2>
+            <h2 id="about-heading" className="sr-only">{aboutData.heading}</h2>
             <h3 className="about__headline">
               {aboutData.headline.map((part, index) => (
                 part.bold ? (
@@ -230,11 +230,11 @@ export default function About() {
                 }}
                 aria-expanded={isExpanded}
                 aria-controls="github-contributions-panel"
-                aria-label="Toggle GitHub Contributions details"
+                aria-label={aboutData.githubCard.toggleLabel}
               >
                 <div className="stat-val" style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
                   {loading ? (
-                    <span style={{ fontSize: '28px', color: 'var(--text-secondary)' }}>Syncing...</span>
+                    <span style={{ fontSize: '28px', color: 'var(--text-secondary)' }}>{aboutData.githubCard.loading}</span>
                   ) : error || totalContributions === null ? (
                     <span>{formatContributions(null)}</span>
                   ) : (

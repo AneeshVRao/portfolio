@@ -1,4 +1,4 @@
-import { skills, categories } from '../data/skills'
+import { skills, categories, skillsSection } from '../data/skills'
 import SkillPill from './ui/SkillPill'
 import FadeUp from './ui/FadeUp'
 import SectionEyebrow from './ui/SectionEyebrow'
@@ -8,9 +8,9 @@ export default function TechnicalToolkit() {
     <section id="skills" aria-label="Technical skills" style={{ background: 'var(--bg-white)', padding: '80px 0' }}>
       <div className="container">
         <FadeUp>
-          <SectionEyebrow>Skills</SectionEyebrow>
-          <h2 className="section-heading">Technical Toolkit</h2>
-          <p className="section-sub">A curated selection of frameworks, languages, and tools I build with.</p>
+          <SectionEyebrow>{skillsSection.eyebrow}</SectionEyebrow>
+          <h2 className="section-heading">{skillsSection.heading}</h2>
+          <p className="section-sub">{skillsSection.sub}</p>
         </FadeUp>
 
         <div className="skills-cats">

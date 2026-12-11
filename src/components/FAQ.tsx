@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Plus } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { faqs } from '../data/faqs'
+import { faqs, faqSection } from '../data/faqs'
+import { site } from '../data/site'
 import FadeUp from './ui/FadeUp'
 import SectionEyebrow from './ui/SectionEyebrow'
 
@@ -18,18 +19,18 @@ export default function FAQ() {
         <div className="faq-grid">
           {/* Left Column: Heading + Call to Action */}
           <FadeUp>
-            <SectionEyebrow>FAQ</SectionEyebrow>
-            <h2 className="section-heading">Frequently Asked Questions</h2>
+            <SectionEyebrow>{faqSection.eyebrow}</SectionEyebrow>
+            <h2 className="section-heading">{faqSection.heading}</h2>
             <p className="section-sub" style={{ marginBottom: 32 }}>
-              Have questions about my technical background, development workflows, or availability? Let's clear them up. If your question isn't answered here, feel free to drop me an email directly.
+              {faqSection.sub}
             </p>
             <motion.a 
               whileTap={{ scale: 0.97 }}
-              href="mailto:aneeshvrao2017@gmail.com" 
+              href={site.email.href} 
               className="pain__checklist-btn"
               style={{ display: 'inline-flex', marginTop: 0 }}
             >
-              Ask a Question
+              {faqSection.cta}
             </motion.a>
           </FadeUp>
 

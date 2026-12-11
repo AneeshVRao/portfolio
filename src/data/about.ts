@@ -13,11 +13,17 @@ export interface AboutData {
   eyebrow: string
   headline: AboutHeadlinePart[]
   stats: AboutStat[]
-  githubCard: { label: string; panelTitle: string; panelCaption: string }
+  heading: string
+  githubCard: {
+    label: string; panelTitle: string; panelCaption: string
+    user: string; loading: string; loadingShort: string; loadingGrid: string
+    toggleLabel: string; legendLess: string; legendMore: string
+  }
 }
 
 export const aboutData: AboutData = {
   eyebrow: 'About',
+  heading: 'About Me',
   headline: [
     { text: "I'm an " },
     { text: "ECE student at NIT Warangal", bold: true },
@@ -35,5 +41,12 @@ export const aboutData: AboutData = {
     label: 'GitHub contributions',
     panelTitle: 'Contributions',
     panelCaption: '{n} contributions since first activity',
+    user: 'AneeshVRao',
+    loading: 'Syncing...',
+    loadingShort: 'Fetching...',
+    loadingGrid: 'Syncing activity with GitHub...',
+    toggleLabel: 'Toggle GitHub Contributions details',
+    legendLess: 'Less',
+    legendMore: 'More',
   },
 }

@@ -34,6 +34,9 @@ export const projectsSection = {
   heading: "Things I've Built",
   sub: 'A selection of real products, tools, and experiments.',
   hint: 'Tap or click a card for details',
+  filterLabel: 'Filter projects by technology',
+  closeModal: 'Close modal',
+  sourceCode: 'Source Code',
   moreButton: 'More Projects',
   lessButton: 'Show Less',
   // tags shown as filters even when only one project uses them (tags used by 2+ projects are always shown)

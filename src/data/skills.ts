@@ -87,3 +87,9 @@ export const categories = [
   'Frontend & Design',
   'Hardware & Systems',
 ] as const
+
+export const skillsSection = {
+  eyebrow: 'Skills',
+  heading: 'Technical Toolkit',
+  sub: 'A curated selection of frameworks, languages, and tools I build with.',
+}

@@ -48,6 +48,18 @@ p {
   color: var(--text-secondary);
 }
 
+.section-eyebrow {
+  display: inline-block;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  margin-bottom: 20px;
+}
+
 .section-heading {
   font-size: clamp(32px, 5vw, 52px);
   font-weight: 900;

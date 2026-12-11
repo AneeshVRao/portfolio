@@ -26,3 +26,10 @@ export const faqs: FAQItem[] = [
     a: "For web systems, I prefer Vite + React + TypeScript on the frontend, and Go or FastAPI on the backend. For hardware-level projects, I write synthesizable Verilog and run simulation testbenches."
   }
 ]
+
+export const faqSection = {
+  eyebrow: 'FAQ',
+  heading: 'Frequently Asked Questions',
+  sub: "Have questions about my technical background, development workflows, or availability? Let's clear them up. If your question isn't answered here, feel free to drop me an email directly.",
+  cta: 'Ask a Question',
+}

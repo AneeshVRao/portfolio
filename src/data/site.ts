@@ -1,6 +1,7 @@
 // Site-wide chrome copy (skip link, nav, footer).
 export const site = {
   skipLink: 'Skip to main content',
+  monogram: 'AVR',
   nav: [
     { id: 'about', label: 'About' },
     { id: 'skills', label: 'Toolkit' },
