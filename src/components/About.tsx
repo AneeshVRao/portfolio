@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react'
+import { formatContributions } from '../utils/format'
 import { useInView, useReducedMotion, motion, AnimatePresence } from 'framer-motion'
 import { aboutData } from '../data/about'
 import FadeUp from './ui/FadeUp'
@@ -10,7 +11,7 @@ function StatCounter({ target, valueString }: { target: number; valueString: str
   const inView = useInView(ref, { once: true, margin: '-50px' })
   const reduceMotion = useReducedMotion()
 
-  const suffix = valueString.replace(/[0-9]/g, '')
+  const suffix = valueString.replace(/[0-9,]/g, '')
 
   useEffect(() => {
     if (!inView || reduceMotion) return
@@ -42,7 +43,7 @@ function StatCounter({ target, valueString }: { target: number; valueString: str
 
   return (
     <span ref={ref} className="stat-val">
-      {reduceMotion ? valueString : <>{count}{suffix}</>}
+      {reduceMotion ? valueString : <>{count.toLocaleString('en-US')}{suffix}</>}
     </span>
   )
 }
@@ -89,7 +90,7 @@ function GithubContributions({
   error,
 }: {
   data: GithubContributionsResponse | null
-  totalContributions: number
+  totalContributions: number | null
   loading: boolean
   error: boolean
 }) {
@@ -105,9 +106,9 @@ function GithubContributions({
   return (
     <div className="github-contrib-card">
       <div className="github-contrib-header">
-        <h4 className="github-contrib-title">Open Source Activity</h4>
+        <h4 className="github-contrib-title">{aboutData.githubCard.panelTitle}</h4>
         <span className="github-contrib-count">
-          {loading ? 'Fetching...' : `${totalContributions} contributions since first activity`}
+          {loading ? 'Fetching...' : aboutData.githubCard.panelCaption.replace('{n}', formatContributions(totalContributions))}
         </span>
       </div>
 
@@ -155,7 +156,7 @@ export default function About() {
 
   const totalContributions = contribData?.total
     ? Object.values(contribData.total).reduce((sum, val) => sum + val, 0)
-    : 500
+    : null
 
   useEffect(() => {
     const controller = new AbortController()
@@ -234,14 +235,14 @@ export default function About() {
                 <div className="stat-val" style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
                   {loading ? (
                     <span style={{ fontSize: '28px', color: 'var(--text-secondary)' }}>Syncing...</span>
-                  ) : error ? (
-                    <span>500+</span>
+                  ) : error || totalContributions === null ? (
+                    <span>{formatContributions(null)}</span>
                   ) : (
-                    <StatCounter target={totalContributions} valueString={`${totalContributions}+`} />
+                    <StatCounter target={totalContributions} valueString={formatContributions(totalContributions)} />
                   )}
                 </div>
                 <div className="stat-label" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-                  <span>GitHub Activity</span>
+                  <span>{aboutData.githubCard.label}</span>
                   <span style={{ 
                     fontSize: '10px', 
                     color: 'var(--accent)', 
@@ -258,10 +259,11 @@ export default function About() {
         </div>
 
         {/* Collapsible GitHub Contribution Chart below About Grid */}
+        {/* wrapper stays mounted so aria-controls always resolves */}
+        <div id="github-contributions-panel">
         <AnimatePresence initial={false}>
           {isExpanded && (
             <motion.div
-              id="github-contributions-panel"
               initial={{ height: 0, opacity: 0, marginTop: 0 }}
               animate={{ height: 'auto', opacity: 1, marginTop: 48 }}
               exit={{ height: 0, opacity: 0, marginTop: 0 }}
@@ -272,6 +274,7 @@ export default function About() {
             </motion.div>
           )}
         </AnimatePresence>
+        </div>
       </div>
     </section>
   )

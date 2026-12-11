@@ -13,6 +13,7 @@ export interface AboutData {
   eyebrow: string
   headline: AboutHeadlinePart[]
   stats: AboutStat[]
+  githubCard: { label: string; panelTitle: string; panelCaption: string }
 }
 
 export const aboutData: AboutData = {
@@ -29,4 +30,10 @@ export const aboutData: AboutData = {
     { value: '13',   numericValue: 13,  label: 'Certifications Earned'  },
     { value: '4+',   numericValue: 4,   label: 'Years of Consistent Coding' },
   ],
+  // All three describe the API's all-time total; {n} is replaced with the number
+  githubCard: {
+    label: 'GitHub contributions',
+    panelTitle: 'Contributions',
+    panelCaption: '{n} contributions since first activity',
+  },
 }
