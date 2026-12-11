@@ -1,0 +1,16 @@
+
+== C:/Users/ankit/AppData/Local/Temp/claude/s/648590477820/scratchpad/taste/data-copy.md  (1502 words)  1 FAIL, 2 WARN
+  FAIL copy-slop-word       old slop words (state-of-the-art)
+       - "state-of-the-art" in: It utilizes AI4Bharat's state-of-the-art IndicTrans2 models for translation, indic-t...
+       fix: replace each word with the fact it stands in for: the step count, the figure, the material, the place (a word in the client's own name is not counted when the logo, the title before its ":" or og:site_name writes the name)
+  WARN copy-em-dash         4 em dashes in the body (budget 2)
+       fix: use a comma, a colon, parentheses or a full stop where each is natural
+  WARN copy-exclaim         1 line with an exclamation mark
+       - Yes! I am actively looking for summer engineering internships, research opportunities in hardware/AI system...
+       fix: end on a full stop: copy.md bans exclamation marks
+  INFO copy-triads          5 lists of three (about one in 300 words)
+       - Empathize, Define, and Ideate
+       - Python, Go, and Verilog
+       - and Supabase, it integrates Gemini and Claude
+       - Powered by React, TypeScript, and Dexie
+  INFO copy-rhythm          65 sentences, mean 16.9 words, spread 18.1, 2% of 4 words or fewer

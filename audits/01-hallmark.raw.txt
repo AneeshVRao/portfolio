@@ -1,0 +1,222 @@
+src\styles\global.css
+  FAIL 6a :261 hero sized in vh: height: 100vh on .hero | fix: dvh or svh
+  FAIL 6a :288 hero sized in vh: height: 85vh on .hero-photo
+  FAIL 7a :116 pure #fff: color: #ffffff (.navbar) | fix: Tint the base toward the anchor hue
+  FAIL 7a :132 pure #fff: color: #ffffff (.navbar--theme-dark)
+  FAIL 7a :135 pure #fff: color: #ffffff (.navbar--theme-dark .navbar__logo)
+  FAIL 7a :138 pure #fff: color: #ffffff (.navbar--theme-dark .navbar__link)
+  FAIL 7a :245 pure #fff: color: #ffffff (.navbar__cta)
+  FAIL 7a :386 pure #fff: color: #fff (.role-line)
+  FAIL 7a :503 pure #fff: color: #ffffff (.pain__checklist-btn)
+  FAIL 7a :669 pure #fff: color: #ffffff (.skill-pill--featured:hover)
+  FAIL 7a :762 pure #fff: color: #ffffff (.testimonials__nav-btn:hover)
+  FAIL 7a :837 pure #fff: color: #ffffff (.marquee-text)
+  FAIL 7a :894 pure #fff: color: #ffffff (.footer-col__headline)
+  FAIL 7a :913 pure #fff: color: #ffffff (.footer-input)
+  FAIL 7a :933 pure #fff: color: #ffffff (.footer-submit)
+  FAIL 7a :976 pure #fff: color: #ffffff (.footer-social-link:hover)
+  FAIL 7a :977 pure #fff: border-color: #ffffff (.footer-social-link:hover)
+  FAIL 7a :1077 pure #fff: color: #ffffff (.github-more-card:hover .github-icon-circle)
+  FAIL 7a :1185 pure #fff: color: #ffffff (.project-btn--primary)
+  FAIL 7a :1231 pure #fff: color: #ffffff (.projects-more-btn:hover)
+  FAIL 7a :1316 pure #fff: color: #ffffff (.navbar--theme-dark .navbar__menu--active .navbar__link)
+  FAIL 7a :1718 pure #fff: color: #ffffff (.cert-card__link-btn:hover)
+  FAIL 7a :2375 pure #fff: color: #ffffff (.skip-link)
+  FAIL 7a :2416 pure #fff: color: #ffffff (.filter-pill--active)
+  FAIL 10a :115 transition: all on .navbar | fix: List the transitioned properties explicitly
+  FAIL 10a :179 transition: all on .navbar__logo
+  FAIL 10a :209 transition: all on .navbar__link
+  FAIL 10a :250 transition: all on .navbar__cta
+  FAIL 10a :2404 transition: all on .filter-pill
+  FAIL 20 :1 no Hallmark stamp on the first non-empty line of any CSS | fix: The stamp comment is line 1 of the CSS; only @charset may precede it
+  FAIL 34 :21 overflow-x: hidden on body (breaks sticky) | fix: Use overflow-x: clip on both html and body, never hidden
+  FAIL 48 :81 colour literal rgba(245, 240, 235, 0.8) outside tokens (color on .dark-section p, .dark-sectio…) | fix: Lift the value into the token block
+  FAIL 48 :116 colour literal #ffffff outside tokens (color on .navbar)
+  FAIL 48 :129 colour literal rgba(10, 10, 10, 0.75) outside tokens (background on .navbar--theme-dark)
+  FAIL 48 :130 colour literal rgba(255, 255, 255, 0.08) outside tokens (border-color on .navbar--theme-dark)
+  FAIL 48 :131 colour literal rgba(0, 0, 0, 0.3) outside tokens (box-shadow on .navbar--theme-dark)
+  FAIL 48 :131 colour literal rgba(255, 255, 255, 0.1) outside tokens (box-shadow on .navbar--theme-dark)
+  FAIL 48 :132 colour literal #ffffff outside tokens (color on .navbar--theme-dark)
+  FAIL 48 :135 colour literal #ffffff outside tokens (color on .navbar--theme-dark .navbar__…)
+  FAIL 48 :138 colour literal #ffffff outside tokens (color on .navbar--theme-dark .navbar__…)
+  FAIL 48 :142 colour literal rgba(255, 255, 255, 0.75) outside tokens (background on .navbar--theme-light)
+  FAIL 48 :143 colour literal rgba(0, 0, 0, 0.06) outside tokens (border-color on .navbar--theme-light)
+  FAIL 48 :144 colour literal rgba(0, 0, 0, 0.05) outside tokens (box-shadow on .navbar--theme-light)
+  FAIL 48 :144 colour literal rgba(255, 255, 255, 0.4) outside tokens (box-shadow on .navbar--theme-light)
+  FAIL 48 :155 colour literal rgba(245, 241, 231, 0.75) outside tokens (background on .navbar--theme-beige)
+  FAIL 48 :156 colour literal rgba(0, 0, 0, 0.06) outside tokens (border-color on .navbar--theme-beige)
+  FAIL 48 :157 colour literal rgba(0, 0, 0, 0.05) outside tokens (box-shadow on .navbar--theme-beige)
+  FAIL 48 :157 colour literal rgba(255, 255, 255, 0.4) outside tokens (box-shadow on .navbar--theme-beige)
+  FAIL 48 :245 colour literal #ffffff outside tokens (color on .navbar__cta)
+  FAIL 48 :256 colour literal rgba(192, 82, 10, 0.25) outside tokens (box-shadow on .navbar__cta:hover)
+  FAIL 48 :291 colour literal rgba(0,0,0,0.7) outside tokens (mask-image on .hero-photo)
+  FAIL 48 :297 colour literal rgba(0,0,0,0.7) outside tokens (-webkit-mask-image on .hero-photo)
+  FAIL 48 :330 colour literal rgba(255, 255, 255, 0.10) outside tokens (color on .hero-watermark-row)
+  FAIL 48 :358 colour literal rgba(255, 255, 255, 0.08) outside tokens (background on .hero-greeting)
+  FAIL 48 :361 colour literal rgba(255, 255, 255, 0.18) outside tokens (border on .hero-greeting)
+  FAIL 48 :373 colour literal rgba(255, 255, 255, 0.18) outside tokens (border-right-color on .hero-greeting::before)
+  FAIL 48 :386 colour literal #fff outside tokens (color on .role-line)
+  FAIL 48 :449 colour literal rgba(0, 0, 0, 0.06) outside tokens (box-shadow on .stat-card:hover)
+  FAIL 48 :469 colour literal rgba(0, 0, 0, 0.08) outside tokens (box-shadow on .stat-card--active)
+  FAIL 48 :503 colour literal #ffffff outside tokens (color on .pain__checklist-btn)
+  FAIL 48 :508 colour literal rgba(192, 82, 10, 0.2) outside tokens (box-shadow on .pain__checklist-btn)
+  FAIL 48 :518 colour literal rgba(192, 82, 10, 0.35) outside tokens (box-shadow on .pain__checklist-btn:hover)
+  FAIL 48 :539 colour literal rgba(0, 0, 0, 0.08) outside tokens (box-shadow on .pain-card:hover)
+  FAIL 48 :540 colour literal rgba(192, 82, 10, 0.15) outside tokens (border-color on .pain-card:hover)
+  FAIL 48 :657 colour literal rgba(192, 82, 10, 0.08) outside tokens (box-shadow on .skill-pill:hover)
+  FAIL 48 :662 colour literal rgba(192, 82, 10, 0.25) outside tokens (border-color on .skill-pill--featured)
+  FAIL 48 :669 colour literal #ffffff outside tokens (color on .skill-pill--featured:hover)
+  FAIL 48 :762 colour literal #ffffff outside tokens (color on .testimonials__nav-btn:hover)
+  FAIL 48 :837 colour literal #ffffff outside tokens (color on .marquee-text)
+  FAIL 48 :882 colour literal rgba(255, 255, 255, 0.08) outside tokens (color on .footer-logo)
+  FAIL 48 :894 colour literal #ffffff outside tokens (color on .footer-col__headline)
+  FAIL 48 :901 colour literal rgba(255, 255, 255, 0.08) outside tokens (background on .footer-form)
+  FAIL 48 :902 colour literal rgba(255, 255, 255, 0.15) outside tokens (border on .footer-form)
+  FAIL 48 :913 colour literal #ffffff outside tokens (color on .footer-input)
+  FAIL 48 :919 colour literal rgba(255, 255, 255, 0.4) outside tokens (color on .footer-input::placeholder)
+  FAIL 48 :933 colour literal #ffffff outside tokens (color on .footer-submit)
+  FAIL 48 :949 colour literal rgba(255, 255, 255, 0.1) outside tokens (border-top on .footer-bottom)
+  FAIL 48 :967 colour literal rgba(255, 255, 255, 0.2) outside tokens (border on .footer-social-link)
+  FAIL 48 :971 colour literal rgba(255, 255, 255, 0.6) outside tokens (color on .footer-social-link)
+  FAIL 48 :976 colour literal #ffffff outside tokens (color on .footer-social-link:hover)
+  FAIL 48 :977 colour literal #ffffff outside tokens (border-color on .footer-social-link:hover)
+  FAIL 48 :978 colour literal rgba(255, 255, 255, 0.08) outside tokens (background on .footer-social-link:hover)
+  FAIL 48 :1037 colour literal rgba(0, 0, 0, 0.06) outside tokens (box-shadow on .project-card:hover)
+  FAIL 48 :1058 colour literal rgba(192, 82, 10, 0.02) outside tokens (background on .github-more-card:hover)
+  FAIL 48 :1077 colour literal #ffffff outside tokens (color on .github-more-card:hover .gith…)
+  FAIL 48 :1185 colour literal #ffffff outside tokens (color on .project-btn--primary)
+  FAIL 48 :1186 colour literal rgba(192, 82, 10, 0.15) outside tokens (box-shadow on .project-btn--primary)
+  FAIL 48 :1192 colour literal rgba(192, 82, 10, 0.25) outside tokens (box-shadow on .project-btn--primary:hover)
+  FAIL 48 :1231 colour literal #ffffff outside tokens (color on .projects-more-btn:hover)
+  FAIL 48 :1233 colour literal rgba(192, 82, 10, 0.2) outside tokens (box-shadow on .projects-more-btn:hover)
+  FAIL 48 :1313 colour literal rgba(255, 255, 255, 0.08) outside tokens (border-bottom-color on .navbar--theme-dark .navbar__…)
+  FAIL 48 :1316 colour literal #ffffff outside tokens (color on .navbar--theme-dark .navbar__…)
+  FAIL 48 :1471 colour literal rgba(128, 128, 128, 0.15) outside tokens (background-color on .theme-toggle:hover)
+  FAIL 48 :1497 colour literal rgba(255, 255, 255, 0.05) outside tokens (background on .hero-location-bar)
+  FAIL 48 :1498 colour literal rgba(255, 255, 255, 0.1) outside tokens (border on .hero-location-bar)
+  FAIL 48 :1505 colour literal rgba(255, 255, 255, 0.9) outside tokens (color on .hero-location-bar)
+  FAIL 48 :1507 colour literal rgba(0, 0, 0, 0.1) outside tokens (box-shadow on .hero-location-bar)
+  FAIL 48 :1513 colour literal #10b981 outside tokens (background on .location-pulse)
+  FAIL 48 :1516 colour literal rgba(16, 185, 129, 0.7) outside tokens (box-shadow on .location-pulse)
+  FAIL 48 :1523 colour literal rgba(16, 185, 129, 0.7) outside tokens (box-shadow on 0%)
+  FAIL 48 :1603 colour literal rgba(0, 0, 0, 0.02) outside tokens (box-shadow on .certifications-card)
+  FAIL 48 :1611 colour literal rgba(192, 82, 10, 0.06) outside tokens (box-shadow on .certifications-card:hover)
+  FAIL 48 :1718 colour literal #ffffff outside tokens (color on .cert-card__link-btn:hover)
+  FAIL 48 :1734 colour literal rgba(0, 0, 0, 0.02) outside tokens (box-shadow on .github-contrib-card)
+  FAIL 48 :1797 colour literal rgba(0, 0, 0, 0.15) outside tokens (box-shadow on .contrib-cell:hover)
+  FAIL 48 :1877 colour literal rgba(192, 82, 10, 0.08) outside tokens (background on .hero::after)
+  FAIL 48 :1904 colour literal rgba(192, 82, 10, 0.06) outside tokens (background on section#contact::after)
+  FAIL 48 :1964 colour literal rgba(192, 82, 10, 0.15) outside tokens (box-shadow on .timeline-dot)
+  FAIL 48 :1982 colour literal rgba(0, 0, 0, 0.02) outside tokens (box-shadow on .timeline-card)
+  FAIL 48 :1991 colour literal rgba(192, 82, 10, 0.06) outside tokens (box-shadow on .timeline-card:hover)
+  FAIL 48 :1996 colour literal rgba(192, 82, 10, 0.06) outside tokens (box-shadow on .timeline-card--accent)
+  FAIL 48 :2167 colour literal rgba(0, 0, 0, 0.7) outside tokens (background on .project-modal-backdrop)
+  FAIL 48 :2184 colour literal rgba(0, 0, 0, 0.4) outside tokens (box-shadow on .project-modal-content)
+  FAIL 48 :2206 colour literal rgba(0, 0, 0, 0.1) outside tokens (box-shadow on .project-modal__close-btn)
+  FAIL 48 :2338 colour literal rgba(0, 0, 0, 0.05) outside tokens (outline on img)
+  FAIL 48 :2345 colour literal rgba(255, 255, 255, 0.08) outside tokens (outline-color on img)
+  FAIL 48 :2354 colour literal rgba(192, 82, 10, 0.10) outside tokens (background on .cursor-glow)
+  FAIL 48 :2354 colour literal rgba(192, 82, 10, 0.04) outside tokens (background on .cursor-glow)
+  FAIL 48 :2375 colour literal #ffffff outside tokens (color on .skip-link)
+  FAIL 48 :2416 colour literal #ffffff outside tokens (color on .filter-pill--active)
+  FAIL 62 :1244 .projects-reveal--hidden is hidden at rest (opacity: 0) and depends on a script to appear | fix: Visible by default: scope the hidden state under a .js class the script adds, or animate from visible with @starting-style
+  FAIL 67 :403 .role-num: letter-spaced tracked 0.09090909090909091em at 11px in a label role | fix: Labels, captions, table heads, nav links and meta are the body face (or the theme's label face), a step smaller, sentence case, untracked
+  FAIL 67 :482 .stat-label: uppercase tracked 0.05em at 13px in a label role
+  FAIL 67 :1114 .project-status-pill: uppercase tracked 0.05em at 11px in a label role
+  FAIL 67 :2014 .timeline-card__badge: uppercase tracked 0.045454545454545456em at 11px in a label role
+  REFLEX 24b :193 margin-left: 3px (off the 4px scale) on .navbar__logo-dot | fix: Use the 4px spacing scale
+  REFLEX 24b :363 padding: 18px 22px (off the 4px scale) on .hero-greeting
+  REFLEX 24b :390 gap: 10px (off the 4px scale) on .role-line
+  REFLEX 24b :504 padding: 14px 28px (off the 4px scale) on .pain__checklist-btn
+  REFLEX 24b :646 padding: 10px 20px (off the 4px scale) on .skill-pill
+  REFLEX 24b :990 gap: 5px (off the 4px scale) on .navbar__burger
+  REFLEX 24b :1119 padding: 4px 10px (off the 4px scale) on .project-status-pill
+  REFLEX 24b :1157 padding: 4px 10px (off the 4px scale) on .project-tag
+  REFLEX 24b :1171 gap: 6px (off the 4px scale) on .project-btn
+  REFLEX 24b :1174 padding: 8px 18px (off the 4px scale) on .project-btn
+  REFLEX 24b :1210 gap: 10px (off the 4px scale) on .projects-more-btn
+  REFLEX 24b :1218 padding: 13px 28px (off the 4px scale) on .projects-more-btn
+  REFLEX 24b :1399 gap: 6px (off the 4px scale) on .hero-roles
+  REFLEX 24b :1499 padding: 6px 14px (off the 4px scale) on .hero-location-bar
+  REFLEX 24b :1635 padding: 14px (off the 4px scale) on .cert-card__body
+  REFLEX 24b :1645 gap: 6px (off the 4px scale) on .cert-card__meta
+  REFLEX 24b :1691 padding: 2px 6px (off the 4px scale) on .cert-card__skill-tag
+  REFLEX 24b :1710 padding: 6px 12px (off the 4px scale) on .cert-card__link-btn
+  REFLEX 24b :1784 gap: 3px (off the 4px scale) on .github-contrib-grid
+  REFLEX 24b :2017 padding: 4px 10px (off the 4px scale) on .timeline-card__badge
+  REFLEX 24b :2028 margin: 0 0 6px 0 (off the 4px scale) on .timeline-card__title
+  REFLEX 24b :2062 gap: 6px (off the 4px scale) on .timeline-card__tags
+  REFLEX 24b :2080 padding: 18px (off the 4px scale) on .scholar-ladder
+  REFLEX 24b :2090 gap: 6px (off the 4px scale) on .scholar-ladder__title
+  REFLEX 24b :2156 margin-right: 6px (off the 4px scale) on .scholar-ladder__label
+  REFLEX 24b :2273 padding-left: 45px (off the 4px scale) on .timeline-row
+  REFLEX 24b :2309 padding-left: 35px (off the 4px scale) on .timeline-row
+  REFLEX 24b :2398 padding: 7px 18px (off the 4px scale) on .filter-pill
+  REFLEX 38iii :426 accented word inside a heading (.about__headline strong) | fix: Set the whole head one way: a line break, a second line at a second size, or the whole head in the accent. Guard: the theme names the coloured word as its signature and it appears once on the page, in the hero
+  WARN 11 :517 the hover lift (translateY plus shadow) on 10 selectors (.navbar__cta, .stat-card, .pain__checklist-…) | fix: One signal per element; the same lift on every card is the template
+  WARN 11 :1097 hover scale(1.04) on 2 selectors | fix: One hover signal per element
+  WARN 11 :1097 image transforms on hover (.project-card:hover .project-card__image-wrap img) | fix: Imagery sits still; give the container the feedback
+  WARN 11 :1631 image transforms on hover (.certifications-card:hover .cert-card__image)
+  WARN 29 :359 glass panel: backdrop-filter blur over a translucent white on .hero-greeting | fix: Solid or grained surface; elevation by lightness
+  WARN 29 :1506 glass panel: backdrop-filter blur over a translucent white on .hero-location-bar
+  WARN 29 :2168 glass panel: backdrop-filter blur over a translucent black on .project-modal-backdrop
+  WARN 40 :245 3.40:1 < 4.5:1 on .navbar__cta | fix: Raise the contrast to threshold
+  WARN 40 :503 3.40:1 < 4.5:1 on .pain__checklist-btn
+  WARN 40 :669 3.40:1 < 4.5:1 on .skill-pill--featured:hover
+  WARN 40 :762 3.40:1 < 4.5:1 on .testimonials__nav-btn:hover
+  WARN 40 :933 3.40:1 < 4.5:1 on .footer-submit
+  WARN 40 :1077 3.40:1 < 4.5:1 on .github-more-card:hover .github-icon-circle
+  WARN 40 :1185 3.40:1 < 4.5:1 on .project-btn--primary
+  WARN 40 :1231 3.40:1 < 4.5:1 on .projects-more-btn:hover
+  WARN 40 :1718 3.40:1 < 4.5:1 on .cert-card__link-btn:hover
+  WARN 40 :2375 3.40:1 < 4.5:1 on .skip-link
+  WARN 40 :2416 3.40:1 < 4.5:1 on .filter-pill--active
+  WARN 41 :264 dark surface (L 13%) on .hero sets no text colour | fix: Swap text to paper in the same rule
+  WARN 41 :438 dark surface (L 22%) on .stat-card sets no text colour
+  WARN 41 :528 dark surface (L 22%) on .pain-card sets no text colour
+  WARN 41 :577 dark surface (L 22%) on .method-card sets no text colour
+  WARN 41 :687 dark surface (L 22%) on .testimonial-card sets no text colour
+  WARN 41 :1022 dark surface (L 22%) on .project-card sets no text colour
+  WARN 41 :1048 dark surface (L 22%) on .github-more-card sets no text colour
+  WARN 41 :1312 dark surface (L 13%) on .navbar--theme-dark .navbar__menu--active sets no text colour
+  WARN 41 :1599 dark surface (L 22%) on .certifications-card sets no text colour
+  WARN 41 :1730 dark surface (L 22%) on .github-contrib-card sets no text colour
+  WARN 41 :1978 dark surface (L 22%) on .timeline-card sets no text colour
+  WARN F5 :1065 icon-in-coloured-circle coin: .github-more-card .github-icon-circle | fix: Drop the tinted coin; set the icon at text size in currentColor
+  WARN F15 :1 5 different column gaps across multi-column sections (80px, 32px, 64px, 40px, 28px) | fix: One column gap for every multi-column section
+  WARN F24 :2184 a hairline border under a wide soft shadow on .project-modal-content | fix: Commit to one: a defined edge, or elevation by shadow
+index.html
+  FAIL 19 :35 dash "—" in copy | fix: A comma, a colon, a full stop or parentheses; never a dash
+src\components\Experience.tsx
+  FAIL 30a :72 text opens with an emoji: "🏅 Special Scholar Award Chain" | fix: One icon library, a custom SVG, or the word alone
+src\components\Certifications.tsx
+  FAIL 33 :11 <svg> without aria-hidden or aria-label | fix: Add aria-hidden or an aria-label
+  FAIL 33 :22 <svg> without aria-hidden or aria-label
+  FAIL 33 :46 <svg> without aria-hidden or aria-label
+  FAIL 48 :29 inline-style colour literal #FF9900
+  FAIL 48 :33 inline-style colour literal #76B900
+  FAIL 48 :37 inline-style colour literal #0A84FF
+  FAIL 48 :58 inline-style colour literal #FFD700
+  FAIL 48 :67 inline-style colour literal #C0C0C0
+  FAIL 54 :104 eyebrow "·" before <h3> | fix: Cut it; the heading already says this (craft.md § 7 has twelve other openings)
+  WARN 28a :94 lazy-loaded first image (likely LCP) | fix: fetchpriority=high on the LCP element
+src\components\Hero.tsx
+  FAIL 48 :127 inline-style colour literal #fff
+  WARN 58 :132 hero paragraph runs 21 words | fix: One sentence, twelve words or fewer
+  WARN F1 :128 straight quote in prose x1 (first: Hi, I'm Aneesh) | fix: Use typographic quotes: “ ” ’
+src\components\About.tsx
+  REFLEX 26b :1 no :disabled styling anywhere | fix: All eight states; guard: not a form control, no aria-disabled anywhere
+  WARN 49 :220 long clickable label "Syncing... 500+ GitHub Activity ▼" without nowrap | fix: Shorten the label or set nowrap
+  WARN F2 :118 three-period ellipsis in prose x2 | fix: Use a true ellipsis character (…)
+src\components\ContactFooter.tsx
+  WARN 19 :180 template footer line: "All Rights Reserved" | fix: A stock line with no legal effect; cut it unless the owner wants it
+src\components\Projects.tsx
+  WARN 28a :263 lazy-loaded first image (likely LCP)
+  WARN F1 :116 straight quote in prose x1 (first: Things I've Built)
+src\components\ui\ProjectCard.tsx
+  WARN 28a :41 lazy-loaded first image (likely LCP)
+src\styles\tokens.css
+  WARN 74 :24 default Tailwind palette #6366f1 on --color-oss | fix: Mix the colour for this page in OKLCH; a stock swatch is the AI look
+src\components\FAQ.tsx
+  WARN F1 :24 straight quote in prose x2 (first: availability? Let's clear them u)
+sloplint: 137 FAIL, 30 REFLEX, 43 WARN across 20 file(s).
