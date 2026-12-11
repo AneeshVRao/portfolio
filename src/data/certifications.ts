@@ -9,6 +9,16 @@ export interface Certification {
   image: string;
 }
 
+export const certificationsSection = {
+  eyebrow: 'Credentials',
+  heading: 'Certifications & Achievements',
+  sub: 'Coursework in UX design, front-end development and data science, plus national and international awards.',
+  awardBadge: 'Award',
+  verify: 'Verify Credential',
+  pause: 'Pause scrolling certificates',
+  play: 'Play scrolling certificates',
+}
+
 // Awards: shown as a static row above the certificate marquee
 export const awards: Certification[] = [
   {

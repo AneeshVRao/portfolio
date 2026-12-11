@@ -1696,8 +1696,37 @@ button, .cta-button {
 }
 
 .certifications-track:hover,
-.certifications-track:focus-within {
+.certifications-track:focus-within,
+.certifications-track.is-paused {
   animation-play-state: paused;
+}
+
+.certifications-clones {
+  display: contents;
+}
+
+.certifications-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.certifications-pause {
+  padding: 8px;
+}
+
+.cert-card__badge {
+  align-self: flex-start;
+  margin-top: auto;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  background: var(--accent-light);
+  padding: 4px 10px;
+  border-radius: 999px;
 }
 
 @keyframes scrollMarquee {
@@ -1750,7 +1779,7 @@ button, .cta-button {
 }
 
 .cert-card__body {
-  padding: 14px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
