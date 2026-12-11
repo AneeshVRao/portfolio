@@ -16,8 +16,8 @@ export interface AboutData {
   heading: string
   githubCard: {
     label: string; panelTitle: string; panelCaption: string
-    user: string; loading: string; loadingShort: string; loadingGrid: string
-    toggleLabel: string; legendLess: string; legendMore: string
+    user: string; error: string; loading: string; loadingShort: string; loadingGrid: string
+    legendLess: string; legendMore: string
   }
 }
 
@@ -42,10 +42,10 @@ export const aboutData: AboutData = {
     panelTitle: 'Contributions',
     panelCaption: '{n} contributions since first activity',
     user: 'AneeshVRao',
+    error: "Couldn't load GitHub activity right now.",
     loading: 'Syncing...',
     loadingShort: 'Fetching...',
     loadingGrid: 'Syncing activity with GitHub...',
-    toggleLabel: 'Toggle GitHub Contributions details',
     legendLess: 'Less',
     legendMore: 'More',
   },

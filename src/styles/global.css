@@ -680,12 +680,6 @@ button {
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.faq-item__panel {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-}
-
 .faq-item__content {
   padding-bottom: 20px;
   font-size: 14px;
@@ -848,6 +842,7 @@ button {
   gap: 5px;
   background: none;
   border: none;
+  color: inherit;
   cursor: pointer;
   padding: 4px;
 }
@@ -1633,13 +1628,6 @@ button {
   color: #ffffff;
 }
 
-.cert-card__link-btn--disabled {
-  background: var(--bg-ghost);
-  color: var(--text-secondary);
-  cursor: default;
-  pointer-events: none;
-}
-
 /* ── GitHub Activity Component ──────────────── */
 .github-contrib-card {
   background: var(--bg-card);
@@ -1647,6 +1635,12 @@ button {
   border-radius: 20px;
   padding: 24px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.github-contrib-error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
 }
 
 .github-contrib-header {
@@ -2225,6 +2219,15 @@ img {
 
   .location-pulse {
     animation: none;
+  }
+
+  /* the certificate marquee is stopped: let people scroll the real list instead */
+  .certifications-marquee {
+    overflow-x: auto;
+  }
+
+  .certifications-clones {
+    display: none;
   }
 }
 

@@ -129,3 +129,19 @@ test('liveLinkLabel', async () => {
   assert.equal(liveLinkLabel('https://play.google.com/store/apps/details?id=ai.uktam'), 'Play Store ↗')
   assert.equal(liveLinkLabel('https://x.vercel.app'), 'Live ↗')
 })
+
+test('liveLinkName', async () => {
+  const { liveLinkName } = await import('../src/utils/links.ts')
+  assert.equal(liveLinkName('ContextCraft', 'https://pypi.org/project/contextcraft-py/'), 'ContextCraft on PyPI (opens in a new tab)')
+  assert.equal(liveLinkName('Uktam.ai', 'https://play.google.com/store/apps/details?id=ai.uktam'), 'Uktam.ai on Play Store (opens in a new tab)')
+  assert.equal(liveLinkName('Humanify', 'https://x.vercel.app'), 'Humanify live site (opens in a new tab)')
+})
+
+test('no hard-coded copy left in components', () => {
+  const dir = 'src/components'
+  const files = fs.readdirSync(dir, { recursive: true }).filter(f => String(f).endsWith('.tsx'))
+  const src = files.map(f => fs.readFileSync(path.join(dir, String(f)), 'utf8')).join('\n')
+  for (const s of ['+91', 'Journey', 'Experience & Timeline', 'Reveal Phone Number', 'Achievement & Work', "'Education'", '>\n              AVR\n', 'AVR\n            </', 'aria-label="Menu"', 'aria-label="Reveal phone number"']) {
+    assert.ok(!src.includes(s), `components still hard-code: ${JSON.stringify(s)}`)
+  }
+})

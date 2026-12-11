@@ -5,3 +5,9 @@ export const liveLinkLabel = (url: string): string => {
   if (host === 'play.google.com') return 'Play Store ↗'
   return 'Live ↗'
 }
+
+/** Accessible name for a project's live link: names the destination, not the arrow. */
+export const liveLinkName = (title: string, url: string): string => {
+  const label = liveLinkLabel(url).replace(' ↗', '')
+  return `${title} ${label === 'Live' ? 'live site' : `on ${label}`} (opens in a new tab)`
+}

@@ -2,7 +2,7 @@ import { ExternalLink } from 'lucide-react'
 import { STATUS_LABELS, type Project } from '../../data/projects'
 import { GithubIcon } from './icons'
 import { getImageUrl } from '../../utils/images'
-import { liveLinkLabel } from '../../utils/links'
+import { liveLinkLabel, liveLinkName } from '../../utils/links'
 
 interface Props {
   project: Project
@@ -52,7 +52,7 @@ export default function ProjectCard({ project, variant, onClick }: Props) {
               target="_blank" 
               rel="noopener noreferrer" 
               className="project-btn project-btn--primary"
-              aria-label={`${project.title} on ${liveLinkLabel(project.liveUrl).replace(' ↗', '')} (opens in a new tab)`}
+              aria-label={liveLinkName(project.title, project.liveUrl)}
             >
               <ExternalLink size={14} /> {liveLinkLabel(project.liveUrl)}
             </a>

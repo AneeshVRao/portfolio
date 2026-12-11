@@ -94,7 +94,13 @@ function GithubContributions({
   loading: boolean
   error: boolean
 }) {
-  if (error) return null // Fail silently to keep layout clean
+  if (error) {
+    return (
+      <div className="github-contrib-card">
+        <p className="github-contrib-error">{aboutData.githubCard.error}</p>
+      </div>
+    )
+  }
 
   const lastYearContribs = data?.contributions
     ? [...data.contributions]
@@ -160,6 +166,8 @@ export default function About() {
 
   useEffect(() => {
     const controller = new AbortController()
+    let timedOut = false
+    const timer = setTimeout(() => { timedOut = true; controller.abort() }, 10000)
     fetch(`https://github-contributions-api.jogruber.de/v4/${aboutData.githubCard.user}`, { signal: controller.signal })
       .then(res => {
         if (!res.ok) throw new Error('API response error')
@@ -175,13 +183,14 @@ export default function About() {
         }
       })
       .catch(err => {
-        if (err.name !== 'AbortError') {
+        if (err.name !== 'AbortError' || timedOut) {
           console.error('Error fetching contributions:', err)
           setError(true)
           setLoading(false)
         }
       })
-    return () => controller.abort()
+      .finally(() => clearTimeout(timer))
+    return () => { clearTimeout(timer); controller.abort() }
   }, [])
 
   return (
@@ -230,7 +239,6 @@ export default function About() {
                 }}
                 aria-expanded={isExpanded}
                 aria-controls="github-contributions-panel"
-                aria-label={aboutData.githubCard.toggleLabel}
               >
                 <div className="stat-val" style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
                   {loading ? (

@@ -7,7 +7,7 @@ import FadeUp from './ui/FadeUp'
 import SectionEyebrow from './ui/SectionEyebrow'
 import { GithubIcon } from './ui/icons'
 import { getImageUrl } from '../utils/images'
-import { liveLinkLabel } from '../utils/links'
+import { liveLinkLabel, liveLinkName } from '../utils/links'
 
 export default function Projects() {
   const [isExpanded, setIsExpanded] = useState(false)
@@ -239,7 +239,7 @@ export default function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="project-btn project-btn--primary"
-                      aria-label={`${selectedProject.title} on ${liveLinkLabel(selectedProject.liveUrl).replace(' ↗', '')} (opens in a new tab)`}
+                      aria-label={liveLinkName(selectedProject.title, selectedProject.liveUrl)}
                     >
                       <ExternalLink size={14} /> {liveLinkLabel(selectedProject.liveUrl)}
                     </a>
