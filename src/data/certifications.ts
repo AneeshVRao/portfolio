@@ -9,14 +9,14 @@ export interface Certification {
   image: string;
 }
 
-export const certifications: Certification[] = [
-  // ── Elite Achievements & Awards ─────────────
+// Awards: shown as a static row above the certificate marquee
+export const awards: Certification[] = [
   {
     id: 'sih-2025',
     title: 'Smart India Hackathon 2025 (National Finalist)',
     issuer: 'Smart India Hackathon',
     date: 'Dec 2025',
-    skills: ['National Finalist', '1,360 finalists of 1.4 lakh+ teams', 'Top 5 in problem statement', 'Team co-lead (web app)'],
+    skills: ['1,360 finalists of 1.4 lakh+ teams', 'Top 5 in problem statement', 'Team co-lead (web app)'],
     image: 'sih-hackathon.png'
   },
   {
@@ -26,7 +26,11 @@ export const certifications: Certification[] = [
     date: 'Apr 2024',
     skills: ['7 Years Streak', 'Logical Reasoning', 'Analytical Aptitude'],
     image: 'olympiad-awards.png'
-  },
+  }
+]
+
+// Course certificates: the marquee
+export const certifications: Certification[] = [
   // ── Google Certifications ───────────────────
   {
     id: 'google-ux-foundations',

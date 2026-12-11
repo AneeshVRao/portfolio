@@ -1,4 +1,4 @@
-import { certifications } from '../data/certifications'
+import { awards, certifications, type Certification } from '../data/certifications'
 import { Award, Cloud, Cpu, Terminal, BookOpen, Trophy, Medal } from 'lucide-react'
 import FadeUp from './ui/FadeUp'
 import SectionEyebrow from './ui/SectionEyebrow'
@@ -70,6 +70,61 @@ const getIssuerIcon = (issuer: string) => {
   return <Award size={18} style={{ color: 'var(--accent)', flexShrink: 0 }} />
 }
 
+function CertCard({ c }: { c: Certification }) {
+  return (
+    <div className="certifications-card">
+      <div className="cert-card__image-container">
+        <img 
+          src={`${import.meta.env.BASE_URL}images/certifications/${c.image}`} 
+          alt={c.title} 
+          className="cert-card__image"
+          loading="lazy"
+          width={220}
+          height={110}
+        />
+      </div>
+      <div className="cert-card__body">
+        <div className="cert-card__meta">
+          {getIssuerIcon(c.issuer)}
+          <span className="cert-card__issuer">{c.issuer} · {c.date}</span>
+        </div>
+        <h3 className="cert-card__title" title={c.title}>{c.title}</h3>
+        {c.credentialId ? (
+          <div className="cert-card__credential-id">
+            ID: {c.credentialId}
+          </div>
+        ) : (
+          <div className="cert-card__credential-id" style={{ visibility: 'hidden' }}>
+            ID: Placeholder
+          </div>
+        )}
+        {c.skills && c.skills.length > 0 && (
+          <div className="cert-card__skills">
+            {c.skills.slice(0, 3).map(s => (
+              <span key={s} className="cert-card__skill-tag">{s}</span>
+            ))}
+          </div>
+        )}
+        {c.url ? (
+          <a 
+            href={c.url} 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="cert-card__link-btn"
+            aria-label={`Verify credential for ${c.title} (opens in a new tab)`}
+          >
+            Verify Credential
+          </a>
+        ) : (
+          <div className="cert-card__link-btn cert-card__link-btn--disabled">
+            Distinction Award
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
 export default function Certifications() {
   // Repeat the list to ensure seamless looping (3 times makes calc(-100% / 3) loop perfectly)
   const duplicatedList = [...certifications, ...certifications, ...certifications]
@@ -84,61 +139,15 @@ export default function Certifications() {
             Verified credentials and achievements in product engineering, UX design, and quantitative problem solving.
           </p>
         </FadeUp>
+        <div className="certifications-awards">
+          {awards.map(c => <CertCard key={c.id} c={c} />)}
+        </div>
       </div>
 
       <div className="certifications-marquee">
         <div className="certifications-track">
           {duplicatedList.map((c, index) => (
-            <div key={`${c.id}-${index}`} className="certifications-card">
-              <div className="cert-card__image-container">
-                <img 
-                  src={`${import.meta.env.BASE_URL}images/certifications/${c.image}`} 
-                  alt={c.title} 
-                  className="cert-card__image"
-                  loading="lazy"
-                  width={220}
-                  height={110}
-                />
-              </div>
-              <div className="cert-card__body">
-                <div className="cert-card__meta">
-                  {getIssuerIcon(c.issuer)}
-                  <span className="cert-card__issuer">{c.issuer} · {c.date}</span>
-                </div>
-                <h3 className="cert-card__title" title={c.title}>{c.title}</h3>
-                {c.credentialId ? (
-                  <div className="cert-card__credential-id">
-                    ID: {c.credentialId}
-                  </div>
-                ) : (
-                  <div className="cert-card__credential-id" style={{ visibility: 'hidden' }}>
-                    ID: Placeholder
-                  </div>
-                )}
-                {c.skills && c.skills.length > 0 && (
-                  <div className="cert-card__skills">
-                    {c.skills.slice(0, 3).map(s => (
-                      <span key={s} className="cert-card__skill-tag">{s}</span>
-                    ))}
-                  </div>
-                )}
-                {c.url ? (
-                  <a 
-                    href={c.url} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="cert-card__link-btn"
-                    aria-label={`Verify credential for ${c.title} (opens in a new tab)`}
-                  >
-                    Verify Credential
-                  </a>
-                ) : (
-                  <div className="cert-card__link-btn cert-card__link-btn--disabled">
-                    Distinction Award
-                  </div>
-                )}
-              </div>
-            </div>
+            <CertCard key={`${c.id}-${index}`} c={c} />
           ))}
         </div>
       </div>

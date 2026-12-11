@@ -12,12 +12,29 @@ export interface TimelineItem {
   description?: string
   highlights?: string[]
   tags?: string[]
-  icon?: string
+  icon?: 'graduation-cap' | 'briefcase' | 'school' | 'rocket'
   accent?: boolean
   links?: TimelineLink[]
 }
 
 export const experienceData: TimelineItem[] = [
+  {
+    id: 'uktam-cofounder',
+    type: 'work',
+    period: 'Aug 2026 — Present',
+    title: 'Uktam.ai',
+    subtitle: 'Co-founder · Bengaluru (remote)',
+    highlights: [
+      'Co-founded an Indic AI startup shipping offline, on-device speech translation built on Sarvam and AI4Bharat models.',
+      'Lead QA for the Android app: pre-merge code review and 20+ filed issues (bugs, performance, accessibility, security).',
+      'Built the company website; scoped the iOS port.'
+    ],
+    icon: 'rocket',
+    links: [
+      { label: 'Play Store', href: 'https://play.google.com/store/apps/details?id=ai.uktam' },
+      { label: 'Website repo', href: 'https://github.com/Uktam-ai/uktam-web' }
+    ]
+  },
   {
     id: 'nitw',
     type: 'education',
@@ -30,7 +47,7 @@ export const experienceData: TimelineItem[] = [
       '20+ GitHub repositories and 13 professional certifications.'
     ],
     tags: ['C++', 'Digital Design', 'Data Structures & Algorithms', 'Embedded Systems'],
-    icon: '🎓'
+    icon: 'graduation-cap'
   },
   {
     id: 'freelance',
@@ -47,23 +64,17 @@ export const experienceData: TimelineItem[] = [
     ],
     links: [{ label: 'ImageLab PR #256', href: 'https://github.com/c2siorg/imagelab/pull/256' }],
     tags: ['React', 'Node.js', 'TypeScript', 'Web Scraping', 'CI/CD'],
-    icon: '💻'
+    icon: 'briefcase'
   },
   {
     id: 'dps',
     type: 'education',
-    period: 'Until April 2024',
-    title: 'DPS Modern Indian School, Doha',
-    subtitle: 'High School & Secondary Education',
-    description: 'Graduated with elite-level distinction, maintaining leadership roles across technology teams, quizzing leagues, and athletic tournaments.',
+    period: 'Apr 2024',
+    title: 'Delhi Public School, Modern Indian School (DPS-MIS), Doha',
+    subtitle: 'CBSE, PCM with Computer Science',
     highlights: [
-      '🏅 Special Scholar Award: Sustained elite performance for 6 consecutive years, progressing from Blue Blazer ➔ Blue Tie ➔ Gold Medal ➔ Special Award.',
-      '🤖 Robotics Team: Placed 5th out of 30+ competing teams, leading firmware programming and control logic integration.',
-      '🧠 Quiz Champion: 2x inter-school tournament champion and lead delegate in national academic quiz leagues.',
-      '🏏 Cricket & Table Tennis: 3x cricket tournament wins and 1x table tennis division winner.',
-      'Subject Topper in Computer Science and English.'
+      'Special Scholar Award (6 consecutive years); subject topper in Computer Science and English.'
     ],
-    tags: ['Robotics', 'Python', 'Computer Science', 'Competitive Athletics'],
-    icon: '🏫'
+    icon: 'school'
   }
 ]
