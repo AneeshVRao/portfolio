@@ -1180,6 +1180,34 @@ button, .cta-button {
   margin-bottom: 8px;
 }
 
+/* The title button covers the whole card (stretched ::after); links sit above it */
+.project-card {
+  position: relative;
+}
+
+.project-card__open {
+  all: unset;
+  cursor: pointer;
+}
+
+.project-card__open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.project-card__open:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 20px;
+}
+
+.project-card__actions a {
+  position: relative;
+  z-index: 1;
+}
+
 .project-card__tagline {
   font-size: 14px;
   color: var(--text-secondary);
@@ -2115,16 +2143,32 @@ button, .cta-button {
 }
 
 /* ── Project Modal ──────────────────────────── */
-.project-modal-backdrop {
+dialog.project-modal {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(8px);
-  z-index: 10000;
-  display: flex;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  padding: 24px;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+}
+
+dialog.project-modal[open] {
+  display: flex;
+}
+
+dialog.project-modal::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+}
+
+html:has(dialog.project-modal[open]) {
+  overflow: hidden;
 }
 
 .project-modal-content {
@@ -2243,7 +2287,7 @@ button, .cta-button {
 }
 
 @media (max-width: 576px) {
-  .project-modal-backdrop {
+  dialog.project-modal {
     padding: 12px;
   }
   

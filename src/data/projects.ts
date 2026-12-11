@@ -16,10 +16,34 @@ export interface Project {
   tags: string[]            // tech stack tags, max 5
   status: ProjectStatus
   year: number
-  liveUrl?: string          // optional — shows "Live ↗" button
+  liveUrl?: string          // optional — live-link button, label from liveLinkLabel()
   repoUrl?: string          // optional — shows "GitHub" button
   image?: string            // path relative to /src/assets/images/
   featured: boolean         // featured = larger card in grid
+}
+
+export const STATUS_LABELS: Record<ProjectStatus, { label: string; color: string; bg: string }> = {
+  'shipped':     { label: 'Shipped',     color: 'var(--icon-teal)',  bg: 'var(--icon-teal-bg)' },
+  'in-progress': { label: 'In Progress', color: 'var(--accent)',     bg: 'var(--accent-light)' },
+  'open-source': { label: 'Open Source', color: 'var(--color-oss)',  bg: 'var(--color-oss-bg)' },
+  'archived':    { label: 'Archived',    color: 'var(--text-muted)', bg: 'var(--bg-tag)' },
+}
+
+export const projectsSection = {
+  eyebrow: 'Projects',
+  heading: "Things I've Built",
+  sub: 'A selection of real products, tools, and experiments.',
+  hint: 'Tap or click a card for details',
+  moreButton: 'More Projects',
+  lessButton: 'Show Less',
+  // tags shown as filters even when only one project uses them (tags used by 2+ projects are always shown)
+  extraFilters: ['On-device AI', 'IBM Granite'],
+  githubCard: {
+    href: 'https://github.com/AneeshVRao',
+    title: 'More on GitHub',
+    body: '20+ repositories, including coursework and experiments.',
+    cta: 'Open GitHub ↗',
+  },
 }
 
 export const projects: Project[] = [
