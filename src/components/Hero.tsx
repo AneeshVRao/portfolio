@@ -1,14 +1,11 @@
 import { useState, useEffect } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import heroPhoto from '../assets/images/hero-photo.jpg'
+import { hero } from '../data/hero'
 
-const roles = [
-  { num: '01', label: 'Full-Stack & AI Developer',   active: true },
-  { num: '02', label: 'ECE @ NIT Warangal',          active: false },
-  { num: '03', label: 'AI Systems & RTL Engineer',  active: false },
-]
+const roles = hero.roles.map((label, i) => ({ num: String(i + 1).padStart(2, '0'), label, active: i === 0 }))
 
-const phrase = "Hi, I'm Aneesh"
+const phrase = hero.greeting
 
 export default function Hero() {
   const [typedText, setTypedText] = useState('')
@@ -104,7 +101,7 @@ export default function Hero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1.2, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
         >
-          ANEESH
+          {hero.watermark[0]}
         </motion.span>
         <motion.span
           className="hero-watermark-row"
@@ -112,7 +109,7 @@ export default function Hero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1.2, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
         >
-          VENKATESHA RAO
+          {hero.watermark[1]}
         </motion.span>
       </div>
 
@@ -124,15 +121,23 @@ export default function Hero() {
         transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="hero-greeting">
-          <h1 style={{ fontFamily: 'var(--font-script)', fontSize: '22px', fontWeight: 'bold', color: '#fff', marginBottom: 8, minHeight: '32px', display: 'flex', alignItems: 'center' }}>
-            {typedText === '' && <span className="sr-only">Hi, I'm Aneesh</span>}
-            {typedText}
-            {showCursor && <span className="typewriter-cursor">|</span>}
+          <h1 className="hero-greeting__title">
+            <span className="sr-only">{hero.greeting}</span>
+            <span aria-hidden="true">
+              {typedText}
+              {showCursor && <span className="typewriter-cursor">|</span>}
+            </span>
           </h1>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: 'rgba(255,255,255,0.85)', lineHeight: 1.6 }}>
-            ECE Sophomore at NIT Warangal. Developing full-stack web applications
-            and AI-driven tools, while bridging software systems with hardware design in Verilog.
-          </p>
+          <p className="hero-greeting__bio">{hero.bio}</p>
+          <p className="hero-greeting__availability">{hero.availability}</p>
+          <div className="hero-greeting__actions">
+            <a className="project-btn project-btn--primary" href={`${import.meta.env.BASE_URL}${hero.ctas.resume.href}`} target="_blank" rel="noopener noreferrer">
+              {hero.ctas.resume.label}
+            </a>
+            <a className="project-btn project-btn--ghost" href={hero.ctas.email.href}>
+              {hero.ctas.email.label}
+            </a>
+          </div>
         </div>
 
         {/* Mobile-only Role Badges inside flex flow */}
@@ -141,7 +146,7 @@ export default function Hero() {
         {/* Location pulse bar moved below the greeting card */}
         <div className="hero-location-bar">
           <span className="location-pulse"></span>
-          <span className="location-text">Location: Warangal, India (NIT Warangal)</span>
+          <span className="location-text"><span className="sr-only">Location: </span>{hero.location}</span>
         </div>
       </motion.div>
 

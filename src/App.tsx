@@ -10,6 +10,7 @@ import Projects from './components/Projects'
 import Certifications from './components/Certifications'
 import FAQ from './components/FAQ'
 import ContactFooter from './components/ContactFooter'
+import { site } from './data/site'
 
 function App() {
   const [isLoading, setIsLoading] = useState(true)
@@ -72,7 +73,7 @@ function App() {
 
   return (
     <>
-      <a href="#about" className="skip-link">Skip to main content</a>
+      <a href="#main" className="skip-link">{site.skipLink}</a>
       {isOnDark && (
         <div
           className="cursor-glow"
@@ -84,7 +85,7 @@ function App() {
         {isLoading && <PageCurtain />}
       </AnimatePresence>
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
         <About />
         <TechnicalToolkit />

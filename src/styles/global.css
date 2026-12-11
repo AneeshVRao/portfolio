@@ -364,6 +364,45 @@ button, .cta-button {
   width: 100%;
 }
 
+.hero-greeting__title {
+  font-family: var(--font-script);
+  font-size: 22px;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 8px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.hero-greeting__bio {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+}
+
+.hero-greeting__availability {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  margin-top: 10px;
+}
+
+.hero-greeting__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.hero-greeting .project-btn--ghost {
+  color: var(--text-on-dark);
+  border-color: rgba(255, 255, 255, 0.45);
+  background: transparent;
+}
+
 .hero-greeting::before {
   content: '';
   position: absolute;
@@ -397,7 +436,12 @@ button, .cta-button {
 .role-line.active {
   font-weight: 700;
   font-size: clamp(18px, 2.4vw, 26px);
+  color: #fff;
+}
+
+.role-line.active .role-num {
   color: var(--accent);
+  opacity: 1;
 }
 
 .role-num {
@@ -1441,6 +1485,7 @@ button, .cta-button {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    max-width: none;
     object-position: center top;
     mask-image: none;
     -webkit-mask-image: none;
@@ -2375,4 +2420,9 @@ img {
   .cursor-glow {
     display: none;
   }
+}
+
+/* skip-link target: programmatic focus only */
+#main:focus {
+  outline: none;
 }
