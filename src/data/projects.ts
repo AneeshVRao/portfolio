@@ -13,7 +13,7 @@ export interface Project {
   title: string
   tagline: string           // one sentence — shown on card
   description: string       // 2–3 sentences — shown on expanded/modal view
-  tags: string[]            // tech stack tags, max 5
+  tags: string[]            // tech stack tags; card shows the first 5, dialog and filters use all
   status: ProjectStatus
   year: number
   liveUrl?: string          // optional — live-link button, label from liveLinkLabel()
