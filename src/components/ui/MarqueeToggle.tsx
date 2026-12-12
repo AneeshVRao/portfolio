@@ -1,6 +1,6 @@
 import { Pause, Play } from 'lucide-react'
 
-/** Keyboard/screen-reader control for a marquee: hidden until focused. Mouse users click the track instead. */
+/** Pause control for a marquee: hidden until focused for mouse users (they click the track), always shown on touch (CSS, hover: none). */
 export default function MarqueeToggle({ paused, onToggle, pauseLabel, playLabel }: {
   paused: boolean
   onToggle: () => void

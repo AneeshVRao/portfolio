@@ -302,3 +302,12 @@ test('projects copy: plain link labels, one source string, results label, roles,
   const fpga = projects.find(p => p.id === 'fpga-brain-tumor-segmentation')!
   assert.match(fpga.tagline + ' ' + fpga.description, /simulated and implemented on (a|the) Nexys 4 DDR/i)
 })
+
+test('certifications: sub leads with the awards, no inline marks, hex or placeholder spacer', () => {
+  assert.ok(certData.certificationsSection.sub.startsWith('National hackathon finalist'), certData.certificationsSection.sub)
+  const src = read('src/components/Certifications.tsx')
+  assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(src), 'no hex literals')
+  assert.ok(!src.includes('<path'), 'marks live in icons.tsx')
+  assert.ok(!src.includes('Placeholder'), 'no hidden spacer')
+  assert.ok(!src.includes('(opens in a new tab)'), 'new-tab hint from site.ts')
+})

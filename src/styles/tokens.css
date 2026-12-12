@@ -224,6 +224,18 @@
   --navbar-bg-beige: rgba(245, 240, 235, 0.75);
   /* live-status dot in the hero location pill */
   --status-live:     #10b981;
+  /* issuer brand marks: fixed colours, not inverted in dark mode */
+  --brand-google-blue:   #4285F4;
+  --brand-google-green:  #34A853;
+  --brand-google-yellow: #FBBC05;
+  --brand-google-red:    #EA4335;
+  --brand-meta:          #0064E0;
+  --brand-aws:           #FF9900;
+  --brand-nvidia:        #76B900;
+  --brand-deeplearning:  #0A84FF;
+  --brand-ibm:           #0f62fe;
+  --medal-gold:          #FFD700;
+  --medal-silver:        #C0C0C0;
 
   /* ── Fonts ──────────────────────────────────── */
   --font-display:    'Playfair Display', serif;
@@ -288,6 +300,18 @@
   --bg-image-wrap:   rgba(255, 255, 255, 0.02);
   --navbar-bg-dark:  rgba(10, 10, 10, 0.75);
   --status-live:     #10b981;
+  /* issuer brand marks: fixed colours, not inverted in dark mode */
+  --brand-google-blue:   #4285F4;
+  --brand-google-green:  #34A853;
+  --brand-google-yellow: #FBBC05;
+  --brand-google-red:    #EA4335;
+  --brand-meta:          #0064E0;
+  --brand-aws:           #FF9900;
+  --brand-nvidia:        #76B900;
+  --brand-deeplearning:  #0A84FF;
+  --brand-ibm:           #0f62fe;
+  --medal-gold:          #FFD700;
+  --medal-silver:        #C0C0C0;
   --navbar-bg-light: rgba(17, 17, 17, 0.88);
   --navbar-bg-beige: rgba(22, 22, 22, 0.88);
 

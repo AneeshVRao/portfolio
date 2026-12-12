@@ -822,6 +822,44 @@ button {
   outline-offset: 3px;
 }
 
+/* touch: no hover to pause, so the toggle is always shown, under the certificate band */
+@media (hover: none) {
+  .certifications .certifications-marquee {
+    padding-bottom: 64px;
+  }
+
+  .certifications-marquee .marquee-toggle {
+    z-index: 3;
+    top: auto;
+    right: auto;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    width: auto;
+    height: 36px;
+    margin: 0;
+    padding: 0 16px;
+    overflow: visible;
+    clip: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  .certifications-marquee .marquee-toggle::before {
+    content: '';
+    position: absolute;
+    inset: -4px 0;
+  }
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .marquee-track,
   .certifications-track {
@@ -1554,7 +1592,8 @@ button {
 
 /* ── Certifications Section ────────────────── */
 .certifications {
-  padding: var(--section-pad) 0;
+  /* bottom matches sub -> cards (48 + the band's 16) so the band sits evenly */
+  padding: var(--section-pad) 0 var(--head-gap-content);
   background-color: var(--bg-light);
   overflow: hidden;
   border-top: 1px solid var(--border);
@@ -1574,7 +1613,7 @@ button {
   content: '';
   position: absolute;
   top: 0;
-  width: 150px;
+  width: clamp(24px, 8vw, 150px);
   height: 100%;
   z-index: 2;
   pointer-events: none;
@@ -1593,6 +1632,7 @@ button {
 .certifications-track {
   display: flex;
   gap: 20px;
+  padding-right: 20px; /* trailing gap: a third of the track = one copy exactly, so the loop has no jump */
   width: max-content;
   animation: scrollMarquee 60s linear infinite;
 }
@@ -1611,7 +1651,7 @@ button {
   align-self: flex-start;
   margin-top: auto;
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: var(--fs-label);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1684,9 +1724,21 @@ button {
   gap: 6px;
 }
 
+.cert-card__meta svg {
+  flex-shrink: 0;
+}
+
+.cert-icon { color: var(--text-primary); }
+.cert-icon--aws { color: var(--brand-aws); }
+.cert-icon--nvidia { color: var(--brand-nvidia); }
+.cert-icon--deeplearning { color: var(--brand-deeplearning); }
+.cert-icon--gold { color: var(--medal-gold); }
+.cert-icon--silver { color: var(--medal-silver); }
+.cert-icon--accent { color: var(--accent); }
+
 .cert-card__issuer {
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: var(--fs-label);
   font-weight: 500;
   color: var(--text-secondary);
   white-space: nowrap;
@@ -1702,19 +1754,10 @@ button {
   line-height: 1.35;
   margin: 0;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  height: 35px;
-}
-
-.cert-card__credential-id {
-  font-family: var(--font-body);
-  font-size: 11px;
-  color: var(--text-secondary); /* Contrast ratio fix: secondary text is higher contrast */
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  height: calc(3 * 1.35em);
 }
 
 .cert-card__skills {
@@ -1726,8 +1769,8 @@ button {
 
 .cert-card__skill-tag {
   font-family: var(--font-body);
-  font-size: 11px;
-  padding: 2px 6px;
+  font-size: var(--fs-label);
+  padding: 3px 8px;
   border-radius: 999px;
   background: var(--bg-ghost);
   border: 1px solid var(--border);
@@ -1741,8 +1784,9 @@ button {
   align-items: center;
   justify-content: center;
   width: 100%;
+  min-height: 36px;
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: var(--fs-label);
   font-weight: 600;
   color: var(--accent-text);
   background: var(--accent-light);
