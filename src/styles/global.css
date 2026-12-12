@@ -1603,6 +1603,20 @@ button {
   }
 }
 
+/* stat cards on a phone, after the 768 rules so they win */
+@media (max-width: 576px) {
+  /* two columns on a phone: the longest label word (Certifications) must fit the card */
+  .stats-grid .stat-card { padding: 20px 16px; }
+  .stat-label { font-size: var(--fs-label); letter-spacing: 0.03em; }
+  .stat-label--row { flex-wrap: wrap; row-gap: 4px; }
+  .stat-label--row .stat-card__chevron { margin-left: auto; }
+}
+
+/* under 360px the 2,956 figure alone is wider than a half-width card */
+@media (max-width: 359px) {
+  .stats-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ── Typewriter Cursor ──────────────────────── */
 .typewriter-cursor {
   color: var(--accent);
@@ -2542,9 +2556,12 @@ img {
   font-family: var(--font-body);
 }
 
-.filter-pill:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+/* the active pill keeps white on orange: a touch tap leaves :hover on it */
+@media (hover: hover) {
+  .filter-pill:not(.filter-pill--active):hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
 }
 
 .filter-pill--active {
