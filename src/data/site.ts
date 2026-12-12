@@ -11,7 +11,7 @@ export const site = {
     { id: 'faq', label: 'FAQ' },
     { id: 'contact', label: 'Contact' },
   ],
-  navCta: 'Download résumé',
+  navCta: 'Résumé',
   themeToggle: { toDark: 'Switch to dark theme', toLight: 'Switch to light theme' },
   phone: { display: '+91 9611476544', href: 'tel:+919611476544', reveal: 'Reveal Phone Number' },
   menu: 'Menu',

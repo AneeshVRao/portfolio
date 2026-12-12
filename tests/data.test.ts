@@ -156,3 +156,9 @@ test('no hard-coded copy left in components', () => {
     assert.ok(!src.includes(s), `components still hard-code: ${JSON.stringify(s)}`)
   }
 })
+
+test('nav résumé label matches the hero', async () => {
+  const { site } = await import('../src/data/site.ts')
+  const { hero } = await import('../src/data/hero.ts')
+  assert.equal(site.navCta, hero.ctas.resume.label)
+})
