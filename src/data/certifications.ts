@@ -12,7 +12,7 @@ export interface Certification {
 export const certificationsSection = {
   eyebrow: 'Credentials',
   heading: 'Certifications & Achievements',
-  sub: 'Coursework in UX design, front-end development and data science, plus national and international awards.',
+  sub: 'National hackathon finalist and Olympiad medals, plus 13 verified courses in front-end, UX and data science.',
   awardBadge: 'Award',
   verify: 'Verify Credential',
   pause: 'Pause scrolling certificates',

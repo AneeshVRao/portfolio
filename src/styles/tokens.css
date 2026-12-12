@@ -219,14 +219,48 @@
   --bg-tag:          rgba(0, 0, 0, 0.04);
   --border-tag:      rgba(0, 0, 0, 0.01);
   --bg-image-wrap:   rgba(0, 0, 0, 0.02);
-  --navbar-bg-dark:  rgba(13, 13, 13, 0.85);
-  --navbar-bg-light: rgba(255, 255, 255, 0.88);
-  --navbar-bg-beige: rgba(245, 240, 235, 0.88);
+  --navbar-bg-dark:  rgba(10, 10, 10, 0.75);
+  --navbar-bg-light: rgba(255, 255, 255, 0.75);
+  --navbar-bg-beige: rgba(245, 240, 235, 0.75);
+  /* live-status dot in the hero location pill */
+  --status-live:     #10b981;
+  --border-on-dark:      rgba(255, 255, 255, 0.2);
+  --monogram-on-dark:    rgba(255, 255, 255, 0.16); /* REFINE OC-7 */
+  /* fixed bases for tints and shadows (same in both themes, so dark shadows keep their value) */
+  --ink-white:           #ffffff;
+  --ink-black:           #000000;
+  --ink-grey:            #808080;
+  --accent-tint-base:    #c0520a;
+  /* issuer brand marks: fixed colours, not inverted in dark mode */
+  --brand-google-blue:   #4285F4;
+  --brand-google-green:  #34A853;
+  --brand-google-yellow: #FBBC05;
+  --brand-google-red:    #EA4335;
+  --brand-meta:          #0064E0;
+  --brand-aws:           #FF9900;
+  --brand-nvidia:        #76B900;
+  --brand-deeplearning:  #0A84FF;
+  --brand-ibm:           #0f62fe;
+  --medal-gold:          #FFD700;
+  --medal-silver:        #C0C0C0;
 
   /* ── Fonts ──────────────────────────────────── */
   --font-display:    'Playfair Display', serif;
   --font-body:       'DM Sans', sans-serif;
   --font-script:     'Dancing Script', cursive;
+
+  /* ── Rhythm ─────────────────────────────────── */
+  --section-pad:        80px;
+  --head-gap-eyebrow:   20px;
+  --head-gap-sub:       12px;
+  --head-gap-content:   48px;
+  --control-h:          40px;
+
+  /* ── Small type ramp (display sizes stay as clamp()s) ── */
+  --fs-label:   12px;
+  --fs-small:   13px;
+  --fs-ui:      14px;
+  --fs-body-s:  15px;
 
   /* ── Hero gradient overlay ──────────────────── */
   --hero-overlay: linear-gradient(
@@ -271,7 +305,27 @@
   --bg-tag:          rgba(255, 255, 255, 0.05);
   --border-tag:      rgba(255, 255, 255, 0.03);
   --bg-image-wrap:   rgba(255, 255, 255, 0.02);
-  --navbar-bg-dark:  rgba(8, 8, 8, 0.85);
+  --navbar-bg-dark:  rgba(10, 10, 10, 0.75);
+  --status-live:     #10b981;
+  --border-on-dark:      rgba(255, 255, 255, 0.2);
+  --monogram-on-dark:    rgba(255, 255, 255, 0.16); /* REFINE OC-7 */
+  /* fixed bases for tints and shadows (same in both themes, so dark shadows keep their value) */
+  --ink-white:           #ffffff;
+  --ink-black:           #000000;
+  --ink-grey:            #808080;
+  --accent-tint-base:    #c0520a;
+  /* issuer brand marks: fixed colours, not inverted in dark mode */
+  --brand-google-blue:   #4285F4;
+  --brand-google-green:  #34A853;
+  --brand-google-yellow: #FBBC05;
+  --brand-google-red:    #EA4335;
+  --brand-meta:          #0064E0;
+  --brand-aws:           #FF9900;
+  --brand-nvidia:        #76B900;
+  --brand-deeplearning:  #0A84FF;
+  --brand-ibm:           #0f62fe;
+  --medal-gold:          #FFD700;
+  --medal-silver:        #C0C0C0;
   --navbar-bg-light: rgba(17, 17, 17, 0.88);
   --navbar-bg-beige: rgba(22, 22, 22, 0.88);
 

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import heroPhoto from '../assets/images/hero-photo.webp'
 import { hero } from '../data/hero'
+import { site } from '../data/site'
 
 const roles = hero.roles.map((label, i) => ({ num: String(i + 1).padStart(2, '0'), label, active: i === 0 }))
 
@@ -38,7 +39,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: (isMobileView ? 0.6 : 0.6) + index * 0.15, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="role-num">{r.num}</span>
+          <span className="role-num" aria-hidden="true">{r.num}</span>
           <span>{r.label}</span>
         </motion.div>
       ))}
@@ -56,8 +57,8 @@ export default function Hero() {
     if (!startTyping) return
 
     if (typedText.length === phrase.length) {
-      // Hide cursor 1 second after typing finishes
-      const cursorTimer = window.setTimeout(() => setShowCursor(false), 1000)
+      // Hide cursor ~2s after typing finishes (REFINE OC-8: no endless blink)
+      const cursorTimer = window.setTimeout(() => setShowCursor(false), 2000)
       return () => window.clearTimeout(cursorTimer)
     }
 
@@ -135,7 +136,7 @@ export default function Hero() {
           <p className="hero-greeting__availability">{hero.availability}</p>
           <div className="hero-greeting__actions">
             <a className="project-btn project-btn--primary" href={`${import.meta.env.BASE_URL}${hero.ctas.resume.href}`} target="_blank" rel="noopener noreferrer">
-              {hero.ctas.resume.label}
+              {hero.ctas.resume.label}<span className="sr-only">{site.pdfNewTab}</span>
             </a>
             <a className="project-btn project-btn--ghost" href={hero.ctas.email.href}>
               {hero.ctas.email.label}

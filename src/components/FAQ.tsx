@@ -14,24 +14,14 @@ export default function FAQ() {
   }
 
   return (
-    <section id="faq" aria-label="Frequently asked questions" style={{ background: 'var(--bg-white)', padding: '80px 0' }}>
+    <section id="faq" aria-label="Frequently asked questions" className="section section--white">
       <div className="container">
         <div className="faq-grid">
-          {/* Left Column: Heading + Call to Action */}
-          <FadeUp>
+          {/* Heading (left column on desktop) */}
+          <FadeUp className="faq-grid__head">
             <SectionEyebrow>{faqSection.eyebrow}</SectionEyebrow>
             <h2 className="section-heading">{faqSection.heading}</h2>
-            <p className="section-sub" style={{ marginBottom: 32 }}>
-              {faqSection.sub}
-            </p>
-            <motion.a 
-              whileTap={{ scale: 0.97 }}
-              href={site.email.href} 
-              className="pain__checklist-btn"
-              style={{ display: 'inline-flex', marginTop: 0 }}
-            >
-              {faqSection.cta}
-            </motion.a>
+            <p className="section-sub faq-grid__sub">{faqSection.sub}</p>
           </FadeUp>
 
           {/* Right Column: Accordion List */}
@@ -49,11 +39,7 @@ export default function FAQ() {
                       aria-controls={`faq-panel-${faq.id}`}
                     >
                       <span>{faq.q}</span>
-                      <span className="faq-item__icon" style={{
-                        transform: isOpen ? 'rotate(135deg)' : 'rotate(0deg)',
-                        transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-                        display: 'inline-block'
-                      }}>
+                      <span className={`faq-item__icon ${isOpen ? 'faq-item__icon--open' : ''}`} aria-hidden="true">
                         <Plus size={18} />
                       </span>
                     </button>
@@ -69,7 +55,6 @@ export default function FAQ() {
                           exit={{ height: 0, opacity: 0 }}
                           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                           className="faq-item__panel-motion"
-                          style={{ overflow: 'hidden' }}
                         >
                           <div className="faq-item__content">
                             {faq.a}
@@ -82,6 +67,17 @@ export default function FAQ() {
               )
             })}
           </div>
+
+          {/* CTA: under the heading on desktop, after the questions when stacked */}
+          <FadeUp className="faq-grid__cta">
+            <motion.a
+              whileTap={{ scale: 0.97 }}
+              href={site.email.href}
+              className="pain__checklist-btn faq-grid__cta-btn"
+            >
+              {faqSection.cta}
+            </motion.a>
+          </FadeUp>
         </div>
       </div>
     </section>

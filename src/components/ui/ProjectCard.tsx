@@ -1,5 +1,6 @@
-import { ExternalLink } from 'lucide-react'
-import { STATUS_LABELS, type Project } from '../../data/projects'
+import { ArrowUpRight, ExternalLink } from 'lucide-react'
+import { STATUS_LABELS, projectsSection, type Project } from '../../data/projects'
+import { site } from '../../data/site'
 import { GithubIcon } from './icons'
 import { getImageUrl } from '../../utils/images'
 import { liveLinkLabel, liveLinkName } from '../../utils/links'
@@ -40,8 +41,6 @@ export default function ProjectCard({ project, variant, onClick }: Props) {
           ) : project.title}
         </h3>
         <p className="project-card__tagline">{project.tagline}</p>
-        {/* featured card without a screenshot shows its description instead of an empty band */}
-        {variant === 'featured' && !project.image && <p className="project-card__desc">{project.description}</p>}
         <div className="project-card__tags">
           {project.tags.slice(0, 5).map(t => <span key={t} className="project-tag">{t}</span>)}
         </div>
@@ -54,7 +53,7 @@ export default function ProjectCard({ project, variant, onClick }: Props) {
               className="project-btn project-btn--primary"
               aria-label={liveLinkName(project.title, project.liveUrl)}
             >
-              <ExternalLink size={14} /> {liveLinkLabel(project.liveUrl)}
+              <ExternalLink size={14} aria-hidden="true" /> {liveLinkLabel(project.liveUrl)}
             </a>
           )}
           {project.links?.map(l => (
@@ -64,9 +63,9 @@ export default function ProjectCard({ project, variant, onClick }: Props) {
               target="_blank"
               rel="noopener noreferrer"
               className="project-btn project-btn--ghost"
-              aria-label={`${project.title} ${l.label.replace(' ↗', '')} (opens in a new tab)`}
+              aria-label={`${project.title} ${l.label}${site.newTab}`}
             >
-              {l.label}
+              <ArrowUpRight size={14} aria-hidden="true" /> {l.label}
             </a>
           ))}
           {project.repoUrl && (
@@ -75,9 +74,9 @@ export default function ProjectCard({ project, variant, onClick }: Props) {
               target="_blank" 
               rel="noopener noreferrer" 
               className="project-btn project-btn--ghost"
-              aria-label={`View ${project.title} source code on GitHub (opens in a new tab)`}
+              aria-label={`${projectsSection.sourceAria(project.title)}${site.newTab}`}
             >
-              <GithubIcon size={14} /> GitHub
+              <GithubIcon size={14} /> {projectsSection.sourceCode}
             </a>
           )}
         </div>

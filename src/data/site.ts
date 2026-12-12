@@ -12,6 +12,8 @@ export const site = {
     { id: 'contact', label: 'Contact' },
   ],
   navCta: 'Résumé',
+  pdfNewTab: ' (PDF, opens in a new tab)',
+  newTab: ' (opens in a new tab)',
   themeToggle: { toDark: 'Switch to dark theme', toLight: 'Switch to light theme' },
   phone: { display: '+91 9611476544', href: 'tel:+919611476544', reveal: 'Reveal Phone Number' },
   menu: 'Menu',
@@ -22,12 +24,11 @@ export const site = {
     marqueePlay: 'Play scrolling banner',
     emailTitle: 'Email',
     phoneTitle: 'Phone',
-    headline: 'Want to build something together?',
+    headline: 'Hiring for Jan–Jul 2027?',
     copyright: 'Aneesh Venkatesha Rao. All Rights Reserved.',
     social: {
       linkedin: { href: 'https://www.linkedin.com/in/aneesh-venkatesha-rao/', label: 'LinkedIn Profile (opens in a new tab)' },
       github: { href: 'https://github.com/AneeshVRao', label: 'GitHub Profile (opens in a new tab)' },
-      email: 'Send Email',
     },
   },
 }

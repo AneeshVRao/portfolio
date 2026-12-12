@@ -50,7 +50,11 @@ test('featured projects', () => {
 })
 
 test('featured skills', () => {
-  assert.ok(skills.filter(s => s.featured).length <= 6)
+  // owner, 2026-12-12: featured = "what I use most"; cap 9. Later the same day: FPGA featured, Embedded C added (Hardware & Systems).
+  const featured = skills.filter(s => s.featured).map(s => s.name)
+  assert.ok(featured.length <= 9)
+  assert.deepEqual(featured.sort(), ['Docker', 'Embedded C', 'FPGA', 'FastAPI', 'LLMs', 'PostgreSQL', 'Python', 'RAG', 'Verilog'])
+  assert.equal(skills.find(s => s.name === 'Embedded C')?.category, 'Hardware & Systems')
 })
 
 test('resume facts', () => {
@@ -80,7 +84,7 @@ test('owner-confirmed facts', () => {
 test('banned copy', () => {
   const files = [...walk('src/data'), ...walk('src/components')].filter(f => /\.(ts|tsx)$/.test(f))
   const banned = ['Sophomore', '2nd Year', '30+', '10+', 'Kubeflow', 'coordinator', '500+', 'state-of-the-art',
-    'Yes!', 'For further more', 'Click Here', 'Click here', '75K+', 'EmailJS', 'emailjs', 'alert(']
+    'Yes!', 'For further more', 'Click Here', 'Click here', '75K+', 'EmailJS', 'emailjs', 'alert(', 'curated selection', 'premium', 'glassmorphic', 'Sleek', 'utilizing']
   const hits = files.flatMap(f => banned.filter(b => read(f).includes(b)).map(b => `${f}: ${b}`))
   assert.deepEqual(hits, [])
 })
@@ -105,9 +109,10 @@ test('mixxx wording', () => {
 })
 
 test('availability', async () => {
+  // owner facts, 2026-12-12 (REFINE.md §14)
   const { hero } = await import('../src/data/hero.ts')
-  assert.equal(hero.availability, 'Open to AI / backend internships in 2027')
-  assert.ok(faqs.some(f => f.a.includes('Open to AI / backend internships in 2027')))
+  assert.equal(hero.availability, 'Open to AI / backend internships and research roles, Jan–Jul 2027')
+  assert.ok(faqs.some(f => f.a.includes('Available Jan–Jul 2027: remote from January, remote or on-site from May. Open to relocating.')))
 })
 
 test('index.html meta', () => {
@@ -136,9 +141,9 @@ test('formatContributions', async () => {
 
 test('liveLinkLabel', async () => {
   const { liveLinkLabel } = await import('../src/utils/links.ts')
-  assert.equal(liveLinkLabel('https://pypi.org/project/contextcraft-py/'), 'PyPI ↗')
-  assert.equal(liveLinkLabel('https://play.google.com/store/apps/details?id=ai.uktam'), 'Play Store ↗')
-  assert.equal(liveLinkLabel('https://x.vercel.app'), 'Live ↗')
+  assert.equal(liveLinkLabel('https://pypi.org/project/contextcraft-py/'), 'PyPI')
+  assert.equal(liveLinkLabel('https://play.google.com/store/apps/details?id=ai.uktam'), 'Play Store')
+  assert.equal(liveLinkLabel('https://x.vercel.app'), 'Live')
 })
 
 test('liveLinkName', async () => {
@@ -187,7 +192,7 @@ test('link check covers footer, GitHub card and experience links', async () => {
 test('Uktam.ai links: Play Store, website and repo', async () => {
   const uktam = projects.find(p => p.id === 'uktam')!
   assert.equal(uktam.liveUrl, 'https://play.google.com/store/apps/details?id=ai.uktam')
-  assert.deepEqual(uktam.links, [{ label: 'Website ↗', href: 'https://uktam-web.vercel.app' }])
+  assert.deepEqual(uktam.links, [{ label: 'Website', href: 'https://uktam-web.vercel.app' }])
   assert.equal(uktam.repoUrl, 'https://github.com/Uktam-ai/uktam-web')
   const exp = experienceData.find(e => e.id === 'uktam-cofounder')!
   assert.deepEqual(exp.links, [
@@ -203,4 +208,137 @@ test('cards matched by the LLMs filter show the LLMs tag', () => {
   const llm = projects.filter(p => p.tags.includes('LLMs'))
   assert.deepEqual(llm.map(p => p.id).sort(), ['dev-saarathi', 'humanify', 'stratos', 'uktam'])
   for (const p of llm) assert.ok(p.tags.slice(0, 5).includes('LLMs'), `${p.id}: ${p.tags}`)
+})
+
+test('no inline layout on sections', () => {
+  // rules/architecture.md: no inline styles for layout; sections take .section + a band modifier
+  const dir = 'src/components'
+  const hits = fs.readdirSync(path.join(root, dir)).filter(f => f.endsWith('.tsx'))
+    .flatMap(f => read(path.join(dir, f)).split('\n').filter(l => l.includes('<section') && l.includes('style={{')).map(l => `${f}: ${l.trim()}`))
+  assert.deepEqual(hits, [])
+})
+
+test('hero copy says NIT Warangal once, in the roles', async () => {
+  const { hero } = await import('../src/data/hero.ts')
+  assert.ok(hero.roles.includes('3rd-year ECE @ NIT Warangal'), `roles ${hero.roles}`)
+  assert.ok(!hero.bio.includes('NIT Warangal'), hero.bio)
+})
+
+test('résumé links share one PDF/new-tab hint from site.ts', async () => {
+  const { site } = await import('../src/data/site.ts')
+  assert.equal(site.pdfNewTab, ' (PDF, opens in a new tab)')
+  for (const f of ['src/components/Hero.tsx', 'src/components/Navbar.tsx']) {
+    assert.ok(read(f).includes('site.pdfNewTab'), `${f} renders site.pdfNewTab`)
+    assert.ok(!read(f).includes('(PDF, opens in a new tab)'), `${f} hard-codes the hint`)
+  }
+})
+
+test('about: short stat label and a heatmap caption that matches the grid', () => {
+  assert.ok(aboutData.stats.some(s => s.label === 'Years coding'), aboutData.stats.map(s => s.label).join(', '))
+  assert.equal((aboutData.githubCard as Record<string, string>).heatmapCaption, 'Last 12 months')
+})
+
+test('about: no inline layout styles', () => {
+  const inline = read('src/components/About.tsx').match(/style=\{\{[^}]*\}\}/g) ?? []
+  assert.deepEqual(inline.filter(s => /display|justifyContent|fontSize|cursor|textAlign|width/.test(s)), [])
+})
+
+test('toolkit: hardware second, Vercel under cloud, one name, sub explains the highlight', async () => {
+  const { categories, skillsSection } = await import('../src/data/skills.ts')
+  assert.equal(categories[1], 'Hardware & Systems')
+  assert.equal(skills.find(s => s.id === 'vercel')?.category, 'Cloud, Infra & Tools')
+  assert.equal(skillsSection.eyebrow, 'Toolkit')
+  assert.match(skillsSection.sub, /what I use most/)
+})
+
+test('experience: honest sub, Work badge, graduation year, coursework, no repeated stats', async () => {
+  const { experienceSection } = await import('../src/data/experience.ts')
+  assert.ok(!/chronological|leadership/i.test(experienceSection.sub), experienceSection.sub)
+  assert.equal(experienceSection.badges.work, 'Work')
+  const nitw = experienceData.find(e => e.id === 'nitw')!
+  assert.match(nitw.period, /2028/)
+  // owner fact, 2026-12-12
+  assert.equal(nitw.description, 'Relevant coursework: Data Structures, Digital System Design, Digital Circuit Design, Signals and Systems, Probability and Stochastic Processes, Digital Signal Processing, Microcontrollers, Data Networks.')
+  const all = experienceData.flatMap(e => [e.title, e.subtitle, e.description ?? '', ...(e.highlights ?? [])]).join(' ')
+  assert.ok(!/Honou?rs|\bMinor\b/.test(all), 'no Honors/Minor')
+  const highlights = experienceData.flatMap(e => e.highlights ?? [])
+  assert.ok(!highlights.some(h => /20\+ (GitHub |public )?repositories/.test(h) || h.includes('13 professional certifications')), 'stats live in About')
+  assert.ok(highlights.includes('Built a Zoom-like video conferencing web app with real-time WebRTC peer connections and room management'), 'owner: keep as is')
+  for (const e of experienceData) assert.ok((e.highlights ?? []).every(h => !h.endsWith('.')), `${e.id}: bullets end without a period`)
+})
+
+test('visibleProjects: featured row, More only on All, filters show every match', async () => {
+  const { visibleProjects } = await import('../src/utils/filters.ts')
+  const collapsed = visibleProjects(projects, true, false)
+  assert.equal(collapsed.featured.length, 4)
+  assert.equal(collapsed.standard.length, 0)
+  assert.equal(collapsed.showMore, true)
+  const open = visibleProjects(projects, true, true)
+  assert.deepEqual(open.standard.map(p => p.id), projects.filter(p => !p.featured).map(p => p.id))
+  const subset = projects.filter(p => p.tags.includes('Python'))
+  assert.ok(subset.length >= 3)
+  const f = visibleProjects(subset, false, false)
+  assert.equal(f.showMore, false)
+  assert.deepEqual([...f.featured, ...f.standard].map(p => p.id).sort(), subset.map(p => p.id).sort())
+  const noFeatured = projects.filter(p => !p.featured).slice(0, 3)
+  assert.deepEqual(visibleProjects(noFeatured, false, false).featured, [])
+})
+
+test('projects copy: plain link labels, one source string, results label, roles, FPGA board', async () => {
+  const { projectsSection } = await import('../src/data/projects.ts')
+  assert.ok(projects.every(p => (p.links ?? []).every(l => !l.label.includes('↗'))))
+  assert.ok(!projectsSection.githubCard.cta.includes('↗'))
+  const card = read('src/components/ui/ProjectCard.tsx')
+  assert.ok(card.includes('projectsSection.sourceCode') && !card.includes('> GitHub'), 'card uses the shared source string')
+  assert.ok(read('src/components/Projects.tsx').includes('projectsSection.sourceCode'))
+  // the live region names what is on screen, and the filter, so equal counts still announce
+  assert.equal(projectsSection.resultsLabel(4, projectsSection.allFilter), 'Showing 4 projects')
+  assert.equal(projectsSection.resultsLabel(3, 'Python'), 'Showing 3 Python projects')
+  assert.equal(projectsSection.resultsLabel(1, 'Next.js'), 'Showing 1 Next.js project')
+  assert.equal(projectsSection.resultsLabel(2, projectsSection.otherFilter), 'Showing 2 other projects')
+  assert.ok(read('src/components/Projects.tsx').includes('resultsLabel(featured.length + standard.length, activeTag)'), 'announces the visible count')
+  const roles = Object.fromEntries(projects.filter(p => p.role).map(p => [p.id, p.role]))
+  assert.deepEqual(roles, {
+    uktam: 'Co-founder; built the website, leads Android QA, scoped the iOS port',
+    shabdsetu: 'Team co-lead; led the web app',
+    'dev-saarathi': "Duo project; helped in the distributed backend (AWS Lambda, Bedrock, DynamoDB, S3) and the extension's packaging and release",
+    stratos: 'Duo project',
+  })
+  const fpga = projects.find(p => p.id === 'fpga-brain-tumor-segmentation')!
+  assert.match(fpga.tagline + ' ' + fpga.description, /simulated and implemented on (a|the) Nexys 4 DDR/i)
+})
+
+test('certifications: sub leads with the awards, no inline marks, hex or placeholder spacer', () => {
+  assert.ok(certData.certificationsSection.sub.startsWith('National hackathon finalist'), certData.certificationsSection.sub)
+  const src = read('src/components/Certifications.tsx')
+  assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(src), 'no hex literals')
+  assert.ok(!src.includes('<path'), 'marks live in icons.tsx')
+  assert.ok(!src.includes('Placeholder'), 'no hidden spacer')
+  assert.ok(!src.includes('(opens in a new tab)'), 'new-tab hint from site.ts')
+})
+
+test('faq: short intro, three questions, availability and FPGA agree with the rest of the site', async () => {
+  const { faqSection } = await import('../src/data/faqs.ts')
+  assert.ok(faqSection.sub.split(/\s+/).length <= 20, faqSection.sub)
+  assert.equal(faqs.length, 3)
+  assert.ok(faqs.every(f => !/freelance/i.test(f.q + f.a)))
+  assert.ok(faqs.some(f => f.a.includes('Available Jan–Jul 2027: remote from January, remote or on-site from May. Open to relocating.')))
+  assert.ok(faqs.some(f => /simulated and implemented on the Nexys 4 DDR board/.test(f.a)), 'FPGA wording matches the project card')
+  assert.ok(!read('src/components/FAQ.tsx').includes('style={{'), 'no inline styles')
+})
+
+test('footer: résumé at the end, one email label, owner headline, no inline styles', async () => {
+  const { site } = await import('../src/data/site.ts')
+  const { faqSection } = await import('../src/data/faqs.ts')
+  const src = read('src/components/ContactFooter.tsx')
+  assert.ok(src.includes('site.navCta') && src.includes('BASE_URL}resume.pdf'), 'résumé pill in the footer')
+  assert.equal(site.email.cta, 'Email me')
+  assert.equal(faqSection.cta, 'Email me')
+  assert.equal(site.footer.headline, 'Hiring for Jan–Jul 2027?')
+  assert.ok(!('email' in site.footer.social), 'envelope social link removed')
+  assert.ok(!src.includes('<Mail'), 'no envelope icon')
+  assert.ok(!src.includes('style={{'), 'no inline styles')
+  // phones draw the CTA first, so it comes first in the DOM (Tab order); grid areas place it on wide screens
+  assert.ok(src.indexOf('className="footer-cta"') < src.indexOf('className="footer-contact"'), 'CTA before contact details in the DOM')
+  assert.ok(!/\.footer-cta\s*\{[^}]*order:/.test(read('src/styles/global.css')), 'no CSS order on the footer CTA')
 })

@@ -1,5 +1,6 @@
-import { Briefcase, GraduationCap, Rocket, School } from 'lucide-react'
+import { ArrowUpRight, Briefcase, GraduationCap, Rocket, School } from 'lucide-react'
 import { experienceData, experienceSection } from '../data/experience'
+import { site } from '../data/site'
 import FadeUp from './ui/FadeUp'
 import SectionEyebrow from './ui/SectionEyebrow'
 
@@ -7,7 +8,7 @@ const ICONS = { 'graduation-cap': GraduationCap, briefcase: Briefcase, school: S
 
 export default function Experience() {
   return (
-    <section id="experience" aria-label="Education and experience" style={{ background: 'var(--bg-light)', padding: '80px 0', overflow: 'hidden' }}>
+    <section id="experience" aria-label="Education and experience" className="section section--light">
       <div className="container">
         <FadeUp>
           <SectionEyebrow>{experienceSection.eyebrow}</SectionEyebrow>
@@ -44,10 +45,7 @@ export default function Experience() {
                       <div className={`timeline-card ${item.accent ? 'timeline-card--accent' : ''}`}>
                         <div className="timeline-card__header">
                           <span className="timeline-card__period">{item.period}</span>
-                          <span className="timeline-card__badge" style={{
-                            background: item.type === 'education' ? 'var(--icon-teal-bg)' : 'var(--accent-light)',
-                            color: item.type === 'education' ? 'var(--icon-teal-text)' : 'var(--accent-text)'
-                          }}>
+                          <span className={`timeline-card__badge timeline-card__badge--${item.type === 'education' ? 'education' : 'work'}`}>
                             {item.type === 'education' ? experienceSection.badges.education : experienceSection.badges.work}
                           </span>
                         </div>
@@ -67,7 +65,7 @@ export default function Experience() {
                           <div className="timeline-card__links">
                             {item.links.map(link => (
                               <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="project-btn project-btn--ghost">
-                                {link.label} ↗<span className="sr-only">{experienceSection.newTab}</span>
+                                {link.label} <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only">{site.newTab}</span>
                               </a>
                             ))}
                           </div>

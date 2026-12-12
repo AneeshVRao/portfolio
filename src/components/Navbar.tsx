@@ -166,7 +166,7 @@ export default function Navbar() {
               onClick={() => setMenuActive(false)}
               style={{ marginBottom: menuActive ? '10px' : '0' }}
             >
-              {site.navCta}<span className="sr-only"> (PDF, opens in a new tab)</span>
+              {site.navCta}<span className="sr-only">{site.pdfNewTab}</span>
             </a>
 
             {/* Desktop Theme Toggle */}

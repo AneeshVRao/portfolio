@@ -21,6 +21,7 @@ export interface Project {
   repoUrl?: string          // optional — shows "GitHub" button
   image?: string            // path relative to /src/assets/images/
   featured: boolean         // featured = larger card in grid
+  role?: string             // optional — what Aneesh did, shown in the dialog; omit unless the owner confirmed it
 }
 
 export const STATUS_LABELS: Record<ProjectStatus, { label: string; color: string; bg: string }> = {
@@ -36,8 +37,13 @@ export const projectsSection = {
   sub: 'A selection of real products, tools, and experiments.',
   hint: 'Tap or click a card for details',
   filterLabel: 'Filter projects by technology',
-  closeModal: 'Close modal',
-  sourceCode: 'Source Code',
+  closeModal: 'Close project details',
+  sourceCode: 'Source code',
+  sourceAria: (title: string) => `${title} source code on GitHub`,
+  roleLabel: 'Role',
+  // live region: the cards on screen, named by the filter ('All' adds no word, 'Other' reads as 'other')
+  resultsLabel: (n: number, tag: string) =>
+    `Showing ${n} ${tag === 'All' ? '' : `${tag === 'Other' ? 'other' : tag} `}project${n === 1 ? '' : 's'}`,
   moreButton: 'More Projects',
   lessButton: 'Show Less',
   // tags shown as filters even when only one project uses them (tags used by 2+ projects are always shown)
@@ -47,7 +53,7 @@ export const projectsSection = {
     href: 'https://github.com/AneeshVRao',
     title: 'More on GitHub',
     body: '20+ repositories, including coursework and experiments.',
-    cta: 'Open GitHub ↗',
+    cta: 'Open GitHub',
   },
 }
 
@@ -62,16 +68,17 @@ export const projects: Project[] = [
     status: 'shipped',
     year: 2026,
     liveUrl: 'https://play.google.com/store/apps/details?id=ai.uktam',
-    links: [{ label: 'Website ↗', href: 'https://uktam-web.vercel.app' }],
+    links: [{ label: 'Website', href: 'https://uktam-web.vercel.app' }],
     repoUrl: 'https://github.com/Uktam-ai/uktam-web',
     image: 'projects/uktam.webp',
     featured: true,
+    role: 'Co-founder; built the website, leads Android QA, scoped the iOS port',
   },
   {
     id: 'contextcraft',
     title: 'ContextCraft',
     tagline: 'CLI + API + Web UI that indexes codebases with tree-sitter, pgvector, and Cohere.',
-    description: 'An autonomous codebase indexing and semantic search system. It parses source files into AST-aware chunks using tree-sitter, maps internal import dependency graphs, enriches nodes with git metadata, and stores vector embeddings in pgvector. Implements a hybrid lexical-semantic search query pipeline with Cohere reranking for precise developer contextual answers.',
+    description: 'Indexes a codebase so you can search it by meaning. It splits source files into AST-aware chunks with tree-sitter, maps the import graph, adds git metadata, and stores embeddings in pgvector. Search combines keyword and vector matches, then reranks them with Cohere.',
     tags: ['Python', 'tree-sitter', 'pgvector', 'FastAPI', 'Cohere'],
     status: 'shipped',
     year: 2026,
@@ -102,26 +109,28 @@ export const projects: Project[] = [
     liveUrl: 'https://shabdsetu.vercel.app',
     image: 'projects/shabdsetu.webp',
     featured: true,
+    role: 'Team co-lead; led the web app',
   },
 
   // ── Standard ──────────────────────────────────────────────
   {
     id: 'dev-saarathi',
     title: 'Dev-Saarathi',
-    tagline: 'VS Code AI Copilot supporting voice and text in 11 Indian languages.',
-    description: 'A modern VS Code AI copilot supporting dual voice and text interactions in 11 Indian regional languages. Powered by Amazon Bedrock Nova Pro and Amazon Transcribe for highly accurate voice-to-text, it acts as a localized developer companion. Features include syntax highlighting, localized explanations, and one-click code modification insertion.',
+    tagline: 'A VS Code AI assistant you can talk or type to in 11 Indian languages.',
+    description: 'A VS Code extension that takes voice or text in 11 Indian languages. Amazon Transcribe turns speech into text and Amazon Bedrock Nova Pro answers; it explains code in your language, highlights it, and can insert a suggested change in one click.',
     tags: ['TypeScript', 'VS Code Extension', 'AWS Lambda', 'Amazon Bedrock', 'LLMs', 'Python'],
     status: 'shipped',
     year: 2026,
     repoUrl: 'https://github.com/ashb155/dev-saarathi',
     image: 'projects/dev-saarathi.webp',
     featured: false,
+    role: "Duo project; helped in the distributed backend (AWS Lambda, Bedrock, DynamoDB, S3) and the extension's packaging and release",
   },
   {
     id: 'nexus',
     title: 'Nexus',
     tagline: 'Concurrent HTTP load balancer in Go with active/passive health checking.',
-    description: 'A concurrent, custom HTTP reverse proxy and load balancer engineered in Go. It distributes traffic across backend instances utilizing a thread-safe round-robin algorithm. Includes active health checking via background TCP probes, passive failure detection using custom HTTP transport round-trippers, and graceful retries for zero-downtime failover.',
+    description: 'An HTTP reverse proxy and load balancer written in Go. It spreads traffic across backends with a thread-safe round robin, probes them over TCP in the background, notices failed requests through a custom HTTP round-tripper, and retries on a healthy backend so failover drops no requests.',
     tags: ['Go', 'Load Balancing', 'Networking', 'Reverse Proxy', 'Concurrency'],
     status: 'open-source',
     year: 2025,
@@ -139,6 +148,7 @@ export const projects: Project[] = [
     year: 2026,
     repoUrl: 'https://github.com/ashb155/fifa-ibm',
     featured: false,
+    role: 'Duo project',
   },
   {
     id: 'mixxx-tap-tempo',
@@ -149,14 +159,15 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2026,
     repoUrl: 'https://github.com/AneeshVRao/mixxx-tap-tempo-sim',
+    image: 'projects/mixxx-tap-tempo.webp', // the repo's own simulation plot (results/error_vs_taps_clean_sigma20.png)
     featured: false,
   },
 
   {
     id: 'humanify',
     title: 'Humanify',
-    tagline: 'Transform AI-generated text into natural, human-sounding writing instantly.',
-    description: 'A web application designed to rewrite AI-generated text to improve readability and flow. Built with Next.js, TypeScript, and Supabase, it integrates Gemini and Claude APIs to route requests, customize output tones, and enforce rate limits.',
+    tagline: 'Rewrites AI-generated text so it reads like a person wrote it.',
+    description: 'A web app that rewrites AI-generated text for readability and flow. Built with Next.js, TypeScript and Supabase; it routes requests between the Gemini and Claude APIs, offers several output tones, and enforces rate limits.',
     tags: ['Next.js', 'Supabase', 'Tailwind CSS', 'Gemini / Claude', 'LLMs', 'TypeScript'],
     status: 'shipped',
     year: 2025,
@@ -168,8 +179,8 @@ export const projects: Project[] = [
   {
     id: 'bayesianimc-core',
     title: 'BayesianIMC-Core',
-    tagline: 'Hardware-efficient Bayesian In-Memory Computing Engine in Verilog RTL.',
-    description: 'A hardware-efficient Bayesian In-Memory Computing core designed in Verilog RTL for low-power edge AI processing. It executes probabilistic inference directly in memory to minimize data transfer bottlenecks. Features SRAM-based weight tables, confidence-driven stochastic weight perturbation using 8-bit LFSR random number generators, and a Kogge-Stone popcount adder pipeline.',
+    tagline: 'A Bayesian in-memory computing core in Verilog RTL.',
+    description: 'A Bayesian in-memory computing core in Verilog RTL, aimed at low-power edge AI. Inference runs where the weights are stored, so less data moves. It has SRAM weight tables, confidence-driven stochastic weight perturbation from 8-bit LFSRs, and a Kogge-Stone popcount adder pipeline.',
     tags: ['Verilog', 'Hardware Design', 'In-Memory Computing', 'Vivado', 'Bayesian Inference'],
     status: 'open-source',
     year: 2024,
@@ -180,8 +191,8 @@ export const projects: Project[] = [
   {
     id: 'chrono',
     title: 'Chrono',
-    tagline: 'Multi-asset machine learning quantitative trading engine built for research.',
-    description: 'A machine learning-driven quantitative trading and backtesting pipeline built for strategy research. Implemented in Python, it uses walk-forward temporal cross-validation to prevent lookahead bias. Employs ensemble ML models (XGBoost, Random Forest) and volatility-targeting portfolio optimization to backtest risk-managed strategies across historical data.',
+    tagline: 'A multi-asset ML trading and backtesting engine for strategy research.',
+    description: 'A Python pipeline for researching trading strategies on historical data. Walk-forward cross-validation keeps future data out of training; XGBoost and Random Forest ensembles generate signals, and volatility targeting sizes the portfolio.',
     tags: ['Python', 'scikit-learn', 'XGBoost', 'pandas', 'Quantitative Finance'],
     status: 'open-source',
     year: 2025,
@@ -204,8 +215,8 @@ export const projects: Project[] = [
   {
     id: 'glyph',
     title: 'Glyph',
-    tagline: 'A terminal-style, local-first note-taking application with keyboard-driven workflows.',
-    description: 'A terminal-themed, keyboard-driven local-first note-taking application designed for speed and privacy. Powered by React, TypeScript, and Dexie (IndexedDB), all data is processed and stored strictly client-side. Employs full-text index searching, tag organization, command-line autocompletion, customizable retro CRT styling (Matrix and Solarized), and secure JSON backup exports.',
+    tagline: 'A terminal-style, local-first notes app you drive from the keyboard.',
+    description: 'A keyboard-driven notes app that keeps everything in the browser (React, TypeScript, Dexie on IndexedDB). It has full-text search, tags, command autocompletion, Matrix and Solarized CRT themes, and JSON backup export.',
     tags: ['React', 'TypeScript', 'Dexie', 'Tailwind CSS', 'Vite'],
     status: 'open-source',
     year: 2025,
@@ -216,8 +227,8 @@ export const projects: Project[] = [
   {
     id: 'portfolio',
     title: 'This Portfolio',
-    tagline: 'Sleek, high-fidelity developer portfolio built with React and Framer Motion.',
-    description: 'A sleek, professional developer portfolio built from scratch to showcase advanced engineering, systems programming, and machine learning work. Engineered using React, TypeScript, and Vite, it incorporates custom CSS variables, a premium glassmorphic dark-theme aesthetic, responsive flex layouts, and smooth micro-animations driven by Framer Motion.',
+    tagline: 'The site you are on: React, TypeScript and Framer Motion.',
+    description: 'Built from scratch with React, TypeScript and Vite. Plain CSS with design tokens for the light and dark themes, Framer Motion for movement, and all copy kept in typed data files with tests that pin the facts.',
     tags: ['React', 'TypeScript', 'Vite', 'Framer Motion', 'CSS Grid'],
     status: 'open-source',
     year: 2026,
@@ -228,8 +239,8 @@ export const projects: Project[] = [
   {
     id: 'fpga-brain-tumor-segmentation',
     title: 'FPGA Brain Tumor Segmentation',
-    tagline: 'Hardware-accelerated medical image segmentation system on FPGA with 144–229x speedup.',
-    description: 'A high-throughput medical image segmentation system implemented on Nexys 4 DDR FPGAs, achieving 144x-229x acceleration over CPU benchmarks. Features a custom pipelined Otsu thresholding and morphological filter hardware accelerator (II=1 loops) coded in Vitis HLS. Integrates a MicroBlaze processor, running an adaptive control FSM for varying precision modes.',
+    tagline: 'Brain tumor segmentation on an FPGA, 144–229x faster than the CPU.',
+    description: 'A medical image segmentation system, simulated and implemented on the Nexys 4 DDR board, running 144–229x faster than the CPU baseline. A pipelined Otsu thresholding and morphological filter accelerator (II=1 loops) is written in Vitis HLS, and a MicroBlaze processor runs an adaptive control FSM for different precision modes.',
     tags: ['VHDL', 'Verilog', 'HLS', 'MicroBlaze', 'FPGA'],
     status: 'open-source',
     year: 2026,

@@ -17,7 +17,7 @@ export interface AboutData {
   githubCard: {
     label: string; panelTitle: string; panelCaption: string
     user: string; error: string; loading: string; loadingShort: string; loadingGrid: string
-    legendLess: string; legendMore: string
+    legendLess: string; legendMore: string; heatmapCaption: string
   }
 }
 
@@ -34,7 +34,7 @@ export const aboutData: AboutData = {
   stats: [
     { value: '20+',  numericValue: 20,  label: 'Repositories Built'     },
     { value: '13',   numericValue: 13,  label: 'Certifications Earned'  },
-    { value: '4+',   numericValue: 4,   label: 'Years of Consistent Coding' },
+    { value: '4+',   numericValue: 4,   label: 'Years coding' },
   ],
   // All three describe the API's all-time total; {n} is replaced with the number
   githubCard: {
@@ -48,5 +48,7 @@ export const aboutData: AboutData = {
     loadingGrid: 'Syncing activity with GitHub...',
     legendLess: 'Less',
     legendMore: 'More',
+    // the grid itself shows the last 371 days; the count above is all-time
+    heatmapCaption: 'Last 12 months',
   },
 }

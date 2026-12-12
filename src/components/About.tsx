@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import { useEffect, useState, useRef } from 'react'
 import { formatContributions } from '../utils/format'
 import { useInView, useReducedMotion, motion, AnimatePresence } from 'framer-motion'
@@ -118,6 +119,7 @@ function GithubContributions({
         </span>
       </div>
 
+      <p className="github-contrib-caption">{aboutData.githubCard.heatmapCaption}</p>
       <div className="github-contrib-scroll">
         {loading ? (
           <div className="github-contrib-loading">
@@ -194,7 +196,7 @@ export default function About() {
   }, [])
 
   return (
-    <section id="about" style={{ background: 'var(--bg-light)', padding: '80px 0' }} aria-label="About Aneesh">
+    <section id="about" className="section section--light" aria-label="About Aneesh">
       <div className="container">
         <div className="about-grid">
           {/* Left Column: Headline copy */}
@@ -227,39 +229,24 @@ export default function About() {
             
             {/* Interactive 4th block for GitHub Contributions */}
             <FadeUp delay={0.3}>
-              <button 
+              <button
                 className={`stat-card stat-card--interactive ${isExpanded ? 'stat-card--active' : ''}`}
                 onClick={() => setIsExpanded(!isExpanded)}
-                style={{ 
-                  cursor: 'pointer', 
-                  width: '100%', 
-                  textAlign: 'left',
-                  border: isExpanded ? '1px solid var(--accent)' : '1px solid var(--border)',
-                  display: 'block'
-                }}
                 aria-expanded={isExpanded}
                 aria-controls="github-contributions-panel"
               >
-                <div className="stat-val" style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
+                <div className="stat-card__value">
                   {loading ? (
-                    <span style={{ fontSize: '28px', color: 'var(--text-secondary)' }}>{aboutData.githubCard.loading}</span>
+                    <span className="stat-val stat-val--loading">{aboutData.githubCard.loading}</span>
                   ) : error || totalContributions === null ? (
-                    <span>{formatContributions(null)}</span>
+                    <span className="stat-val">{formatContributions(null)}</span>
                   ) : (
                     <StatCounter target={totalContributions} valueString={formatContributions(totalContributions)} />
                   )}
                 </div>
-                <div className="stat-label" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+                <div className="stat-label stat-label--row">
                   <span>{aboutData.githubCard.label}</span>
-                  <span aria-hidden="true" style={{ 
-                    fontSize: '10px', 
-                    color: 'var(--accent)', 
-                    transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
-                    transition: 'transform 0.3s ease',
-                    marginLeft: '8px'
-                  }}>
-                    ▼
-                  </span>
+                  <ChevronDown className="stat-card__chevron" size={16} aria-hidden="true" />
                 </div>
               </button>
             </FadeUp>
