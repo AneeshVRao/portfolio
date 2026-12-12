@@ -20,7 +20,7 @@ export interface Project {
   links?: { label: string; href: string }[]  // optional — extra link pills between the live link and GitHub
   repoUrl?: string          // optional — shows "GitHub" button
   image?: string            // path relative to /src/assets/images/
-  imageKind?: 'screenshot' | 'illustration'  // required with image: a real capture, or a redraw of a real diagram (shows the Illustration tag)
+  imageKind?: 'screenshot' | 'illustration'  // required with image: a real capture of the project's output, or a generated image
   imageAlt?: string         // required with image; illustrations start with "Illustration of"
   featured: boolean         // featured = larger card in grid
   role?: string             // optional — what Aneesh did, shown in the dialog; omit unless the owner confirmed it
@@ -43,7 +43,6 @@ export const projectsSection = {
   sourceCode: 'Source code',
   sourceAria: (title: string) => `${title} source code on GitHub`,
   roleLabel: 'Role',
-  illustrationLabel: 'Illustration', // tag on an illustrated image, card and dialog
   // live region: the cards on screen, named by the filter ('All' adds no word, 'Other' reads as 'other')
   resultsLabel: (n: number, tag: string) =>
     `Showing ${n} ${tag === 'All' ? '' : `${tag === 'Other' ? 'other' : tag} `}project${n === 1 ? '' : 's'}`,

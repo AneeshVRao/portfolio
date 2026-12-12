@@ -204,9 +204,6 @@ export default function Projects() {
                     loading="lazy"
                     decoding="async"
                   />
-                  {selectedProject.imageKind === 'illustration' && (
-                    <span className="project-tag project-tag--on-image">{projectsSection.illustrationLabel}</span>
-                  )}
                 </div>
               )}
 

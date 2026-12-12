@@ -360,24 +360,27 @@ test('illustration alts start with "Illustration of"', () => {
   assert.deepEqual(bad.map(p => p.id), [])
 })
 
-test('illustrations render the label in the dialog, not on the card grid', async () => {
-  const { projectsSection } = await import('../src/data/projects.ts')
-  assert.equal(projectsSection.illustrationLabel, 'Illustration')
-  const dialog = read('src/components/Projects.tsx')
-  assert.match(dialog, /imageKind === 'illustration'/)
-  assert.match(dialog, /projectsSection\.illustrationLabel/)
-  assert.match(dialog, /project-tag project-tag--on-image/)
-  const card = read('src/components/ui/ProjectCard.tsx')
-  assert.doesNotMatch(card, /illustrationLabel|project-tag--on-image/)
-  for (const [f, src] of [['Projects.tsx', dialog], ['ProjectCard.tsx', card]]) {
+test('project images render their alt, with no tag over the image', () => {
+  for (const f of ['src/components/Projects.tsx', 'src/components/ui/ProjectCard.tsx']) {
+    const src = read(f)
     assert.match(src, /alt=\{\w+\.imageAlt\}/, f)
-    assert.ok(!/>\s*Illustration\s*</.test(src), `${f} hard-codes the label`)
+    assert.doesNotMatch(src, /project-tag--on-image|illustrationLabel/, f)
   }
 })
 
-test('on-image tag uses opaque tokens', () => {
-  const block = read('src/styles/global.css').match(/\.project-tag--on-image\s*\{[^}]*\}/)?.[0] ?? ''
-  assert.match(block, /var\(--bg-card\)/)
-  assert.match(block, /var\(--text-primary\)/)
-  assert.ok(!/rgba|#[0-9a-f]{3,8}\b/i.test(block), block)
+// Width and height from a WebP header (lossy VP8, lossless VP8L or extended VP8X).
+const webpSize = (b: Buffer): [number, number] => {
+  const chunk = b.toString('ascii', 12, 16)
+  if (chunk === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)]
+  if (chunk === 'VP8L') { const n = b.readUInt32LE(21); return [1 + (n & 0x3fff), 1 + ((n >> 14) & 0x3fff)] }
+  return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]
+}
+
+test('every project image is a 16:9 WebP, 1024x576, at most 150 KB', () => {
+  const bad = projects.filter(p => p.image).flatMap(p => {
+    const b = fs.readFileSync(path.join(root, 'src/assets/images', p.image!))
+    const [w, h] = webpSize(b)
+    return b.toString('ascii', 8, 12) === 'WEBP' && w === 1024 && h === 576 && b.length <= 150 * 1024 ? [] : [`${p.id} ${w}x${h} ${b.length >> 10}KB`]
+  })
+  assert.deepEqual(bad, [])
 })

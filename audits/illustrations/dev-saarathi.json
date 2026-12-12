@@ -9,6 +9,6 @@
   "ownerCalls": null,
   "checkedAgainst": "ashb155/dev-saarathi: package.json, src/extension.ts, backend/lambda_*.py, README.md",
   "removedInEdit": ["\"Speak Answer\" button (no text-to-speech in the repo)", "garbled code comments", "undefined quick_sort() call"],
-  "visibleMark": "Gemini sparkle removed by the owner; disclosure is the Illustration tag, the alt text and this file",
-  "output": "src/assets/images/projects/dev-saarathi.webp (1024x683, padded, not cropped)"
+  "visibleMark": "Gemini sparkle removed by the owner; disclosure is the alt text and this file",
+  "output": "src/assets/images/projects/dev-saarathi.webp (1024x576, padded, not cropped)"
 }
