@@ -215,9 +215,9 @@ export const projects: Project[] = [
   },
   {
     id: 'chrono',
-    image: 'projects/chrono.webp',
-    imageKind: 'screenshot',
-    imageAlt: "Terminal output of Chrono's backtest: the final audit table for every strategy on 10 tickers, 2018 to 2025",
+    image: 'projects/chrono.webp', // owner-supplied generated image (audits/illustrations/chrono.json)
+    imageKind: 'illustration',
+    imageAlt: 'Illustration of a Chrono landing page with a mock backtest dashboard',
     title: 'Chrono',
     tagline: 'A multi-asset ML trading and backtesting engine for strategy research.',
     description: 'A Python pipeline for researching trading strategies on historical data. Walk-forward cross-validation keeps future data out of training; XGBoost and Random Forest ensembles generate signals, and volatility targeting sizes the portfolio.',

@@ -26,9 +26,6 @@ export default function ProjectCard({ project, variant, onClick }: Props) {
             width={600}
             height={338}
           />
-          {project.imageKind === 'illustration' && (
-            <span className="project-tag project-tag--on-image">{projectsSection.illustrationLabel}</span>
-          )}
         </div>
       )}
       <div className="project-card__body">

@@ -1,0 +1,12 @@
+{
+  "card": "chrono",
+  "imageKind": "illustration",
+  "generatedBy": "owner (generated image, supplied 2026-12-12; model and prompt not recorded here)",
+  "replaces": "terminal capture of scripts/run_backtest.py (Phase 7 audit table), kept in the plan's scratch output",
+  "notInRepo": [
+    "landing-page chrome: Sign In, Launch App, Explore Live Backtest, v1.4.0-PROD, chrono.quant.engine URL",
+    "dashboard metrics (Sharpe 1.82, CAGR 18.4%, max drawdown -11.8%) do not match the repo's own backtest run on 2026-12-12: ensemble Sharpe -11.05, CAGR -7.81%, max drawdown -47.38%",
+    "small garbled text in the dashboard panels"
+  ],
+  "output": "src/assets/images/projects/chrono.webp (1024x683, padded, not cropped)"
+}

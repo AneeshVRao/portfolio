@@ -360,14 +360,16 @@ test('illustration alts start with "Illustration of"', () => {
   assert.deepEqual(bad.map(p => p.id), [])
 })
 
-test('illustrations render the label on the card and in the dialog', async () => {
+test('illustrations render the label in the dialog, not on the card grid', async () => {
   const { projectsSection } = await import('../src/data/projects.ts')
   assert.equal(projectsSection.illustrationLabel, 'Illustration')
-  for (const f of ['src/components/ui/ProjectCard.tsx', 'src/components/Projects.tsx']) {
-    const src = read(f)
-    assert.match(src, /imageKind === 'illustration'/, f)
-    assert.match(src, /projectsSection\.illustrationLabel/, f)
-    assert.match(src, /project-tag project-tag--on-image/, f)
+  const dialog = read('src/components/Projects.tsx')
+  assert.match(dialog, /imageKind === 'illustration'/)
+  assert.match(dialog, /projectsSection\.illustrationLabel/)
+  assert.match(dialog, /project-tag project-tag--on-image/)
+  const card = read('src/components/ui/ProjectCard.tsx')
+  assert.doesNotMatch(card, /illustrationLabel|project-tag--on-image/)
+  for (const [f, src] of [['Projects.tsx', dialog], ['ProjectCard.tsx', card]]) {
     assert.match(src, /alt=\{\w+\.imageAlt\}/, f)
     assert.ok(!/>\s*Illustration\s*</.test(src), `${f} hard-codes the label`)
   }
