@@ -22,7 +22,6 @@ export const experienceSection = {
   heading: 'Experience & Timeline',
   sub: 'Education, the startup I co-founded, and independent work, newest first.',
   badges: { education: 'Education', work: 'Work' },
-  newTab: ' (opens in a new tab)',
 }
 
 export const experienceData: TimelineItem[] = [

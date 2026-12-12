@@ -1,5 +1,6 @@
 import { ArrowUpRight, Briefcase, GraduationCap, Rocket, School } from 'lucide-react'
 import { experienceData, experienceSection } from '../data/experience'
+import { site } from '../data/site'
 import FadeUp from './ui/FadeUp'
 import SectionEyebrow from './ui/SectionEyebrow'
 
@@ -64,7 +65,7 @@ export default function Experience() {
                           <div className="timeline-card__links">
                             {item.links.map(link => (
                               <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="project-btn project-btn--ghost">
-                                {link.label} <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only">{experienceSection.newTab}</span>
+                                {link.label} <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only">{site.newTab}</span>
                               </a>
                             ))}
                           </div>
