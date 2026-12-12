@@ -2596,6 +2596,19 @@ img {
   }
 }
 
+/* index.html fallback when scripting is off */
+.noscript {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 64px 24px;
+  line-height: 1.6;
+}
+
+.noscript a {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
 /* skip-link target: programmatic focus only */
 #main:focus {
   outline: none;
