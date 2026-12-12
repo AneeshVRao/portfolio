@@ -40,7 +40,7 @@ function CertCard({ c, award = false }: { c: Certification; award?: boolean }) {
       <div className="cert-card__body">
         <div className="cert-card__meta">
           {getIssuerIcon(c.issuer)}
-          <span className="cert-card__issuer">{c.issuer} · {c.date}</span>
+          <span className="cert-card__issuer">{c.issuer}, {c.date}</span>
         </div>
         <h3 className="cert-card__title" title={c.title}>{c.title}</h3>
         {c.skills && c.skills.length > 0 && (

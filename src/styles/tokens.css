@@ -226,6 +226,11 @@
   --status-live:     #10b981;
   --border-on-dark:      rgba(255, 255, 255, 0.2);
   --monogram-on-dark:    rgba(255, 255, 255, 0.16); /* REFINE OC-7 */
+  /* fixed bases for tints and shadows (same in both themes, so dark shadows keep their value) */
+  --ink-white:           #ffffff;
+  --ink-black:           #000000;
+  --ink-grey:            #808080;
+  --accent-tint-base:    #c0520a;
   /* issuer brand marks: fixed colours, not inverted in dark mode */
   --brand-google-blue:   #4285F4;
   --brand-google-green:  #34A853;
@@ -304,6 +309,11 @@
   --status-live:     #10b981;
   --border-on-dark:      rgba(255, 255, 255, 0.2);
   --monogram-on-dark:    rgba(255, 255, 255, 0.16); /* REFINE OC-7 */
+  /* fixed bases for tints and shadows (same in both themes, so dark shadows keep their value) */
+  --ink-white:           #ffffff;
+  --ink-black:           #000000;
+  --ink-grey:            #808080;
+  --accent-tint-base:    #c0520a;
   /* issuer brand marks: fixed colours, not inverted in dark mode */
   --brand-google-blue:   #4285F4;
   --brand-google-green:  #34A853;

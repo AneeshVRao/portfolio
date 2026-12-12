@@ -1,3 +1,24 @@
+/* Hallmark · checked: 2026-12-12 · genre: editorial (inferred)
+ * floor: 7 FAIL kept by the owner (67 x6 tracked uppercase labels, Rejected #3 in audits/COMBINED.md; 54 is the cert issuer mark and date, not an eyebrow)
+ * fixed: 97 (48 x72 colours through tokens, 7a, 6a, 10a navbar on transform, 19, 20, 34, 72, F6) · structural: printed, not rebuilt (8, 44c, 58, 59, 77, 79)
+ * surface: absolute (pure white type on orange fills, the dark footer and the hero photo)
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 7b · white type sits only on the burnt-orange fills, the dark footer and the hero photo · a tinted white drops the worst orange fill under 4.5:1 */
+/* Hallmark · waive 38iii · the about headline bolds two phrases in the accent · the owner keeps this look (Rejected 1) */
+/* Hallmark · waive 26b · no control on this portfolio is ever disabled · no control here ever goes disabled, so the owner needs no disabled tokens */
+/* Hallmark · waive 39b · project pills draw at 40px with a 44px hit area, the stat card is a whole card button · kept compact in the card rows */
+/* Hallmark · waive 71 · about headline spacing follows the section head tokens · owner rejected rebalancing head spacing (Rejected 17) */
+/* Hallmark · waive 72 · the clipped cards are the certificate marquee running past the viewport edge · the certificate marquee the owner kept bleeds past the viewport edge on purpose */
+/* Hallmark · dismissed 41 · the dark surfaces flip with the theme tokens and the text tokens flip with them */
+/* Hallmark · dismissed 11 · card lift and image hover scale are the owner's kept look (Rejected 9, 10) */
+/* Hallmark · dismissed 28a · the LCP is the eager hero photo; project and certificate images sit far below it */
+/* Hallmark · dismissed 74 · the Open Source indigo is kept by the owner (Rejected 7), contrast already fixed */
+/* Hallmark · dismissed F15 · the 80/64/32 column gaps belong to the kept about, FAQ and card-grid layouts; a polish does not re-space them */
+/* Hallmark · dismissed F24 · the project dialog keeps its hairline and soft shadow, part of the owner's glass look (Rejected 5) */
+/* Hallmark · dismissed F5 · the GitHub coin on the More on GitHub card is the owner's kept look */
+/* Hallmark · reworded "Want to build something together?" to "Hiring for Jan–Jul 2027?" · the owner gave the availability window (REFINE F-5) */
+/* Hallmark · dismissed kept · 2,953 is the live GitHub contribution count from the API, still counting up at capture */
+/* Hallmark · dismissed F19 · five weights are the owner's kept hierarchy (Rejected 2) */
 @import './tokens.css';
 
 /* ── Global Resets ─────────────────────────── */
@@ -17,8 +38,9 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ── Layout Primitives ──────────────────────── */
@@ -86,7 +108,7 @@ p {
 
 @media (max-width: 576px) {
   :root { --section-pad: 64px; }
-  .stats-grid .stat-val { font-size: 36px; }
+  .stats-grid .stat-val { font-size: 36px; font-variant-numeric: lining-nums tabular-nums; }
 }
 
 /* Dark Section Heading overrides */
@@ -111,27 +133,26 @@ button {
 
 .navbar {
   position: fixed;
-  top: 20px;
+  top: 24px; /* 56px box: same content centre as the old 20px + 64px */
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 48px);
   max-width: 1200px;
-  height: 64px;
+  height: 56px;
   z-index: 100;
   display: flex;
   align-items: center;
   border-radius: 16px;
   border: 1px solid transparent;
-  transition-property: top, height, border-radius, background-color, border-color, box-shadow, color, backdrop-filter;
+  transition-property: transform, border-radius, background-color, border-color, box-shadow, color, backdrop-filter;
   transition-duration: 0.4s;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  color: #ffffff;
+  color: var(--ink-white);
   background: transparent;
 }
 
 .navbar--scrolled {
-  top: 12px;
-  height: 56px;
+  transform: translateX(-50%) translateY(-12px);
   border-radius: 999px;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -139,21 +160,21 @@ button {
 
 .navbar--theme-dark {
   background: var(--navbar-bg-dark);
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  border-color: color-mix(in srgb, var(--ink-white) 8%, transparent);
+  box-shadow: 0 4px 30px color-mix(in srgb, var(--ink-black) 30%, transparent), inset 0 1px 0 color-mix(in srgb, var(--ink-white) 10%, transparent);
+  color: var(--ink-white);
 }
 .navbar--theme-dark .navbar__logo {
-  color: #ffffff;
+  color: var(--ink-white);
 }
 .navbar--theme-dark .navbar__link {
-  color: #ffffff;
+  color: var(--ink-white);
 }
 
 .navbar--theme-light {
   background: var(--navbar-bg-light);
-  border-color: rgba(0, 0, 0, 0.06);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  border-color: color-mix(in srgb, var(--ink-black) 6%, transparent);
+  box-shadow: 0 4px 30px color-mix(in srgb, var(--ink-black) 5%, transparent), inset 0 1px 0 color-mix(in srgb, var(--ink-white) 40%, transparent);
   color: var(--text-primary);
 }
 .navbar--theme-light .navbar__logo {
@@ -165,8 +186,8 @@ button {
 
 .navbar--theme-beige {
   background: var(--navbar-bg-beige);
-  border-color: rgba(0, 0, 0, 0.06);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  border-color: color-mix(in srgb, var(--ink-black) 6%, transparent);
+  box-shadow: 0 4px 30px color-mix(in srgb, var(--ink-black) 5%, transparent), inset 0 1px 0 color-mix(in srgb, var(--ink-white) 40%, transparent);
   color: var(--text-primary);
 }
 .navbar--theme-beige .navbar__logo {
@@ -275,7 +296,7 @@ button {
 
 .navbar__cta {
   background: var(--accent-strong);
-  color: #ffffff !important;
+  color: var(--ink-white) !important;
   font-weight: 600;
   font-size: var(--fs-small);
   border-radius: 999px;
@@ -286,12 +307,11 @@ button {
 .navbar__cta:hover {
   background: var(--accent-strong-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(192, 82, 10, 0.25);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent-tint-base) 25%, transparent);
 }
 
 /* ── Hero Section ───────────────────────────── */
 .hero {
-  height: 100vh;
   height: 100svh;
   position: relative;
   overflow: hidden;
@@ -319,19 +339,19 @@ button {
   top: 50%;
   transform: translate(-50%, -50%) scale(1.2);
   width: auto;
-  height: 85vh;
+  height: 85svh;
   max-width: 90vw;
   object-fit: contain;
   mask-image: radial-gradient(
     ellipse 60% 70% at 50% 50%,
     black 30%,
-    rgba(0,0,0,0.7) 60%,
+    color-mix(in srgb, var(--ink-black) 70%, transparent) 60%,
     transparent 95%
   );
   -webkit-mask-image: radial-gradient(
     ellipse 60% 70% at 50% 50%,
     black 30%,
-    rgba(0,0,0,0.7) 60%,
+    color-mix(in srgb, var(--ink-black) 70%, transparent) 60%,
     transparent 95%
   );
   mix-blend-mode: luminosity;
@@ -361,7 +381,7 @@ button {
   font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(64px, 12vw, 160px);
-  color: rgba(255, 255, 255, 0.10);
+  color: color-mix(in srgb, var(--ink-white) 10%, transparent);
   letter-spacing: -3px;
   white-space: nowrap;
 }
@@ -389,10 +409,10 @@ button {
 
 .hero-greeting {
   position: relative;
-  background: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--ink-white) 8%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid color-mix(in srgb, var(--ink-white) 18%, transparent);
   border-radius: 20px;
   padding: 18px 22px;
   width: 100%;
@@ -402,7 +422,7 @@ button {
   font-family: var(--font-script);
   font-size: 22px;
   font-weight: bold;
-  color: #fff;
+  color: var(--ink-white);
   margin-bottom: 8px;
   min-height: 32px;
   display: flex;
@@ -412,7 +432,7 @@ button {
 .hero-greeting__bio {
   font-family: var(--font-body);
   font-size: var(--fs-ui);
-  color: rgba(255, 255, 255, 0.85);
+  color: color-mix(in srgb, var(--ink-white) 85%, transparent);
   line-height: 1.6;
 }
 
@@ -420,7 +440,7 @@ button {
   font-family: var(--font-body);
   font-size: var(--fs-small);
   font-weight: 600;
-  color: #fff;
+  color: var(--ink-white);
   margin-top: 10px;
   text-wrap: balance;
 }
@@ -434,7 +454,7 @@ button {
 
 .hero-greeting .project-btn--ghost {
   color: var(--text-on-dark);
-  border-color: rgba(255, 255, 255, 0.45);
+  border-color: color-mix(in srgb, var(--ink-white) 45%, transparent);
   background: transparent;
 }
 
@@ -444,7 +464,7 @@ button {
   left: -15px;
   top: 23px;
   border: 8px solid transparent;
-  border-right-color: rgba(255, 255, 255, 0.18);
+  border-right-color: color-mix(in srgb, var(--ink-white) 18%, transparent);
 }
 
 .hero-roles {
@@ -457,7 +477,7 @@ button {
 }
 
 .role-line {
-  color: #fff;
+  color: var(--ink-white);
   font: 500 clamp(14px, 1.8vw, 20px)/1 var(--font-body);
   display: flex;
   align-items: center;
@@ -471,7 +491,7 @@ button {
 .role-line.active {
   font-weight: 700;
   font-size: clamp(18px, 2.4vw, 26px);
-  color: #fff;
+  color: var(--ink-white);
 }
 
 .role-line.active .role-num {
@@ -484,7 +504,7 @@ button {
   font-weight: 300;
   opacity: 0.85;
   /* decorative order marks over the photo: a soft shadow keeps them legible on the orange */
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--ink-black) 55%, transparent);
   letter-spacing: 1px;
 }
 
@@ -533,7 +553,7 @@ button {
 
 .stat-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--ink-black) 6%, transparent);
   border-color: var(--accent-light);
 }
 
@@ -554,6 +574,7 @@ button {
 
 .stat-val--loading {
   font-size: 28px;
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--text-secondary);
 }
 
@@ -585,7 +606,7 @@ button {
 
 .stat-card--active {
   border-color: var(--accent) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--ink-black) 8%, transparent) !important;
 }
 
 .stat-val {
@@ -613,12 +634,12 @@ button {
   align-items: center;
   gap: 8px;
   background: var(--accent-strong);
-  color: #ffffff;
+  color: var(--ink-white);
   padding: 14px 28px;
   border-radius: 999px;
   font-weight: 600;
   font-size: var(--fs-ui);
-  box-shadow: 0 4px 14px rgba(192, 82, 10, 0.2);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent-tint-base) 20%, transparent);
   margin-top: 16px;
   transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
@@ -628,7 +649,7 @@ button {
 .pain__checklist-btn:hover {
   background: var(--accent-strong-hover);
   transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(192, 82, 10, 0.35);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent-tint-base) 35%, transparent);
 }
 
 /* ── Method Section ─────────────────────────── */
@@ -699,12 +720,12 @@ button {
 .skill-pill:hover {
   transform: translateY(-3px);
   border-color: var(--accent);
-  box-shadow: 0 6px 16px rgba(192, 82, 10, 0.08);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent-tint-base) 8%, transparent);
 }
 
 .skill-pill--featured {
   background: var(--accent-light);
-  border-color: rgba(192, 82, 10, 0.25);
+  border-color: color-mix(in srgb, var(--accent-tint-base) 25%, transparent);
   color: var(--accent-text);
   font-weight: 600;
 }
@@ -837,7 +858,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid color-mix(in srgb, var(--ink-white) 20%, transparent);
   border-radius: 999px;
   background: var(--bg-dark);
   color: var(--text-on-dark);
@@ -897,7 +918,7 @@ button {
   font-family: var(--font-display);
   font-size: clamp(36px, 6vw, 72px);
   font-weight: 900;
-  color: #ffffff;
+  color: var(--ink-white);
   animation: marquee 14s linear infinite;
   flex-shrink: 0;
 }
@@ -956,7 +977,7 @@ button {
   font-weight: 700;
   font-variant-numeric: lining-nums;
   margin-bottom: 24px;
-  color: #ffffff;
+  color: var(--ink-white);
 }
 
 /* email and phone values: 44px tall hit area without changing the drawn text */
@@ -996,11 +1017,11 @@ button {
 
 .footer-ghost-btn:hover {
   border-color: var(--text-on-dark);
-  background: rgba(255, 255, 255, 0.06);
+  background: color-mix(in srgb, var(--ink-white) 6%, transparent);
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid color-mix(in srgb, var(--ink-white) 10%, transparent);
   padding-top: 40px;
   display: flex;
   justify-content: space-between;
@@ -1022,14 +1043,14 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.6);
+  color: color-mix(in srgb, var(--ink-white) 60%, transparent);
   transition: color 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .footer-social-link:hover {
-  color: #ffffff;
-  border-color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink-white);
+  border-color: var(--ink-white);
+  background: color-mix(in srgb, var(--ink-white) 8%, transparent);
   transform: translateY(-2px);
 }
 
@@ -1104,7 +1125,7 @@ button {
 .project-card:hover {
   transform: translateY(-6px);
   border-color: var(--accent);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--ink-black) 6%, transparent);
 }
 
 .github-more-card {
@@ -1143,7 +1164,7 @@ button {
 .github-more-card:hover {
   border-color: var(--accent);
   border-style: dashed;
-  background: rgba(192, 82, 10, 0.02);
+  background: color-mix(in srgb, var(--accent-tint-base) 2%, transparent);
 }
 
 .github-more-card .github-icon-circle {
@@ -1317,14 +1338,14 @@ button {
 
 .project-btn--primary {
   background: var(--accent-strong);
-  color: #ffffff !important;
-  box-shadow: 0 2px 8px rgba(192, 82, 10, 0.15);
+  color: var(--ink-white) !important;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent-tint-base) 15%, transparent);
 }
 
 .project-btn--primary:hover {
   background: var(--accent-strong-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(192, 82, 10, 0.25);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent-tint-base) 25%, transparent);
 }
 
 .project-btn--ghost {
@@ -1365,7 +1386,7 @@ button {
   border-color: var(--accent-strong);
   color: var(--on-accent);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(192, 82, 10, 0.2);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-tint-base) 20%, transparent);
 }
 
 /* ── Responsive Queries ─────────────────────── */
@@ -1441,10 +1462,10 @@ button {
 
   .navbar--theme-dark .navbar__menu--active {
     background: var(--bg-dark);
-    border-color: rgba(255, 255, 255, 0.08);
+    border-color: color-mix(in srgb, var(--ink-white) 8%, transparent);
   }
   .navbar--theme-dark .navbar__menu--active .navbar__link {
-    color: #ffffff;
+    color: var(--ink-white);
   }
 
   .navbar--theme-beige .navbar__menu--active {
@@ -1490,7 +1511,6 @@ button {
   
   .hero {
     height: auto;
-    min-height: 100vh;
     min-height: 100svh;
     padding: 100px 20px 80px;
     display: flex;
@@ -1612,7 +1632,7 @@ button {
 }
 
 .theme-toggle:hover {
-  background-color: rgba(128, 128, 128, 0.15);
+  background-color: color-mix(in srgb, var(--ink-grey) 15%, transparent);
 }
 
 .theme-toggle--mobile {
@@ -1638,17 +1658,17 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--ink-white) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink-white) 10%, transparent);
   padding: 6px 14px;
   border-radius: 999px;
   margin-top: 0;
   font-family: var(--font-body);
   font-size: var(--fs-small);
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.9);
+  color: color-mix(in srgb, var(--ink-white) 90%, transparent);
   backdrop-filter: blur(8px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--ink-black) 10%, transparent);
 }
 
 .location-pulse {
@@ -1765,7 +1785,7 @@ button {
   border: 1px solid var(--border);
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--ink-black) 2%, transparent);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
   flex-shrink: 0;
 }
@@ -1773,7 +1793,7 @@ button {
 .certifications-card:hover {
   transform: translateY(-4px);
   border-color: var(--accent-light);
-  box-shadow: 0 8px 24px rgba(192, 82, 10, 0.06);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent-tint-base) 6%, transparent);
 }
 
 .cert-card__image-container {
@@ -1856,13 +1876,13 @@ button {
 .cert-card__skill-tag {
   font-family: var(--font-body);
   font-size: var(--fs-label);
-  padding: 3px 8px;
+  padding: 4px 8px;
   border-radius: 999px;
   background: var(--bg-ghost);
   border: 1px solid var(--border);
   color: var(--text-secondary);
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.4;
 }
 
 .cert-card__link-btn {
@@ -1893,7 +1913,7 @@ button {
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 24px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--ink-black) 2%, transparent);
 }
 
 .github-contrib-error {
@@ -1976,7 +1996,7 @@ button {
 
 .contrib-cell:hover {
   transform: scale(1.25);
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--ink-black) 15%, transparent);
 }
 
 .contrib-level-0 { background-color: var(--contrib-level-0); }
@@ -2101,7 +2121,7 @@ button {
   align-items: center;
   justify-content: center;
   z-index: 2;
-  box-shadow: 0 4px 10px rgba(192, 82, 10, 0.15);
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--accent-tint-base) 15%, transparent);
   font-size: 16px;
 }
 
@@ -2120,7 +2140,7 @@ button {
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 28px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--ink-black) 2%, transparent);
   transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
               box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.3s ease;
@@ -2129,12 +2149,12 @@ button {
 .timeline-card:hover {
   transform: translateY(-4px);
   border-color: var(--accent-light);
-  box-shadow: 0 8px 24px rgba(192, 82, 10, 0.06);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent-tint-base) 6%, transparent);
 }
 
 .timeline-card--accent {
   border-color: var(--accent);
-  box-shadow: 0 4px 20px rgba(192, 82, 10, 0.06);
+  box-shadow: 0 4px 20px color-mix(in srgb, var(--accent-tint-base) 6%, transparent);
 }
 
 .timeline-card__header {
@@ -2256,12 +2276,12 @@ dialog.project-modal[open] {
 }
 
 dialog.project-modal::backdrop {
-  background: rgba(0, 0, 0, 0.7);
+  background: color-mix(in srgb, var(--ink-black) 70%, transparent);
   backdrop-filter: blur(8px);
 }
 
 html:has(dialog.project-modal[open]) {
-  overflow: hidden;
+  overflow: clip; /* scroll lock under the dialog (clip on the root acts as hidden) */
 }
 
 .project-modal-content {
@@ -2272,7 +2292,7 @@ html:has(dialog.project-modal[open]) {
   max-width: 680px;
   max-height: 85vh;
   overflow-y: auto;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 20px 48px color-mix(in srgb, var(--ink-black) 40%, transparent);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -2294,7 +2314,7 @@ html:has(dialog.project-modal[open]) {
   cursor: pointer;
   z-index: 10;
   transition: background 0.2s, border-color 0.2s, transform 0.2s;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--ink-black) 10%, transparent);
 }
 
 .project-modal__close-btn:hover {
@@ -2453,14 +2473,14 @@ p, li, .project-card__tagline, .timeline-card__desc {
 }
 
 img {
-  outline: 1px solid rgba(0, 0, 0, 0.05);
+  outline: 1px solid color-mix(in srgb, var(--ink-black) 5%, transparent);
   outline-offset: -1px;
   transition: outline-color 0.3s ease;
 }
 
 /* follows the site theme (data-theme), not the OS: the toggle can disagree with the OS */
 [data-theme="dark"] img {
-  outline-color: rgba(255, 255, 255, 0.08);
+  outline-color: color-mix(in srgb, var(--ink-white) 8%, transparent);
 }
 
 .skip-link {
@@ -2468,7 +2488,7 @@ img {
   top: -40px;
   left: 16px;
   background: var(--accent-strong);
-  color: #ffffff;
+  color: var(--ink-white);
   padding: 8px 16px;
   border-radius: 0 0 8px 8px;
   font-size: var(--fs-ui);
@@ -2530,7 +2550,7 @@ img {
 .filter-pill--active {
   background: var(--accent-strong);
   border-color: var(--accent-strong);
-  color: #ffffff;
+  color: var(--ink-white);
 }
 
 .filter-pill:focus-visible {
