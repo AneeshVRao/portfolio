@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
-import { Mail, Pause, Play } from 'lucide-react'
+import { Mail } from 'lucide-react'
 import { site } from '../data/site'
 import FadeUp from './ui/FadeUp'
 import { GithubIcon, LinkedinIcon } from './ui/icons'
+import MarqueeToggle from './ui/MarqueeToggle'
 
 export default function ContactFooter() {
   const [showPhone, setShowPhone] = useState(false)
   const [paused, setPaused] = useState(false)
+  const toggle = () => setPaused(p => !p)
   const reduceMotion = useReducedMotion()
   const { footer, email } = site
 
@@ -15,7 +17,7 @@ export default function ContactFooter() {
     <section id="contact" aria-label="Contact" style={{ width: '100%' }}>
       {/* Marquee Banner */}
       <div className="marquee-banner">
-        <div className={`marquee-track ${paused ? 'is-paused' : ''}`}>
+        <div className={`marquee-track ${paused ? 'is-paused' : ''}`} onClick={reduceMotion ? undefined : toggle}>
           {[...Array(2)].map((_, i) => (
             <span key={i} className="marquee-text" aria-hidden="true">
               {footer.marquee.repeat(10)}
@@ -23,14 +25,7 @@ export default function ContactFooter() {
           ))}
         </div>
         {!reduceMotion && (
-          <button
-            type="button"
-            className="marquee-pause"
-            onClick={() => setPaused(!paused)}
-            aria-label={paused ? footer.marqueePlay : footer.marqueePause}
-          >
-            {paused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
-          </button>
+          <MarqueeToggle paused={paused} onToggle={toggle} pauseLabel={footer.marqueePause} playLabel={footer.marqueePlay} />
         )}
       </div>
 

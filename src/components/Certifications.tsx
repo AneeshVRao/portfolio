@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { awards, certifications, certificationsSection, type Certification } from '../data/certifications'
-import { Award, Cloud, Cpu, Terminal, BookOpen, Trophy, Medal, Pause, Play } from 'lucide-react'
+import { Award, Cloud, Cpu, Terminal, BookOpen, Trophy, Medal } from 'lucide-react'
 import { IbmIcon } from './ui/icons'
+import MarqueeToggle from './ui/MarqueeToggle'
 import FadeUp from './ui/FadeUp'
 import SectionEyebrow from './ui/SectionEyebrow'
 
@@ -121,6 +122,7 @@ function CertCard({ c, award = false }: { c: Certification; award?: boolean }) {
 export default function Certifications() {
   const reduceMotion = useReducedMotion()
   const [paused, setPaused] = useState(false)
+  const toggle = () => setPaused(p => !p)
 
   return (
     <section id="certifications" className="certifications" aria-label="Certifications">
@@ -133,23 +135,14 @@ export default function Certifications() {
         <div className="certifications-awards">
           {awards.map(c => <CertCard key={c.id} c={c} award />)}
         </div>
-        {!reduceMotion && (
-          <div className="certifications-controls">
-            <button
-              type="button"
-              className="project-btn project-btn--ghost certifications-pause"
-              onClick={() => setPaused(!paused)}
-              aria-label={paused ? certificationsSection.play : certificationsSection.pause}
-            >
-              {paused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
-            </button>
-          </div>
-        )}
       </div>
 
       <div className="certifications-marquee">
+        {!reduceMotion && (
+          <MarqueeToggle paused={paused} onToggle={toggle} pauseLabel={certificationsSection.pause} playLabel={certificationsSection.play} />
+        )}
         {/* copy 1 is the real list; copies 2 and 3 only make the loop seamless */}
-        <div className={`certifications-track ${paused ? 'is-paused' : ''}`}>
+        <div className={`certifications-track ${paused ? 'is-paused' : ''}`} onClick={reduceMotion ? undefined : e => { if (!(e.target as Element).closest('a')) toggle() }}>
           {certifications.map(c => <CertCard key={c.id} c={c} />)}
           <div className="certifications-clones" aria-hidden="true" inert>
             {[1, 2].flatMap(n => certifications.map(c => <CertCard key={`${c.id}-${n}`} c={c} />))}
