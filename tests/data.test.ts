@@ -66,6 +66,17 @@ test('resume facts', () => {
   assert.equal(byId.prodscrape.repoUrl, 'https://github.com/AVR-codes/ProdScrape')
 })
 
+test('owner-confirmed facts', () => {
+  const byId = Object.fromEntries(projects.map(p => [p.id, p]))
+  assert.match(byId.uktam.description, /\b8 Indian languages\b/)
+  assert.match(byId.stratos.description, /IBM AI Builders Challenge - AI Inside the Match/)
+  assert.match(byId.stratos.description, /\b10 languages\b/)
+  const sih = certData.awards.find(a => a.id === 'sih-2025')
+  assert.ok(sih?.skills.includes('Team co-lead and lead web app'), `sih skills ${sih?.skills}`)
+  const src = walk('src').filter(f => /\.(ts|tsx)$/.test(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n')
+  assert.ok(!src.includes('TODO(Aneesh)'), 'owner TODOs resolved')
+})
+
 test('banned copy', () => {
   const files = [...walk('src/data'), ...walk('src/components')].filter(f => /\.(ts|tsx)$/.test(f))
   const banned = ['Sophomore', '2nd Year', '30+', '10+', 'Kubeflow', 'coordinator', '500+', 'state-of-the-art',

@@ -55,7 +55,6 @@ export const projects: Project[] = [
     id: 'uktam',
     title: 'Uktam.ai',
     tagline: 'Offline, on-device speech-to-speech translation for Indian languages.',
-    // TODO(Aneesh): DECISIONS says 8 languages; the uktam-web README lists 6 (Hindi, Kannada, Malayalam, Marathi, Tamil, Telugu). Confirm the count.
     description: 'Speech-to-speech translation across 8 Indian languages that runs entirely on the phone, so no audio leaves the device. Built on Sherpa-ONNX and llama.cpp with Sarvam Translate; the Android app is live and an iOS port is in progress.',
     tags: ['Android', 'Sherpa-ONNX', 'llama.cpp', 'Sarvam Translate', 'On-device AI'],
     status: 'shipped',
@@ -131,8 +130,7 @@ export const projects: Project[] = [
     id: 'stratos',
     title: 'Stratos',
     tagline: 'Football tactics explained at your level, in your language.',
-    // TODO(Aneesh): DECISIONS says "IBM AI Builders Challenge" and 6 languages; the fifa-ibm README says IBM "AI Inside the Match" Hackathon and 10 languages. Confirm both.
-    description: 'A team project for the IBM AI Builders Challenge: a D3 match timeline where any card, goal or formation change can be explained by a chat that answers in 6 languages. Runs IBM Granite on watsonx.ai with Docling, ChromaDB and Langflow.',
+    description: 'A team project for the IBM AI Builders Challenge - AI Inside the Match: a D3 match timeline where any card, goal or formation change can be explained by a chat that answers in 10 languages. Runs IBM Granite on watsonx.ai with Docling, ChromaDB and Langflow.',
     tags: ['IBM Granite', 'watsonx.ai', 'Docling', 'ChromaDB', 'Langflow'],
     status: 'open-source',
     year: 2026,
