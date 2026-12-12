@@ -20,7 +20,7 @@ export default function ProjectCard({ project, variant, onClick }: Props) {
         <div className="project-card__image-wrap">
           <img 
             src={getImageUrl(project.image)} 
-            alt={project.title} 
+            alt={project.imageAlt} 
             loading="lazy"
             decoding="async"
             width={600}

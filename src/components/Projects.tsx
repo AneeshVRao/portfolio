@@ -198,7 +198,7 @@ export default function Projects() {
                 <div className="project-modal__image-wrap">
                   <img
                     src={getImageUrl(selectedProject.image)}
-                    alt={selectedProject.title}
+                    alt={selectedProject.imageAlt}
                     width={800}
                     height={450}
                     loading="lazy"

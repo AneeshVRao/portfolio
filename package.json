@@ -11,7 +11,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node --test tests/data.test.ts",
+    "test": "node --test tests/data.test.ts tests/scan.test.mjs tests/gen-image.test.mjs",
     "test:links": "node --test tests/links.test.ts"
   },
   "dependencies": {

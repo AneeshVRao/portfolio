@@ -20,7 +20,7 @@ npm run build        # tsc -b && vite build → dist/
 1. **All visitor-facing copy lives in `src/data/*`.** Components render data; they never hard-code text, URLs or contact details. Shared strings go in `src/data/site.ts`, section strings in that section's data file.
 2. **Colours come from tokens.** Fills behind white text use `--accent-strong`; accent text on tints uses `--accent-text`. Keep WCAG AA (4.5:1 body text).
 3. **Don't invent facts.** Years, counts, roles and awards must match the résumé (`public/resume.pdf`); `tests/data.test.ts` pins the important ones.
-4. Images: project images are WebP in `src/assets/images/projects/` (3:2, ≤150 KB); certificate images are WebP in `public/images/certifications/`.
+4. Images: project images are WebP in `src/assets/images/projects/` (16:9, 1024×576, ≤150 KB); certificate images are WebP in `public/images/certifications/`.
 5. Motion respects `prefers-reduced-motion` via `<MotionConfig reducedMotion="user">`; marquees have pause buttons.
 6. Keep the look: burnt-orange palette, Playfair + DM Sans, blended hero photo, light/dark modes.
 

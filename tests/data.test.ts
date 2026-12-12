@@ -342,3 +342,45 @@ test('footer: résumé at the end, one email label, owner headline, no inline st
   assert.ok(src.indexOf('className="footer-cta"') < src.indexOf('className="footer-contact"'), 'CTA before contact details in the DOM')
   assert.ok(!/\.footer-cta\s*\{[^}]*order:/.test(read('src/styles/global.css')), 'no CSS order on the footer CTA')
 })
+
+// ── project images: real captures or labelled illustrations ──
+const IMAGELESS: string[] = [] // projects intentionally shown without an image
+
+test('every project has an image or is intentionally imageless', () => {
+  assert.deepEqual(projects.filter(p => !p.image && !IMAGELESS.includes(p.id)).map(p => p.id), [])
+})
+
+test('every project image has a kind and an alt', () => {
+  const bad = projects.filter(p => p.image && (!['screenshot', 'illustration'].includes(p.imageKind ?? '') || !p.imageAlt?.trim()))
+  assert.deepEqual(bad.map(p => p.id), [])
+})
+
+test('illustration alts start with "Illustration of"', () => {
+  const bad = projects.filter(p => p.imageKind === 'illustration' && !p.imageAlt?.startsWith('Illustration of'))
+  assert.deepEqual(bad.map(p => p.id), [])
+})
+
+test('project images render their alt, with no tag over the image', () => {
+  for (const f of ['src/components/Projects.tsx', 'src/components/ui/ProjectCard.tsx']) {
+    const src = read(f)
+    assert.match(src, /alt=\{\w+\.imageAlt\}/, f)
+    assert.doesNotMatch(src, /project-tag--on-image|illustrationLabel/, f)
+  }
+})
+
+// Width and height from a WebP header (lossy VP8, lossless VP8L or extended VP8X).
+const webpSize = (b: Buffer): [number, number] => {
+  const chunk = b.toString('ascii', 12, 16)
+  if (chunk === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)]
+  if (chunk === 'VP8L') { const n = b.readUInt32LE(21); return [1 + (n & 0x3fff), 1 + ((n >> 14) & 0x3fff)] }
+  return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]
+}
+
+test('every project image is a 16:9 WebP, 1024x576, at most 150 KB', () => {
+  const bad = projects.filter(p => p.image).flatMap(p => {
+    const b = fs.readFileSync(path.join(root, 'src/assets/images', p.image!))
+    const [w, h] = webpSize(b)
+    return b.toString('ascii', 8, 12) === 'WEBP' && w === 1024 && h === 576 && b.length <= 150 * 1024 ? [] : [`${p.id} ${w}x${h} ${b.length >> 10}KB`]
+  })
+  assert.deepEqual(bad, [])
+})
