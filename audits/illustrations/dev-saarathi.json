@@ -1,0 +1,14 @@
+{
+  "card": "dev-saarathi",
+  "imageKind": "illustration",
+  "model": "gemini-nano-banana-3",
+  "generatedBy": "owner, outside scripts/gen-image.mjs (the script's call returned HTTP 429: no free-tier quota)",
+  "date": "2026-12-12",
+  "draftPrompt": "owner's own; the result is a mock of the extension's VS Code panel, not the planned redraw of dev-saarathi.prompt.txt",
+  "editPrompt": "dev-saarathi.edit-1.prompt.txt",
+  "ownerCalls": null,
+  "checkedAgainst": "ashb155/dev-saarathi: package.json, src/extension.ts, backend/lambda_*.py, README.md",
+  "removedInEdit": ["\"Speak Answer\" button (no text-to-speech in the repo)", "garbled code comments", "undefined quick_sort() call"],
+  "visibleMark": "Gemini sparkle removed by the owner; disclosure is the Illustration tag, the alt text and this file",
+  "output": "src/assets/images/projects/dev-saarathi.webp (1024x683, padded, not cropped)"
+}

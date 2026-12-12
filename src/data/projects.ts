@@ -81,6 +81,9 @@ export const projects: Project[] = [
   },
   {
     id: 'contextcraft',
+    image: 'projects/contextcraft.webp',
+    imageKind: 'screenshot',
+    imageAlt: "Terminal output of ContextCraft answering a question about the itsdangerous library, with the source files it cited",
     title: 'ContextCraft',
     tagline: 'CLI + API + Web UI that indexes codebases with tree-sitter, pgvector, and Cohere.',
     description: 'Indexes a codebase so you can search it by meaning. It splits source files into AST-aware chunks with tree-sitter, maps the import graph, adds git metadata, and stores embeddings in pgvector. Search combines keyword and vector matches, then reranks them with Cohere.',
@@ -93,6 +96,9 @@ export const projects: Project[] = [
   },
   {
     id: 'riskmesh',
+    image: 'projects/riskmesh.webp',
+    imageKind: 'screenshot',
+    imageAlt: "Screenshot of RiskMesh's investigator view: a ring of accounts linked by shared devices, payment instruments and IP addresses to the merchants they used",
     title: 'RiskMesh',
     tagline: 'Finds coordinated payment-abuse rings in a transaction graph and hands them to an analyst.',
     description: 'Built for the Razorpay AI Buildathon (Track 02, AI Risk Manager). It links accounts, devices, IPs, cards and merchants into one graph and scores each connected group on eight signals; the rule-based scorer was benchmarked first, and the XGBoost and GraphSAGE versions tested after it did not beat it on held-out data.',
@@ -104,6 +110,9 @@ export const projects: Project[] = [
   },
   {
     id: 'shabdsetu',
+    image: 'projects/shabdsetu.webp',
+    imageKind: 'screenshot',
+    imageAlt: "Screenshot of the ShabdSetu landing page: \"Learn Indian Languages Through Real Conversation\" beside cards for six languages",
     title: 'ShabdSetu',
     tagline: 'Gamified language-learning platform for 10 Indian languages.',
     description: 'A gamified language-learning platform for 10 Indian languages, built on a 3-tier translation fallback (local IndicTrans2, then the Hugging Face API, then Google Translate). It reaches 95%+ accuracy across 800+ curated phrases, with auto-romanization and pronunciation scoring.',
@@ -118,6 +127,9 @@ export const projects: Project[] = [
   // ── Standard ──────────────────────────────────────────────
   {
     id: 'dev-saarathi',
+    image: 'projects/dev-saarathi.webp',
+    imageKind: 'illustration',
+    imageAlt: "Illustration of the Dev-Saarathi panel in VS Code: a Hindi voice request for a quicksort function and the assistant's answer with code, beside the editor",
     title: 'Dev-Saarathi',
     tagline: 'A VS Code AI assistant you can talk or type to in 11 Indian languages.',
     description: 'A VS Code extension that takes voice or text in 11 Indian languages. Amazon Transcribe turns speech into text and Amazon Bedrock Nova Pro answers; it explains code in your language, highlights it, and can insert a suggested change in one click.',
@@ -130,6 +142,9 @@ export const projects: Project[] = [
   },
   {
     id: 'nexus',
+    image: 'projects/nexus.webp',
+    imageKind: 'screenshot',
+    imageAlt: "Terminal output of Nexus: the load balancer marking a stopped backend as down, then a 300-request load test with every request succeeding",
     title: 'Nexus',
     tagline: 'Concurrent HTTP load balancer in Go with active/passive health checking.',
     description: 'An HTTP reverse proxy and load balancer written in Go. It spreads traffic across backends with a thread-safe round robin, probes them over TCP in the background, notices failed requests through a custom HTTP round-tripper, and retries on a healthy backend so failover drops no requests.',
@@ -141,6 +156,9 @@ export const projects: Project[] = [
   },
   {
     id: 'stratos',
+    image: 'projects/stratos.webp',
+    imageKind: 'screenshot',
+    imageAlt: "Screenshot of the Stratos dashboard: the decision timeline for the 2022 World Cup final, Argentina 3–3 France",
     title: 'Stratos',
     tagline: 'Football tactics explained at your level, in your language.',
     description: 'A team project for the IBM AI Builders Challenge - AI Inside the Match: a D3 match timeline where any card, goal or formation change can be explained by a chat that answers in 10 languages. Runs IBM Granite on watsonx.ai with Docling, ChromaDB and Langflow.',
@@ -168,6 +186,9 @@ export const projects: Project[] = [
 
   {
     id: 'humanify',
+    image: 'projects/humanify.webp',
+    imageKind: 'screenshot',
+    imageAlt: "Screenshot of Humanify's demo: AI-generated text beside its rewritten version",
     title: 'Humanify',
     tagline: 'Rewrites AI-generated text so it reads like a person wrote it.',
     description: 'A web app that rewrites AI-generated text for readability and flow. Built with Next.js, TypeScript and Supabase; it routes requests between the Gemini and Claude APIs, offers several output tones, and enforces rate limits.',
@@ -180,6 +201,9 @@ export const projects: Project[] = [
   },
   {
     id: 'bayesianimc-core',
+    image: 'projects/bayesianimc-core.webp',
+    imageKind: 'screenshot',
+    imageAlt: "Waveform from the repo's simulation of the BayesianIMC core: clock, reset, state machine, random-number and popcount signals through one inference",
     title: 'BayesianIMC-Core',
     tagline: 'A Bayesian in-memory computing core in Verilog RTL.',
     description: 'A Bayesian in-memory computing core in Verilog RTL, aimed at low-power edge AI. Inference runs where the weights are stored, so less data moves. It has SRAM weight tables, confidence-driven stochastic weight perturbation from 8-bit LFSRs, and a Kogge-Stone popcount adder pipeline.',
@@ -191,6 +215,9 @@ export const projects: Project[] = [
   },
   {
     id: 'chrono',
+    image: 'projects/chrono.webp',
+    imageKind: 'screenshot',
+    imageAlt: "Terminal output of Chrono's backtest: the final audit table for every strategy on 10 tickers, 2018 to 2025",
     title: 'Chrono',
     tagline: 'A multi-asset ML trading and backtesting engine for strategy research.',
     description: 'A Python pipeline for researching trading strategies on historical data. Walk-forward cross-validation keeps future data out of training; XGBoost and Random Forest ensembles generate signals, and volatility targeting sizes the portfolio.',
@@ -202,6 +229,9 @@ export const projects: Project[] = [
   },
   {
     id: 'prodscrape',
+    image: 'projects/prodscrape.webp',
+    imageKind: 'screenshot',
+    imageAlt: "Terminal output of a ProdScrape run summary: 41 medical-equipment suppliers found, with data-quality counts",
     title: 'ProdScrape',
     tagline: 'Automated web scraper to find suppliers from Indian trade and export portals.',
     description: 'Searches IndiaMART, the Indian Trade Portal and DGFT for manufacturers and suppliers, removes duplicates, and exports clean supplier lists with contact details to CSV or Excel. New sources are added through YAML configuration.',
@@ -213,6 +243,9 @@ export const projects: Project[] = [
   },
   {
     id: 'glyph',
+    image: 'projects/glyph.webp',
+    imageKind: 'screenshot',
+    imageAlt: "Screenshot of Glyph's terminal-style interface listing its note commands",
     title: 'Glyph',
     tagline: 'A terminal-style, local-first notes app you drive from the keyboard.',
     description: 'A keyboard-driven notes app that keeps everything in the browser (React, TypeScript, Dexie on IndexedDB). It has full-text search, tags, command autocompletion, Matrix and Solarized CRT themes, and JSON backup export.',
@@ -224,6 +257,9 @@ export const projects: Project[] = [
   },
   {
     id: 'portfolio',
+    image: 'projects/portfolio.webp',
+    imageKind: 'screenshot',
+    imageAlt: "Screenshot of this portfolio's hero section",
     title: 'This Portfolio',
     tagline: 'The site you are on: React, TypeScript and Framer Motion.',
     description: 'Built from scratch with React, TypeScript and Vite. Plain CSS with design tokens for the light and dark themes, Framer Motion for movement, and all copy kept in typed data files with tests that pin the facts.',
@@ -235,6 +271,9 @@ export const projects: Project[] = [
   },
   {
     id: 'fpga-brain-tumor-segmentation',
+    image: 'projects/fpga-brain-tumor-segmentation.webp',
+    imageKind: 'screenshot',
+    imageAlt: "Output of the project's Python reference model: two test brain images, their segmentation masks and overlays",
     title: 'FPGA Brain Tumor Segmentation',
     tagline: 'Brain tumor segmentation on an FPGA, 144–229x faster than the CPU.',
     description: 'A medical image segmentation system, simulated and implemented on the Nexys 4 DDR board, running 144–229x faster than the CPU baseline. A pipelined Otsu thresholding and morphological filter accelerator (II=1 loops) is written in Vitis HLS, and a MicroBlaze processor runs an adaptive control FSM for different precision modes.',

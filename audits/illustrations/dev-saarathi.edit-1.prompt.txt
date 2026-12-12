@@ -1,0 +1,1 @@
+Same image; change only these: remove the "Speak Answer" button; make the editor's code comments read "# Quicksort function", "# Partition around a pivot", "# Recurse on each side" and "# Example usage:"; delete the last two editor lines. Keep everything else exactly as it is.

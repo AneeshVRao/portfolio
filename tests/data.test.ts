@@ -346,7 +346,7 @@ test('footer: résumé at the end, one email label, owner headline, no inline st
 // ── project images: real captures or labelled illustrations ──
 const IMAGELESS: string[] = [] // projects intentionally shown without an image
 
-test('every project has an image or is intentionally imageless', { todo: 'images land in ILLUSTRATIONS-PLAN Task 6' }, () => {
+test('every project has an image or is intentionally imageless', () => {
   assert.deepEqual(projects.filter(p => !p.image && !IMAGELESS.includes(p.id)).map(p => p.id), [])
 })
 
