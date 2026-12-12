@@ -1903,9 +1903,7 @@ button {
 
 /* ── Experience Timeline ─────────────────────── */
 .timeline-container {
-  position: relative;
-  margin-top: 48px;
-  padding: 20px 0;
+  position: relative; /* first card sits --head-gap-content below the sub */
 }
 
 .timeline-spine {
@@ -1956,12 +1954,13 @@ button {
   font-size: 16px;
 }
 
-.timeline-spacer {
-  flex: 1;
+.timeline-spacer,
+.timeline-card-wrapper {
+  flex: 1 1 50%;
+  min-width: 0;
 }
 
 .timeline-card-wrapper {
-  flex: 1;
   padding: 0 40px;
 }
 
@@ -2002,6 +2001,20 @@ button {
   color: var(--accent-text);
 }
 
+.timeline-card__badge--education {
+  background: var(--icon-teal-bg);
+  color: var(--icon-teal-text);
+}
+
+.timeline-card__badge--work {
+  background: var(--accent-light);
+  color: var(--accent-text);
+}
+
+.timeline-card > :last-child {
+  margin-bottom: 0;
+}
+
 .timeline-card__badge {
   font-size: 11px;
   font-weight: 500;
@@ -2020,8 +2033,9 @@ button {
 }
 
 .timeline-card__subtitle {
+  font-family: var(--font-body);
   font-size: var(--fs-ui);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-secondary);
   margin: 0 0 16px 0;
 }
@@ -2244,6 +2258,10 @@ html:has(dialog.project-modal[open]) {
     width: 32px;
     height: 32px;
     font-size: var(--fs-ui);
+  }
+
+  .timeline-card {
+    padding: 20px;
   }
 }
 

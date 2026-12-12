@@ -249,3 +249,19 @@ test('toolkit: hardware second, Vercel under cloud, one name, sub explains the h
   assert.equal(skillsSection.eyebrow, 'Toolkit')
   assert.match(skillsSection.sub, /what I use most/)
 })
+
+test('experience: honest sub, Work badge, graduation year, coursework, no repeated stats', async () => {
+  const { experienceSection } = await import('../src/data/experience.ts')
+  assert.ok(!/chronological|leadership/i.test(experienceSection.sub), experienceSection.sub)
+  assert.equal(experienceSection.badges.work, 'Work')
+  const nitw = experienceData.find(e => e.id === 'nitw')!
+  assert.match(nitw.period, /2028/)
+  // owner fact, 2026-12-12
+  assert.equal(nitw.description, 'Relevant coursework: Data Structures, Digital System Design, Digital Circuit Design, Signals and Systems, Probability and Stochastic Processes, Digital Signal Processing, Microcontrollers, Data Networks.')
+  const all = experienceData.flatMap(e => [e.title, e.subtitle, e.description ?? '', ...(e.highlights ?? [])]).join(' ')
+  assert.ok(!/Honou?rs|\bMinor\b/.test(all), 'no Honors/Minor')
+  const highlights = experienceData.flatMap(e => e.highlights ?? [])
+  assert.ok(!highlights.some(h => /20\+ (GitHub |public )?repositories/.test(h) || h.includes('13 professional certifications')), 'stats live in About')
+  assert.ok(highlights.includes('Built a Zoom-like video conferencing web app with real-time WebRTC peer connections and room management'), 'owner: keep as is')
+  for (const e of experienceData) assert.ok((e.highlights ?? []).every(h => !h.endsWith('.')), `${e.id}: bullets end without a period`)
+})

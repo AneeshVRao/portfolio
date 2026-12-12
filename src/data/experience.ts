@@ -20,8 +20,8 @@ export interface TimelineItem {
 export const experienceSection = {
   eyebrow: 'Journey',
   heading: 'Experience & Timeline',
-  sub: 'A chronological summary of my academic milestones, independent engineering work, and leadership credentials.',
-  badges: { education: 'Education', work: 'Achievement & Work' },
+  sub: 'Education, the startup I co-founded, and independent work, newest first.',
+  badges: { education: 'Education', work: 'Work' },
   newTab: ' (opens in a new tab)',
 }
 
@@ -33,9 +33,9 @@ export const experienceData: TimelineItem[] = [
     title: 'Uktam.ai',
     subtitle: 'Co-founder · Bengaluru (remote)',
     highlights: [
-      'Co-founded an Indic AI startup shipping offline, on-device speech translation built on Sarvam and AI4Bharat models.',
-      'Lead QA for the Android app: pre-merge code review and 20+ filed issues (bugs, performance, accessibility, security).',
-      'Built the company website; scoped the iOS port.'
+      'Co-founded an Indic AI startup shipping offline, on-device speech translation built on Sarvam and AI4Bharat models',
+      'Lead QA for the Android app: pre-merge code review and 20+ filed issues (bugs, performance, accessibility, security)',
+      'Built the company website; scoped the iOS port'
     ],
     icon: 'rocket',
     links: [
@@ -46,13 +46,12 @@ export const experienceData: TimelineItem[] = [
   {
     id: 'nitw',
     type: 'education',
-    period: '2024 — Present',
+    period: '2024 — 2028 (expected)',
     title: 'NIT Warangal',
     subtitle: 'B.Tech, Electronics & Communication Engineering (3rd Year)',
-    description: 'Focusing on the intersection of hardware architecture and machine learning pipelines. Maintaining a consistent academic record while building ambitious software tools and exploring embeddable systems.',
+    description: 'Relevant coursework: Data Structures, Digital System Design, Digital Circuit Design, Signals and Systems, Probability and Stochastic Processes, Digital Signal Processing, Microcontrollers, Data Networks.',
     highlights: [
-      'Smart India Hackathon 2025 National Finalist: selected among 1,360 Grand Finale teams from 1.4 lakh+ nationwide (2,587 institutions); ranked Top 5 within our problem statement. Built ShabdSetu.',
-      '20+ GitHub repositories and 13 professional certifications.'
+      'Smart India Hackathon 2025 National Finalist: selected among 1,360 Grand Finale teams from 1.4 lakh+ nationwide (2,587 institutions); ranked Top 5 within our problem statement. Built ShabdSetu'
     ],
     tags: ['C++', 'Digital Design', 'Data Structures & Algorithms', 'Embedded Systems'],
     icon: 'graduation-cap'
@@ -68,7 +67,6 @@ export const experienceData: TimelineItem[] = [
       'Built ProdScrape: a Python scraper that finds manufacturers and suppliers on Indian trade and export portals',
       'Built a Zoom-like video conferencing web app with real-time WebRTC peer connections and room management',
       'Open source: merged a Laplacian edge-detection operator with unit tests into ImageLab (c2siorg/imagelab#256)',
-      '20+ public repositories across TypeScript, Python, Go, and Verilog',
     ],
     links: [{ label: 'ImageLab PR #256', href: 'https://github.com/c2siorg/imagelab/pull/256' }],
     tags: ['React', 'Node.js', 'TypeScript', 'Web Scraping', 'CI/CD'],
@@ -81,7 +79,7 @@ export const experienceData: TimelineItem[] = [
     title: 'Delhi Public School, Modern Indian School (DPS-MIS), Doha',
     subtitle: 'CBSE, PCM with Computer Science',
     highlights: [
-      'Special Scholar Award (6 consecutive years); subject topper in Computer Science and English.'
+      'Special Scholar Award (6 consecutive years); subject topper in Computer Science and English'
     ],
     icon: 'school'
   }
