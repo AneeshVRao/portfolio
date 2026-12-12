@@ -83,7 +83,7 @@ test('owner-confirmed facts', () => {
 test('banned copy', () => {
   const files = [...walk('src/data'), ...walk('src/components')].filter(f => /\.(ts|tsx)$/.test(f))
   const banned = ['Sophomore', '2nd Year', '30+', '10+', 'Kubeflow', 'coordinator', '500+', 'state-of-the-art',
-    'Yes!', 'For further more', 'Click Here', 'Click here', '75K+', 'EmailJS', 'emailjs', 'alert(', 'curated selection']
+    'Yes!', 'For further more', 'Click Here', 'Click here', '75K+', 'EmailJS', 'emailjs', 'alert(', 'curated selection', 'premium', 'glassmorphic', 'Sleek', 'utilizing']
   const hits = files.flatMap(f => banned.filter(b => read(f).includes(b)).map(b => `${f}: ${b}`))
   assert.deepEqual(hits, [])
 })
@@ -140,9 +140,9 @@ test('formatContributions', async () => {
 
 test('liveLinkLabel', async () => {
   const { liveLinkLabel } = await import('../src/utils/links.ts')
-  assert.equal(liveLinkLabel('https://pypi.org/project/contextcraft-py/'), 'PyPI ↗')
-  assert.equal(liveLinkLabel('https://play.google.com/store/apps/details?id=ai.uktam'), 'Play Store ↗')
-  assert.equal(liveLinkLabel('https://x.vercel.app'), 'Live ↗')
+  assert.equal(liveLinkLabel('https://pypi.org/project/contextcraft-py/'), 'PyPI')
+  assert.equal(liveLinkLabel('https://play.google.com/store/apps/details?id=ai.uktam'), 'Play Store')
+  assert.equal(liveLinkLabel('https://x.vercel.app'), 'Live')
 })
 
 test('liveLinkName', async () => {
@@ -191,7 +191,7 @@ test('link check covers footer, GitHub card and experience links', async () => {
 test('Uktam.ai links: Play Store, website and repo', async () => {
   const uktam = projects.find(p => p.id === 'uktam')!
   assert.equal(uktam.liveUrl, 'https://play.google.com/store/apps/details?id=ai.uktam')
-  assert.deepEqual(uktam.links, [{ label: 'Website ↗', href: 'https://uktam-web.vercel.app' }])
+  assert.deepEqual(uktam.links, [{ label: 'Website', href: 'https://uktam-web.vercel.app' }])
   assert.equal(uktam.repoUrl, 'https://github.com/Uktam-ai/uktam-web')
   const exp = experienceData.find(e => e.id === 'uktam-cofounder')!
   assert.deepEqual(exp.links, [
@@ -264,4 +264,41 @@ test('experience: honest sub, Work badge, graduation year, coursework, no repeat
   assert.ok(!highlights.some(h => /20\+ (GitHub |public )?repositories/.test(h) || h.includes('13 professional certifications')), 'stats live in About')
   assert.ok(highlights.includes('Built a Zoom-like video conferencing web app with real-time WebRTC peer connections and room management'), 'owner: keep as is')
   for (const e of experienceData) assert.ok((e.highlights ?? []).every(h => !h.endsWith('.')), `${e.id}: bullets end without a period`)
+})
+
+test('visibleProjects: featured row, More only on All, filters show every match', async () => {
+  const { visibleProjects } = await import('../src/utils/filters.ts')
+  const collapsed = visibleProjects(projects, true, false)
+  assert.equal(collapsed.featured.length, 4)
+  assert.equal(collapsed.standard.length, 0)
+  assert.equal(collapsed.showMore, true)
+  const open = visibleProjects(projects, true, true)
+  assert.deepEqual(open.standard.map(p => p.id), projects.filter(p => !p.featured).map(p => p.id))
+  const subset = projects.filter(p => p.tags.includes('Python'))
+  assert.ok(subset.length >= 3)
+  const f = visibleProjects(subset, false, false)
+  assert.equal(f.showMore, false)
+  assert.deepEqual([...f.featured, ...f.standard].map(p => p.id).sort(), subset.map(p => p.id).sort())
+  const noFeatured = projects.filter(p => !p.featured).slice(0, 3)
+  assert.deepEqual(visibleProjects(noFeatured, false, false).featured, [])
+})
+
+test('projects copy: plain link labels, one source string, results label, roles, FPGA board', async () => {
+  const { projectsSection } = await import('../src/data/projects.ts')
+  assert.ok(projects.every(p => (p.links ?? []).every(l => !l.label.includes('↗'))))
+  assert.ok(!projectsSection.githubCard.cta.includes('↗'))
+  const card = read('src/components/ui/ProjectCard.tsx')
+  assert.ok(card.includes('projectsSection.sourceCode') && !card.includes('> GitHub'), 'card uses the shared source string')
+  assert.ok(read('src/components/Projects.tsx').includes('projectsSection.sourceCode'))
+  assert.equal(projectsSection.resultsLabel(4), '4 projects')
+  assert.equal(projectsSection.resultsLabel(1), '1 project')
+  const roles = Object.fromEntries(projects.filter(p => p.role).map(p => [p.id, p.role]))
+  assert.deepEqual(roles, {
+    uktam: 'Co-founder; built the website, leads Android QA, scoped the iOS port',
+    shabdsetu: 'Team co-lead; led the web app',
+    'dev-saarathi': "Duo project; helped in the distributed backend (AWS Lambda, Bedrock, DynamoDB, S3) and the extension's packaging and release",
+    stratos: 'Duo project',
+  })
+  const fpga = projects.find(p => p.id === 'fpga-brain-tumor-segmentation')!
+  assert.match(fpga.tagline + ' ' + fpga.description, /simulated and implemented on (a|the) Nexys 4 DDR/i)
 })

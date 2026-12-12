@@ -956,16 +956,31 @@ button {
 /* ── Projects Section ───────────────────────── */
 .projects-featured-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 32px;
-  margin-bottom: 48px;
-  margin-top: 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--projects-gap, 32px);
+}
+
+.projects-standard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.projects-standard__reveal {
+  width: 100%;
+  overflow: hidden;
 }
 
 .projects-standard-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--projects-gap, 32px);
+}
+
+/* one gap between the featured and standard rows, the same as inside them */
+.projects-featured-grid + .projects-standard .projects-standard-grid {
+  padding-top: var(--projects-gap, 32px);
 }
 
 .project-card {
@@ -1002,6 +1017,24 @@ button {
   box-sizing: border-box;
 }
 
+.github-more-card .project-card__tagline {
+  flex-grow: 0;
+}
+
+/* a card with no image yet (RiskMesh is tagline-only by owner's call): centre its content
+   instead of leaving an empty band between the tagline and the tags */
+.project-card:not(:has(.project-card__image-wrap)):not(.github-more-card) .project-card__body {
+  justify-content: center;
+}
+
+.project-card:not(:has(.project-card__image-wrap)):not(.github-more-card) .project-card__tagline {
+  flex-grow: 0;
+}
+
+.project-card:not(:has(.project-card__image-wrap)):not(.github-more-card) .project-card__actions {
+  margin-top: 0;
+}
+
 .github-more-card:hover {
   border-color: var(--accent);
   border-style: dashed;
@@ -1030,7 +1063,7 @@ button {
 .project-card__image-wrap {
   position: relative;
   width: 100%;
-  height: 220px;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--bg-image-wrap);
   border-bottom: 1px solid var(--border);
@@ -1120,18 +1153,6 @@ button {
   flex-grow: 1;
 }
 
-.project-card__desc {
-  font-size: var(--fs-ui);
-  color: var(--text-secondary);
-  line-height: 1.6;
-  margin: -8px 0 20px;
-  flex-grow: 1;
-}
-
-.project-card__tagline:has(+ .project-card__desc) {
-  flex-grow: 0;
-}
-
 .project-card__tags {
   display: flex;
   flex-wrap: wrap;
@@ -1140,7 +1161,7 @@ button {
 }
 
 .project-tag {
-  font-size: 11px;
+  font-size: var(--fs-label);
   font-weight: 500;
   color: var(--text-secondary);
   background: var(--bg-tag);
@@ -1175,6 +1196,8 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: var(--control-h);
+  border: 1px solid transparent;
   white-space: nowrap;
   font-size: var(--fs-small);
   font-weight: 600;
@@ -1257,14 +1280,16 @@ button {
     display: none;
   }
 
-  .projects-featured-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
+  #projects {
+    --projects-gap: 24px;
   }
+}
 
+/* two cards per row down to 700px, one below */
+@media (max-width: 699px) {
+  .projects-featured-grid,
   .projects-standard-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
   }
 }
 
@@ -1321,10 +1346,6 @@ button {
 }
 
 @media (max-width: 768px) {
-  .projects-standard-grid {
-    grid-template-columns: 1fr;
-  }
-
   .stats-grid {
     gap: 16px;
   }
@@ -2154,7 +2175,7 @@ html:has(dialog.project-modal[open]) {
 
 .project-modal__image-wrap {
   width: 100%;
-  height: 280px;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--bg-image-wrap);
   border-bottom: 1px solid var(--border);
@@ -2190,8 +2211,34 @@ html:has(dialog.project-modal[open]) {
 .project-modal__tagline {
   font-size: var(--fs-body-s);
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 20px;
+}
+
+.project-modal__role {
+  font-size: var(--fs-ui);
+  color: var(--text-secondary);
+  margin: -8px 0 20px;
+}
+
+.project-modal__role span {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.project-modal__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.project-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
 }
 
 .project-modal__desc {
@@ -2239,10 +2286,6 @@ html:has(dialog.project-modal[open]) {
 
   .project-modal__title {
     font-size: 22px;
-  }
-
-  .project-modal__image-wrap {
-    height: 180px;
   }
 
   .timeline-row {
@@ -2313,6 +2356,27 @@ img {
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 32px;
+}
+
+/* phones: one scrolling row of filters; padding keeps focus rings inside the scroller */
+@media (max-width: 576px) {
+  .project-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-padding-inline: 24px; /* no scroll-snap: it pulls a focused pill back out of view */
+    padding: 4px;
+    margin: 0 -4px 28px;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent 0, black 12px, black calc(100% - 24px), transparent 100%);
+  }
+
+  .project-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill {
+    flex-shrink: 0;
+  }
 }
 
 .filter-pill {

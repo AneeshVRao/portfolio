@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { ChevronDown, ChevronUp, X, ExternalLink } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, ChevronUp, X, ExternalLink } from 'lucide-react'
 import { projects, projectsSection, STATUS_LABELS, type Project } from '../data/projects'
 import ProjectCard from './ui/ProjectCard'
 import FadeUp from './ui/FadeUp'
@@ -8,7 +8,8 @@ import SectionEyebrow from './ui/SectionEyebrow'
 import { GithubIcon } from './ui/icons'
 import { getImageUrl } from '../utils/images'
 import { liveLinkLabel, liveLinkName } from '../utils/links'
-import { sharedTags, isOther } from '../utils/filters'
+import { sharedTags, isOther, visibleProjects } from '../utils/filters'
+import { site } from '../data/site'
 
 export default function Projects() {
   const [isExpanded, setIsExpanded] = useState(false)
@@ -26,11 +27,7 @@ export default function Projects() {
       ? projects.filter(p => isOther(p, shared))
       : projects.filter(p => p.tags.includes(activeTag))
 
-  const featured = filtered.filter(p => p.featured)
-  const standard = filtered.filter(p => !p.featured)
-
-  const showMoreButton = filtered.length > 4
-  const shouldShowStandard = !showMoreButton || isExpanded
+  const { featured, standard, showMore } = visibleProjects(filtered, activeTag === projectsSection.allFilter, isExpanded)
 
   const reduceMotion = useReducedMotion()
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -48,7 +45,7 @@ export default function Projects() {
         <FadeUp>
           <SectionEyebrow>{projectsSection.eyebrow}</SectionEyebrow>
           <h2 className="section-heading">{projectsSection.heading}</h2>
-          <p className="section-sub">{projectsSection.sub} <span className="projects-hint">{projectsSection.hint}.</span></p>
+          <p className="section-sub">{projectsSection.sub}<span className="sr-only"> {projectsSection.hint}.</span></p>
         </FadeUp>
 
         {/* Project Technology Filter Bar */}
@@ -61,6 +58,7 @@ export default function Projects() {
                 setActiveTag(tag)
                 setIsExpanded(false)
               }}
+              onFocus={(e) => e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' })}
               aria-pressed={activeTag === tag}
             >
               {tag}
@@ -68,7 +66,10 @@ export default function Projects() {
           ))}
         </div>
 
-        {/* Featured grid — 2 columns */}
+        <p className="sr-only" aria-live="polite">{projectsSection.resultsLabel(filtered.length)}</p>
+
+        {/* Featured grid — 2 columns; skipped when a filter matches no featured project */}
+        {featured.length > 0 && (
         <div className="projects-featured-grid">
           <AnimatePresence mode="popLayout">
             {featured.map((p) => (
@@ -85,20 +86,21 @@ export default function Projects() {
             ))}
           </AnimatePresence>
         </div>
+        )}
 
-        {/* Standard grid under toggle — 3 columns */}
-        {standard.length > 0 && (
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%' }}>
+        {/* Standard grid — 3 columns; behind "More" on All, shown at once under a filter */}
+        {(standard.length > 0 || showMore) && (
+          <div className="projects-standard">
             <AnimatePresence initial={false}>
-              {shouldShowStandard && (
+              {standard.length > 0 && (
                 <motion.div
+                  className="projects-standard__reveal"
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ width: '100%', overflow: 'hidden' }}
                 >
-                  <div className="projects-standard-grid" style={{ paddingTop: '24px' }}>
+                  <div className="projects-standard-grid">
                     <AnimatePresence mode="popLayout">
                       {standard.map((p) => (
                         <motion.div
@@ -134,7 +136,7 @@ export default function Projects() {
                           <h3 className="project-card__title">{projectsSection.githubCard.title}</h3>
                           <p className="project-card__tagline">{projectsSection.githubCard.body}</p>
                           <span className="project-btn project-btn--ghost">
-                            {projectsSection.githubCard.cta}<span className="sr-only"> (opens in a new tab)</span>
+                            {projectsSection.githubCard.cta} <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only">{site.newTab}</span>
                           </span>
                         </a>
                       </motion.div>
@@ -144,7 +146,7 @@ export default function Projects() {
               )}
             </AnimatePresence>
 
-            {showMoreButton && (
+            {showMore && (
               <motion.button
                 whileTap={{ scale: 0.97 }}
                 onClick={() => setIsExpanded(!isExpanded)}
@@ -189,7 +191,7 @@ export default function Projects() {
                 onClick={() => setSelectedProject(null)}
                 aria-label={projectsSection.closeModal}
               >
-                <X size={18} />
+                <X size={18} aria-hidden="true" />
               </button>
 
                {selectedProject.image && (
@@ -218,16 +220,19 @@ export default function Projects() {
 
                 <h3 id="project-modal-title" className="project-modal__title">{selectedProject.title}</h3>
                 <p className="project-modal__tagline">{selectedProject.tagline}</p>
-                
+                {selectedProject.role && (
+                  <p className="project-modal__role"><span>{projectsSection.roleLabel}</span> {selectedProject.role}</p>
+                )}
+
                 <p className="project-modal__desc">{selectedProject.description}</p>
 
-                <div className="project-modal__tags" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '24px' }}>
+                <div className="project-modal__tags">
                   {selectedProject.tags.map(t => (
                     <span key={t} className="project-tag">{t}</span>
                   ))}
                 </div>
 
-                <div className="project-modal__actions" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 16px', borderTop: '1px solid var(--border)', paddingTop: '20px' }}>
+                <div className="project-modal__actions">
                   {selectedProject.liveUrl && (
                     <a
                       href={selectedProject.liveUrl}
@@ -236,7 +241,7 @@ export default function Projects() {
                       className="project-btn project-btn--primary"
                       aria-label={liveLinkName(selectedProject.title, selectedProject.liveUrl)}
                     >
-                      <ExternalLink size={14} /> {liveLinkLabel(selectedProject.liveUrl)}
+                      <ExternalLink size={14} aria-hidden="true" /> {liveLinkLabel(selectedProject.liveUrl)}
                     </a>
                   )}
                   {selectedProject.links?.map(l => (
@@ -246,9 +251,9 @@ export default function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="project-btn project-btn--ghost"
-                      aria-label={`${selectedProject.title} ${l.label.replace(' ↗', '')} (opens in a new tab)`}
+                      aria-label={`${selectedProject.title} ${l.label}${site.newTab}`}
                     >
-                      {l.label}
+                      <ArrowUpRight size={14} aria-hidden="true" /> {l.label}
                     </a>
                   ))}
                   {selectedProject.repoUrl && (
@@ -257,7 +262,7 @@ export default function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="project-btn project-btn--ghost"
-                      aria-label={`View ${selectedProject.title} source code on GitHub (opens in a new tab)`}
+                      aria-label={`${projectsSection.sourceAria(selectedProject.title)}${site.newTab}`}
                     >
                       <GithubIcon size={14} /> {projectsSection.sourceCode}
                     </a>
