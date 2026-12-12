@@ -26,5 +26,5 @@ export const faqSection = {
   eyebrow: 'FAQ',
   heading: 'Frequently Asked Questions',
   sub: 'Quick answers on my focus, stack, availability and how I work around college.',
-  cta: 'Ask a Question',
+  cta: 'Email me',
 }

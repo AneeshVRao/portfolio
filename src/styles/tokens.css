@@ -224,6 +224,8 @@
   --navbar-bg-beige: rgba(245, 240, 235, 0.75);
   /* live-status dot in the hero location pill */
   --status-live:     #10b981;
+  --border-on-dark:      rgba(255, 255, 255, 0.2);
+  --monogram-on-dark:    rgba(255, 255, 255, 0.16); /* REFINE OC-7 */
   /* issuer brand marks: fixed colours, not inverted in dark mode */
   --brand-google-blue:   #4285F4;
   --brand-google-green:  #34A853;
@@ -300,6 +302,8 @@
   --bg-image-wrap:   rgba(255, 255, 255, 0.02);
   --navbar-bg-dark:  rgba(10, 10, 10, 0.75);
   --status-live:     #10b981;
+  --border-on-dark:      rgba(255, 255, 255, 0.2);
+  --monogram-on-dark:    rgba(255, 255, 255, 0.16); /* REFINE OC-7 */
   /* issuer brand marks: fixed colours, not inverted in dark mode */
   --brand-google-blue:   #4285F4;
   --brand-google-green:  #34A853;

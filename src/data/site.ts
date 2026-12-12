@@ -24,12 +24,11 @@ export const site = {
     marqueePlay: 'Play scrolling banner',
     emailTitle: 'Email',
     phoneTitle: 'Phone',
-    headline: 'Want to build something together?',
+    headline: 'Hiring for Jan–Jul 2027?',
     copyright: 'Aneesh Venkatesha Rao. All Rights Reserved.',
     social: {
       linkedin: { href: 'https://www.linkedin.com/in/aneesh-venkatesha-rao/', label: 'LinkedIn Profile (opens in a new tab)' },
       github: { href: 'https://github.com/AneeshVRao', label: 'GitHub Profile (opens in a new tab)' },
-      email: 'Send Email',
     },
   },
 }

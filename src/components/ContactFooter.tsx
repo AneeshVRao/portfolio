@@ -1,6 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
-import { Mail } from 'lucide-react'
 import { site } from '../data/site'
 import FadeUp from './ui/FadeUp'
 import { GithubIcon, LinkedinIcon } from './ui/icons'
@@ -12,6 +11,9 @@ export default function ContactFooter() {
   const toggle = () => setPaused(p => !p)
   const reduceMotion = useReducedMotion()
   const { footer, email } = site
+  const phoneLink = useRef<HTMLAnchorElement>(null)
+  // the Reveal button is replaced by the number: move focus to it so keyboard users don't land on <body>
+  useEffect(() => { if (showPhone) phoneLink.current?.focus() }, [showPhone])
 
   return (
     <section id="contact" aria-label="Contact">
@@ -36,29 +38,16 @@ export default function ContactFooter() {
             {/* Column 1: Contact Details */}
             <FadeUp>
               <div className="footer-col__title">{footer.emailTitle}</div>
-              <div className="footer-col__value" style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <a href={email.href}>{email.address}</a>
+              <div className="footer-col__value">
+                <a className="footer-col__link" href={email.href}>{email.address}</a>
               </div>
 
               <div className="footer-col__title">{footer.phoneTitle}</div>
               <div className="footer-col__value">
                 {showPhone ? (
-                  <a href={site.phone.href}>{site.phone.display}</a>
+                  <a ref={phoneLink} className="footer-col__link" href={site.phone.href}>{site.phone.display}</a>
                 ) : (
-                  <button 
-                    onClick={() => setShowPhone(true)}
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      color: 'var(--text-on-dark)',
-                      fontFamily: 'var(--font-display)',
-                      fontSize: '20px',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                      padding: 0,
-                      textAlign: 'left'
-                    }}
-                  >
+                  <button type="button" className="footer-ghost-btn" onClick={() => setShowPhone(true)}>
                     {site.phone.reveal}
                   </button>
                 )}
@@ -70,10 +59,20 @@ export default function ContactFooter() {
               {site.monogram}
             </div>
 
-            {/* Column 3: CTA */}
-            <FadeUp delay={0.1}>
+            {/* Column 3: CTA (first when stacked) */}
+            <FadeUp delay={0.1} className="footer-cta">
               <h3 className="footer-col__headline">{footer.headline}</h3>
-              <a className="project-btn project-btn--primary" href={email.href}>{email.cta}</a>
+              <div className="footer-cta__actions">
+                <a className="pain__checklist-btn footer-cta__btn" href={email.href}>{email.cta}</a>
+                <a
+                  className="footer-ghost-btn"
+                  href={`${import.meta.env.BASE_URL}resume.pdf`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {site.navCta}<span className="sr-only">{site.pdfNewTab}</span>
+                </a>
+              </div>
             </FadeUp>
           </div>
 
@@ -100,13 +99,6 @@ export default function ContactFooter() {
                 aria-label={footer.social.github.label}
               >
                 <GithubIcon size={16} />
-              </a>
-              <a 
-                href={email.href}
-                className="footer-social-link"
-                aria-label={footer.social.email}
-              >
-                <Mail size={16} />
               </a>
             </div>
           </div>

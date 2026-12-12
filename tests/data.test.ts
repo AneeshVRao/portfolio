@@ -321,3 +321,16 @@ test('faq: short intro, three questions, availability and FPGA agree with the re
   assert.ok(faqs.some(f => /simulated and implemented on the Nexys 4 DDR board/.test(f.a)), 'FPGA wording matches the project card')
   assert.ok(!read('src/components/FAQ.tsx').includes('style={{'), 'no inline styles')
 })
+
+test('footer: résumé at the end, one email label, owner headline, no inline styles', async () => {
+  const { site } = await import('../src/data/site.ts')
+  const { faqSection } = await import('../src/data/faqs.ts')
+  const src = read('src/components/ContactFooter.tsx')
+  assert.ok(src.includes('site.navCta') && src.includes('BASE_URL}resume.pdf'), 'résumé pill in the footer')
+  assert.equal(site.email.cta, 'Email me')
+  assert.equal(faqSection.cta, 'Email me')
+  assert.equal(site.footer.headline, 'Hiring for Jan–Jul 2027?')
+  assert.ok(!('email' in site.footer.social), 'envelope social link removed')
+  assert.ok(!src.includes('<Mail'), 'no envelope icon')
+  assert.ok(!src.includes('style={{'), 'no inline styles')
+})
