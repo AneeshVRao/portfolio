@@ -14,7 +14,7 @@ export default function ContactFooter() {
   const { footer, email } = site
 
   return (
-    <section id="contact" aria-label="Contact" style={{ width: '100%' }}>
+    <section id="contact" aria-label="Contact">
       {/* Marquee Banner */}
       <div className="marquee-banner">
         <div className={`marquee-track ${paused ? 'is-paused' : ''}`} onClick={reduceMotion ? undefined : toggle}>

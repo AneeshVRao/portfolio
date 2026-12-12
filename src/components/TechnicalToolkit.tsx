@@ -5,7 +5,7 @@ import SectionEyebrow from './ui/SectionEyebrow'
 
 export default function TechnicalToolkit() {
   return (
-    <section id="skills" aria-label="Technical skills" style={{ background: 'var(--bg-white)', padding: '80px 0' }}>
+    <section id="skills" aria-label="Technical skills" className="section section--white">
       <div className="container">
         <FadeUp>
           <SectionEyebrow>{skillsSection.eyebrow}</SectionEyebrow>

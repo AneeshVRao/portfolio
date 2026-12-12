@@ -14,7 +14,7 @@ export default function FAQ() {
   }
 
   return (
-    <section id="faq" aria-label="Frequently asked questions" style={{ background: 'var(--bg-white)', padding: '80px 0' }}>
+    <section id="faq" aria-label="Frequently asked questions" className="section section--white">
       <div className="container">
         <div className="faq-grid">
           {/* Left Column: Heading + Call to Action */}

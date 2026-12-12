@@ -30,7 +30,7 @@ typography:
   headline:
     fontFamily: "Playfair Display, serif"
     fontSize: "clamp(22px, 3.2vw, 36px)"
-    fontWeight: 400
+    fontWeight: 700
     lineHeight: 1.4
   stat:
     fontFamily: "Playfair Display, serif"
@@ -132,7 +132,7 @@ A warm neutral paper, near-black night and a single burnt-orange signal; teal an
 ### Hierarchy
 - **Watermark** (900, clamp 64–160px, −3px): the hero name only, at about 10% opacity.
 - **Display** (900, clamp 32–52px, −1px): section `<h2>`s.
-- **Headline** (400 with 700 `<strong>` runs, clamp 22–36px, 1.4): the About statement.
+- **Headline** (700, clamp 22–36px, 1.4): the About statement; the `<strong>` runs differ by accent colour. Playfair is self-hosted at 700 and 900 only, and 700 is what has always rendered (owner, 2026-12-12).
 - **Stat** (900, 44px): counters.
 - **Title** (DM Sans 700, 20px): card titles.
 - **Body** (DM Sans 400, clamp 15–18px, 1.6, max 600px measure): section intros and copy.

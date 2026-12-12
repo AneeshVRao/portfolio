@@ -43,7 +43,7 @@ export default function Projects() {
   }, [selectedProject])
 
   return (
-    <section id="projects" aria-label="Projects" style={{ background: 'var(--bg-white)', padding: '80px 0' }}>
+    <section id="projects" aria-label="Projects" className="section section--white">
       <div className="container">
         <FadeUp>
           <SectionEyebrow>{projectsSection.eyebrow}</SectionEyebrow>

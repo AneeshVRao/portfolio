@@ -228,6 +228,19 @@
   --font-body:       'DM Sans', sans-serif;
   --font-script:     'Dancing Script', cursive;
 
+  /* ── Rhythm ─────────────────────────────────── */
+  --section-pad:        80px;
+  --head-gap-eyebrow:   20px;
+  --head-gap-sub:       12px;
+  --head-gap-content:   48px;
+  --control-h:          40px;
+
+  /* ── Small type ramp (display sizes stay as clamp()s) ── */
+  --fs-label:   12px;
+  --fs-small:   13px;
+  --fs-ui:      14px;
+  --fs-body-s:  15px;
+
   /* ── Hero gradient overlay ──────────────────── */
   --hero-overlay: linear-gradient(
     120deg,

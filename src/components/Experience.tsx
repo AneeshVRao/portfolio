@@ -7,7 +7,7 @@ const ICONS = { 'graduation-cap': GraduationCap, briefcase: Briefcase, school: S
 
 export default function Experience() {
   return (
-    <section id="experience" aria-label="Education and experience" style={{ background: 'var(--bg-light)', padding: '80px 0', overflow: 'hidden' }}>
+    <section id="experience" aria-label="Education and experience" className="section section--light">
       <div className="container">
         <FadeUp>
           <SectionEyebrow>{experienceSection.eyebrow}</SectionEyebrow>

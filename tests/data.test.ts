@@ -204,3 +204,11 @@ test('cards matched by the LLMs filter show the LLMs tag', () => {
   assert.deepEqual(llm.map(p => p.id).sort(), ['dev-saarathi', 'humanify', 'stratos', 'uktam'])
   for (const p of llm) assert.ok(p.tags.slice(0, 5).includes('LLMs'), `${p.id}: ${p.tags}`)
 })
+
+test('no inline layout on sections', () => {
+  // rules/architecture.md: no inline styles for layout; sections take .section + a band modifier
+  const dir = 'src/components'
+  const hits = fs.readdirSync(path.join(root, dir)).filter(f => f.endsWith('.tsx'))
+    .flatMap(f => read(path.join(dir, f)).split('\n').filter(l => l.includes('<section') && l.includes('style={{')).map(l => `${f}: ${l.trim()}`))
+  assert.deepEqual(hits, [])
+})
