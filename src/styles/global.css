@@ -2249,6 +2249,17 @@ img {
     overflow-x: auto;
   }
 
+  /* a still, scrollable row: the edge fades would scroll with it and hide the first card */
+  .certifications-marquee::before,
+  .certifications-marquee::after {
+    display: none;
+  }
+
+  /* first card lines up with the section heading */
+  .certifications-track {
+    padding-inline: max(24px, calc((100% - 1200px) / 2 + 24px));
+  }
+
   .certifications-clones {
     display: none;
   }
