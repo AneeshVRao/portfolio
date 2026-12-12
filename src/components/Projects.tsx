@@ -198,12 +198,15 @@ export default function Projects() {
                 <div className="project-modal__image-wrap">
                   <img
                     src={getImageUrl(selectedProject.image)}
-                    alt={selectedProject.title}
+                    alt={selectedProject.imageAlt}
                     width={800}
                     height={450}
                     loading="lazy"
                     decoding="async"
                   />
+                  {selectedProject.imageKind === 'illustration' && (
+                    <span className="project-tag project-tag--on-image">{projectsSection.illustrationLabel}</span>
+                  )}
                 </div>
               )}
 

@@ -1302,6 +1302,15 @@ button {
   border: 1px solid var(--border-tag);
 }
 
+/* "Illustration" tag over an illustrated image: opaque so it stays AA over any picture */
+.project-tag--on-image {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
 .project-card__actions {
   display: flex;
   flex-wrap: wrap;

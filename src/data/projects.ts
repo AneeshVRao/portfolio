@@ -20,6 +20,8 @@ export interface Project {
   links?: { label: string; href: string }[]  // optional — extra link pills between the live link and GitHub
   repoUrl?: string          // optional — shows "GitHub" button
   image?: string            // path relative to /src/assets/images/
+  imageKind?: 'screenshot' | 'illustration'  // required with image: a real capture, or a redraw of a real diagram (shows the Illustration tag)
+  imageAlt?: string         // required with image; illustrations start with "Illustration of"
   featured: boolean         // featured = larger card in grid
   role?: string             // optional — what Aneesh did, shown in the dialog; omit unless the owner confirmed it
 }
@@ -41,6 +43,7 @@ export const projectsSection = {
   sourceCode: 'Source code',
   sourceAria: (title: string) => `${title} source code on GitHub`,
   roleLabel: 'Role',
+  illustrationLabel: 'Illustration', // tag on an illustrated image, card and dialog
   // live region: the cards on screen, named by the filter ('All' adds no word, 'Other' reads as 'other')
   resultsLabel: (n: number, tag: string) =>
     `Showing ${n} ${tag === 'All' ? '' : `${tag === 'Other' ? 'other' : tag} `}project${n === 1 ? '' : 's'}`,
@@ -70,7 +73,9 @@ export const projects: Project[] = [
     liveUrl: 'https://play.google.com/store/apps/details?id=ai.uktam',
     links: [{ label: 'Website', href: 'https://uktam-web.vercel.app' }],
     repoUrl: 'https://github.com/Uktam-ai/uktam-web',
-    image: 'projects/uktam.webp',
+    image: 'projects/uktam.webp', // owner's own Play Store screenshots
+    imageKind: 'screenshot',
+    imageAlt: 'Screenshots of the Uktam.ai Android app: a Hindi to Kannada translation chat, the offline setup screen and settings',
     featured: true,
     role: 'Co-founder; built the website, leads Android QA, scoped the iOS port',
   },
@@ -84,7 +89,6 @@ export const projects: Project[] = [
     year: 2026,
     liveUrl: 'https://pypi.org/project/contextcraft-py/',
     repoUrl: 'https://github.com/AneeshVRao/ContextCraft',
-    image: 'projects/contextcraft.webp',
     featured: true,
   },
   {
@@ -107,7 +111,6 @@ export const projects: Project[] = [
     status: 'shipped',
     year: 2025,
     liveUrl: 'https://shabdsetu.vercel.app',
-    image: 'projects/shabdsetu.webp',
     featured: true,
     role: 'Team co-lead; led the web app',
   },
@@ -122,7 +125,6 @@ export const projects: Project[] = [
     status: 'shipped',
     year: 2026,
     repoUrl: 'https://github.com/ashb155/dev-saarathi',
-    image: 'projects/dev-saarathi.webp',
     featured: false,
     role: "Duo project; helped in the distributed backend (AWS Lambda, Bedrock, DynamoDB, S3) and the extension's packaging and release",
   },
@@ -135,7 +137,6 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2025,
     repoUrl: 'https://github.com/AneeshVRao/Nexus',
-    image: 'projects/nexus.webp',
     featured: false,
   },
   {
@@ -160,6 +161,8 @@ export const projects: Project[] = [
     year: 2026,
     repoUrl: 'https://github.com/AneeshVRao/mixxx-tap-tempo-sim',
     image: 'projects/mixxx-tap-tempo.webp', // the repo's own simulation plot (results/error_vs_taps_clean_sigma20.png)
+    imageKind: 'screenshot',
+    imageAlt: "Plot from the repo's simulation: RMS BPM error falling as the number of taps grows, for six estimators at 120 BPM",
     featured: false,
   },
 
@@ -173,7 +176,6 @@ export const projects: Project[] = [
     year: 2025,
     liveUrl: 'https://humanify-kohl.vercel.app',
     repoUrl: 'https://github.com/AneeshVRao/Humanify',
-    image: 'projects/humanify.webp',
     featured: false,
   },
   {
@@ -185,7 +187,6 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2024,
     repoUrl: 'https://github.com/AneeshVRao/BayesianIMC-Core',
-    image: 'projects/bayesianimc-core.webp',
     featured: false,
   },
   {
@@ -197,7 +198,6 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2025,
     repoUrl: 'https://github.com/AneeshVRao/Chrono',
-    image: 'projects/chrono.webp',
     featured: false,
   },
   {
@@ -209,7 +209,6 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2025,
     repoUrl: 'https://github.com/AVR-codes/ProdScrape',
-    image: 'projects/prodscrape.webp',
     featured: false,
   },
   {
@@ -221,7 +220,6 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2025,
     repoUrl: 'https://github.com/AneeshVRao/Glyph',
-    image: 'projects/glyph.webp',
     featured: false,
   },
   {
@@ -233,7 +231,6 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2026,
     repoUrl: 'https://github.com/AneeshVRao/portfolio',
-    image: 'projects/portfolio.webp',
     featured: false,
   },
   {
@@ -245,7 +242,6 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2026,
     repoUrl: 'https://github.com/akulasahasra75/FPGA--Brain-Tumor-Segmentation',
-    image: 'projects/fpga-brain-tumor-segmentation.webp',
     featured: false,
   }
 ]

@@ -342,3 +342,40 @@ test('footer: résumé at the end, one email label, owner headline, no inline st
   assert.ok(src.indexOf('className="footer-cta"') < src.indexOf('className="footer-contact"'), 'CTA before contact details in the DOM')
   assert.ok(!/\.footer-cta\s*\{[^}]*order:/.test(read('src/styles/global.css')), 'no CSS order on the footer CTA')
 })
+
+// ── project images: real captures or labelled illustrations ──
+const IMAGELESS: string[] = [] // projects intentionally shown without an image
+
+test('every project has an image or is intentionally imageless', { todo: 'images land in ILLUSTRATIONS-PLAN Task 6' }, () => {
+  assert.deepEqual(projects.filter(p => !p.image && !IMAGELESS.includes(p.id)).map(p => p.id), [])
+})
+
+test('every project image has a kind and an alt', () => {
+  const bad = projects.filter(p => p.image && (!['screenshot', 'illustration'].includes(p.imageKind ?? '') || !p.imageAlt?.trim()))
+  assert.deepEqual(bad.map(p => p.id), [])
+})
+
+test('illustration alts start with "Illustration of"', () => {
+  const bad = projects.filter(p => p.imageKind === 'illustration' && !p.imageAlt?.startsWith('Illustration of'))
+  assert.deepEqual(bad.map(p => p.id), [])
+})
+
+test('illustrations render the label on the card and in the dialog', async () => {
+  const { projectsSection } = await import('../src/data/projects.ts')
+  assert.equal(projectsSection.illustrationLabel, 'Illustration')
+  for (const f of ['src/components/ui/ProjectCard.tsx', 'src/components/Projects.tsx']) {
+    const src = read(f)
+    assert.match(src, /imageKind === 'illustration'/, f)
+    assert.match(src, /projectsSection\.illustrationLabel/, f)
+    assert.match(src, /project-tag project-tag--on-image/, f)
+    assert.match(src, /alt=\{\w+\.imageAlt\}/, f)
+    assert.ok(!/>\s*Illustration\s*</.test(src), `${f} hard-codes the label`)
+  }
+})
+
+test('on-image tag uses opaque tokens', () => {
+  const block = read('src/styles/global.css').match(/\.project-tag--on-image\s*\{[^}]*\}/)?.[0] ?? ''
+  assert.match(block, /var\(--bg-card\)/)
+  assert.match(block, /var\(--text-primary\)/)
+  assert.ok(!/rgba|#[0-9a-f]{3,8}\b/i.test(block), block)
+})
