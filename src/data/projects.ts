@@ -41,7 +41,9 @@ export const projectsSection = {
   sourceCode: 'Source code',
   sourceAria: (title: string) => `${title} source code on GitHub`,
   roleLabel: 'Role',
-  resultsLabel: (n: number) => `${n} project${n === 1 ? '' : 's'}`,
+  // live region: the cards on screen, named by the filter ('All' adds no word, 'Other' reads as 'other')
+  resultsLabel: (n: number, tag: string) =>
+    `Showing ${n} ${tag === 'All' ? '' : `${tag === 'Other' ? 'other' : tag} `}project${n === 1 ? '' : 's'}`,
   moreButton: 'More Projects',
   lessButton: 'Show Less',
   // tags shown as filters even when only one project uses them (tags used by 2+ projects are always shown)

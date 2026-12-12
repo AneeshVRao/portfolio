@@ -291,8 +291,12 @@ test('projects copy: plain link labels, one source string, results label, roles,
   const card = read('src/components/ui/ProjectCard.tsx')
   assert.ok(card.includes('projectsSection.sourceCode') && !card.includes('> GitHub'), 'card uses the shared source string')
   assert.ok(read('src/components/Projects.tsx').includes('projectsSection.sourceCode'))
-  assert.equal(projectsSection.resultsLabel(4), '4 projects')
-  assert.equal(projectsSection.resultsLabel(1), '1 project')
+  // the live region names what is on screen, and the filter, so equal counts still announce
+  assert.equal(projectsSection.resultsLabel(4, projectsSection.allFilter), 'Showing 4 projects')
+  assert.equal(projectsSection.resultsLabel(3, 'Python'), 'Showing 3 Python projects')
+  assert.equal(projectsSection.resultsLabel(1, 'Next.js'), 'Showing 1 Next.js project')
+  assert.equal(projectsSection.resultsLabel(2, projectsSection.otherFilter), 'Showing 2 other projects')
+  assert.ok(read('src/components/Projects.tsx').includes('resultsLabel(featured.length + standard.length, activeTag)'), 'announces the visible count')
   const roles = Object.fromEntries(projects.filter(p => p.role).map(p => [p.id, p.role]))
   assert.deepEqual(roles, {
     uktam: 'Co-founder; built the website, leads Android QA, scoped the iOS port',

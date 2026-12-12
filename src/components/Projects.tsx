@@ -66,7 +66,7 @@ export default function Projects() {
           ))}
         </div>
 
-        <p className="sr-only" aria-live="polite">{projectsSection.resultsLabel(filtered.length)}</p>
+        <p className="sr-only" aria-live="polite">{projectsSection.resultsLabel(featured.length + standard.length, activeTag)}</p>
 
         {/* Featured grid — 2 columns; skipped when a filter matches no featured project */}
         {featured.length > 0 && (
