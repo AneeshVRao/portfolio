@@ -870,7 +870,8 @@ button {
 }
 
 /* touch: no hover to pause, so the toggle is always shown, under the certificate band */
-@media (hover: none) {
+/* only when the toggle is drawn: under reduced motion the row stands still and has no toggle */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
   .certifications .certifications-marquee {
     padding-bottom: 64px;
   }
