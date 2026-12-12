@@ -107,7 +107,7 @@ async function main() {
     console.log(`Saved ${out} (interaction ${sidecar.interactionId ?? 'n/a'})`)
   } catch (e) {
     console.error(redact(e.message, key))
-    process.exit(1)
+    process.exitCode = 1 // not process.exit(): on Windows that aborts while fetch's handles are closing (libuv assertion, exit 127)
   }
 }
 
