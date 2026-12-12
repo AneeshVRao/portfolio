@@ -8,29 +8,23 @@ import SectionEyebrow from './ui/SectionEyebrow'
 import { GithubIcon } from './ui/icons'
 import { getImageUrl } from '../utils/images'
 import { liveLinkLabel, liveLinkName } from '../utils/links'
+import { sharedTags, isOther } from '../utils/filters'
 
 export default function Projects() {
   const [isExpanded, setIsExpanded] = useState(false)
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
-  const [activeTag, setActiveTag] = useState('All')
+  const [activeTag, setActiveTag] = useState(projectsSection.allFilter)
 
 
-  const tagCounts = projects.flatMap(p => p.tags).reduce<Record<string, number>>((acc, tag) => {
-    acc[tag] = (acc[tag] ?? 0) + 1
-    return acc
-  }, {})
+  const shared = sharedTags(projects)
+  const hasOther = projects.some(p => isOther(p, shared))
+  const allTags = [projectsSection.allFilter, ...shared, ...(hasOther ? [projectsSection.otherFilter] : [])]
 
-  const allTags = [
-    'All',
-    ...Object.entries(tagCounts)
-      .filter(([tag, count]) => count >= 2 || projectsSection.extraFilters.includes(tag))
-      .sort((a, b) => b[1] - a[1])   // most common first
-      .map(([tag]) => tag)
-  ]
-
-  const filtered = activeTag === 'All'
+  const filtered = activeTag === projectsSection.allFilter
     ? projects
-    : projects.filter(p => p.tags.includes(activeTag))
+    : activeTag === projectsSection.otherFilter
+      ? projects.filter(p => isOther(p, shared))
+      : projects.filter(p => p.tags.includes(activeTag))
 
   const featured = filtered.filter(p => p.featured)
   const standard = filtered.filter(p => !p.featured)

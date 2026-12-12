@@ -162,3 +162,14 @@ test('nav résumé label matches the hero', async () => {
   const { hero } = await import('../src/data/hero.ts')
   assert.equal(site.navCta, hero.ctas.resume.label)
 })
+
+test('every project appears under a filter', async () => {
+  const { sharedTags, isOther } = await import('../src/utils/filters.ts')
+  const shared = sharedTags(projects)
+  assert.ok(!shared.includes('On-device AI') && !shared.includes('IBM Granite'), `filters ${shared}`)
+  assert.ok(shared.every(t => projects.filter(p => p.tags.includes(t)).length >= 2), 'only shared tags become filters')
+  const byId = Object.fromEntries(projects.map(p => [p.id, p]))
+  for (const id of ['uktam', 'stratos', 'humanify', 'dev-saarathi']) assert.ok(byId[id].tags.includes('LLMs'), id)
+  for (const p of projects) assert.ok(p.tags.some(t => shared.includes(t)) || isOther(p, shared), p.id)
+  assert.deepEqual(projects.filter(p => isOther(p, shared)).map(p => p.id), ['nexus'])
+})
