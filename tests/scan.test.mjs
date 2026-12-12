@@ -28,6 +28,11 @@ test('scan flags GEMINI_API_KEY=<value> in a .json file', () => {
   assert.match(r.stderr, /k\.json/)
 })
 
+test('scan flags a Google key even on a line that reads import.meta.env', () => {
+  const r = scan('k.mjs', `const k = import.meta.env.VITE_KEY ?? '${'AI' + 'za' + 'B'.repeat(35)}'\n`)
+  assert.equal(r.status, 1)
+})
+
 test('scan passes a clean dir', () => {
   const r = scan('ok.mjs', 'const k = process.env.GEMINI_API_KEY\n')
   assert.equal(r.status, 0, r.stderr)

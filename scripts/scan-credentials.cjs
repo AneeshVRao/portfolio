@@ -31,8 +31,11 @@ for (const dir of dirs) {
   walkDir(dir, (filePath) => {
     if (!exts.has(path.extname(filePath))) return;
     fs.readFileSync(filePath, 'utf8').split('\n').forEach((line, index) => {
-      const hit = patterns.some((re, i) => (i > 0 || !legacyOnly(filePath)) && re.test(line));
-      if (hit && !line.includes('import.meta.env')) {
+      // The import.meta.env exemption is for the legacy pattern only: a key literal next to it is still a key.
+      const hit = patterns.some((re, i) => i > 0
+        ? re.test(line)
+        : !legacyOnly(filePath) && re.test(line) && !line.includes('import.meta.env'));
+      if (hit) {
         console.error(`❌ Potential hardcoded credentials found in ${filePath} at line ${index + 1}`);
         hasError = true;
       }
