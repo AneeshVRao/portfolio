@@ -938,9 +938,14 @@ button {
 .footer-grid {
   display: grid;
   grid-template-columns: 1fr auto 1.5fr;
+  grid-template-areas: "contact logo cta";
   gap: 80px;
   margin-bottom: 64px;
 }
+
+.footer-contact { grid-area: contact; }
+.footer-logo { grid-area: logo; }
+.footer-cta { grid-area: cta; }
 
 .footer-col__title {
   font-family: var(--font-body);
@@ -1414,6 +1419,7 @@ button {
   
   .footer-grid {
     grid-template-columns: 1fr 1fr;
+    grid-template-areas: "contact cta";
     gap: 48px;
   }
   
@@ -1495,13 +1501,10 @@ button {
     padding: 20px;
   }
   
+  /* stacked: headline and CTA first (also first in the DOM), then the contact details */
   .footer-grid {
     grid-template-columns: 1fr;
-  }
-
-  /* stacked: headline and CTA first, then the contact details */
-  .footer-cta {
-    order: -1;
+    grid-template-areas: "cta" "contact";
   }
 
   .footer-bottom {

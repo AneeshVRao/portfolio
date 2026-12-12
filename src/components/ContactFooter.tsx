@@ -35,8 +35,24 @@ export default function ContactFooter() {
       <div className="footer-body">
         <div className="container">
           <div className="footer-grid">
-            {/* Column 1: Contact Details */}
-            <FadeUp>
+            {/* CTA first in the DOM: it is drawn first on phones, so Tab reaches it first; grid areas put it on the right when wide */}
+            <FadeUp delay={0.1} className="footer-cta">
+              <h3 className="footer-col__headline">{footer.headline}</h3>
+              <div className="footer-cta__actions">
+                <a className="pain__checklist-btn footer-cta__btn" href={email.href}>{email.cta}</a>
+                <a
+                  className="footer-ghost-btn"
+                  href={`${import.meta.env.BASE_URL}resume.pdf`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {site.navCta}<span className="sr-only">{site.pdfNewTab}</span>
+                </a>
+              </div>
+            </FadeUp>
+
+            {/* Contact details: left column on wide screens, after the CTA when stacked */}
+            <FadeUp className="footer-contact">
               <div className="footer-col__title">{footer.emailTitle}</div>
               <div className="footer-col__value">
                 <a className="footer-col__link" href={email.href}>{email.address}</a>
@@ -54,26 +70,10 @@ export default function ContactFooter() {
               </div>
             </FadeUp>
 
-            {/* Column 2: Empty or monogram logo */}
+            {/* Monogram between the columns on desktop */}
             <div className="footer-logo" aria-hidden="true">
               {site.monogram}
             </div>
-
-            {/* Column 3: CTA (first when stacked) */}
-            <FadeUp delay={0.1} className="footer-cta">
-              <h3 className="footer-col__headline">{footer.headline}</h3>
-              <div className="footer-cta__actions">
-                <a className="pain__checklist-btn footer-cta__btn" href={email.href}>{email.cta}</a>
-                <a
-                  className="footer-ghost-btn"
-                  href={`${import.meta.env.BASE_URL}resume.pdf`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {site.navCta}<span className="sr-only">{site.pdfNewTab}</span>
-                </a>
-              </div>
-            </FadeUp>
           </div>
 
           {/* Bottom Copyright and Social Links */}

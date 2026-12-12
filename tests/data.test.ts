@@ -338,4 +338,7 @@ test('footer: résumé at the end, one email label, owner headline, no inline st
   assert.ok(!('email' in site.footer.social), 'envelope social link removed')
   assert.ok(!src.includes('<Mail'), 'no envelope icon')
   assert.ok(!src.includes('style={{'), 'no inline styles')
+  // phones draw the CTA first, so it comes first in the DOM (Tab order); grid areas place it on wide screens
+  assert.ok(src.indexOf('className="footer-cta"') < src.indexOf('className="footer-contact"'), 'CTA before contact details in the DOM')
+  assert.ok(!/\.footer-cta\s*\{[^}]*order:/.test(read('src/styles/global.css')), 'no CSS order on the footer CTA')
 })
