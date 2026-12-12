@@ -1,8 +1,8 @@
 {
   "card": "dev-saarathi",
   "imageKind": "illustration",
-  "model": "gemini-nano-banana-3",
-  "generatedBy": "owner, outside scripts/gen-image.mjs (the script's call returned HTTP 429: no free-tier quota)",
+  "model": "not recorded (the planned model, gemini-nano-banana-3, returned HTTP 429 through scripts/gen-image.mjs)",
+  "generatedBy": "owner, outside scripts/gen-image.mjs",
   "date": "2026-12-12",
   "draftPrompt": "owner's own; the result is a mock of the extension's VS Code panel, not the planned redraw of dev-saarathi.prompt.txt",
   "editPrompt": "dev-saarathi.edit-1.prompt.txt",
