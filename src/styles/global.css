@@ -2522,16 +2522,20 @@ img {
   margin-bottom: 32px;
 }
 
-/* phones: one scrolling row of filters; padding keeps focus rings inside the scroller */
+/* phones: one scrolling row of filters. The inline padding is each edge fade plus the
+   4px focus ring (outline 2 + offset 2), so no pill or ring ever rests under a fade;
+   the negative margins keep the first pill on the content edge. */
 @media (max-width: 576px) {
   .project-filters {
+    --filter-fade-start: 12px;
+    --filter-fade-end: 24px;
     flex-wrap: nowrap;
     overflow-x: auto;
-    scroll-padding-inline: 24px; /* no scroll-snap: it pulls a focused pill back out of view */
-    padding: 4px;
-    margin: 0 -4px 28px;
+    padding: 4px calc(var(--filter-fade-end) + 4px) 4px calc(var(--filter-fade-start) + 4px);
+    scroll-padding-inline: calc(var(--filter-fade-start) + 4px) calc(var(--filter-fade-end) + 4px); /* no scroll-snap: it pulls a focused pill back out of view */
+    margin: 0 -24px 28px calc(-1 * (var(--filter-fade-start) + 4px)); /* right: out to the screen edge (.container padding) */
     scrollbar-width: none;
-    mask-image: linear-gradient(to right, transparent 0, black 12px, black calc(100% - 24px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, black var(--filter-fade-start), black calc(100% - var(--filter-fade-end)), transparent 100%);
   }
 
   .project-filters::-webkit-scrollbar {
