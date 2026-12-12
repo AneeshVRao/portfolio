@@ -13,7 +13,7 @@ export const faqs: FAQItem[] = [
   {
     id: 'faq-2',
     q: "Are you open to internships or freelance work?",
-    a: "Open to AI / backend internships in 2027. I'm also interested in research on hardware/AI systems; email is the fastest way to reach me."
+    a: "Available Jan–Jul 2027: remote from January, remote or on-site from May. Open to relocating. I'm looking for AI / backend internships and research roles in hardware/AI systems; email is the fastest way to reach me."
   },
   {
     id: 'faq-3',

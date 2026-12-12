@@ -105,9 +105,10 @@ test('mixxx wording', () => {
 })
 
 test('availability', async () => {
+  // owner facts, 2026-12-12 (REFINE.md §14)
   const { hero } = await import('../src/data/hero.ts')
-  assert.equal(hero.availability, 'Open to AI / backend internships in 2027')
-  assert.ok(faqs.some(f => f.a.includes('Open to AI / backend internships in 2027')))
+  assert.equal(hero.availability, 'Open to AI / backend internships and research roles, Jan–Jul 2027')
+  assert.ok(faqs.some(f => f.a.includes('Available Jan–Jul 2027: remote from January, remote or on-site from May. Open to relocating.')))
 })
 
 test('index.html meta', () => {
@@ -211,4 +212,19 @@ test('no inline layout on sections', () => {
   const hits = fs.readdirSync(path.join(root, dir)).filter(f => f.endsWith('.tsx'))
     .flatMap(f => read(path.join(dir, f)).split('\n').filter(l => l.includes('<section') && l.includes('style={{')).map(l => `${f}: ${l.trim()}`))
   assert.deepEqual(hits, [])
+})
+
+test('hero copy says NIT Warangal once, in the roles', async () => {
+  const { hero } = await import('../src/data/hero.ts')
+  assert.ok(hero.roles.includes('3rd-year ECE @ NIT Warangal'), `roles ${hero.roles}`)
+  assert.ok(!hero.bio.includes('NIT Warangal'), hero.bio)
+})
+
+test('résumé links share one PDF/new-tab hint from site.ts', async () => {
+  const { site } = await import('../src/data/site.ts')
+  assert.equal(site.pdfNewTab, ' (PDF, opens in a new tab)')
+  for (const f of ['src/components/Hero.tsx', 'src/components/Navbar.tsx']) {
+    assert.ok(read(f).includes('site.pdfNewTab'), `${f} renders site.pdfNewTab`)
+    assert.ok(!read(f).includes('(PDF, opens in a new tab)'), `${f} hard-codes the hint`)
+  }
 })

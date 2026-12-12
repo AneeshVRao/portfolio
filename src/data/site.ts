@@ -12,6 +12,7 @@ export const site = {
     { id: 'contact', label: 'Contact' },
   ],
   navCta: 'Résumé',
+  pdfNewTab: ' (PDF, opens in a new tab)',
   themeToggle: { toDark: 'Switch to dark theme', toLight: 'Switch to light theme' },
   phone: { display: '+91 9611476544', href: 'tel:+919611476544', reveal: 'Reveal Phone Number' },
   menu: 'Menu',
