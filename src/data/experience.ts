@@ -40,7 +40,7 @@ export const experienceData: TimelineItem[] = [
     icon: 'rocket',
     links: [
       { label: 'Play Store', href: 'https://play.google.com/store/apps/details?id=ai.uktam' },
-      { label: 'Website repo', href: 'https://github.com/Uktam-ai/uktam-web' }
+      { label: 'Website', href: 'https://uktam-web.vercel.app' }
     ]
   },
   {

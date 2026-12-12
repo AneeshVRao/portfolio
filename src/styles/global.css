@@ -1078,8 +1078,24 @@ button {
 
 .project-card__actions {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px 12px;
   margin-top: auto;
+}
+
+/* Three or more link pills on a narrow card: primary on its own row, the rest share the next row evenly */
+@media (max-width: 480px) {
+  .project-card__actions:has(> :nth-child(3)) > .project-btn,
+  .project-modal__actions:has(> :nth-child(3)) > .project-btn {
+    flex: 1 1 0;
+    justify-content: center;
+    padding-inline: 12px;
+  }
+
+  .project-card__actions:has(> :nth-child(3)) > .project-btn--primary,
+  .project-modal__actions:has(> :nth-child(3)) > .project-btn--primary {
+    flex-basis: 100%;
+  }
 }
 
 .project-btn {

@@ -57,6 +57,18 @@ export default function ProjectCard({ project, variant, onClick }: Props) {
               <ExternalLink size={14} /> {liveLinkLabel(project.liveUrl)}
             </a>
           )}
+          {project.links?.map(l => (
+            <a
+              key={l.href}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-btn project-btn--ghost"
+              aria-label={`${project.title} ${l.label.replace(' ↗', '')} (opens in a new tab)`}
+            >
+              {l.label}
+            </a>
+          ))}
           {project.repoUrl && (
             <a 
               href={project.repoUrl} 

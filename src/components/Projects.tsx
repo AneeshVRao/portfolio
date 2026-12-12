@@ -227,7 +227,7 @@ export default function Projects() {
                   ))}
                 </div>
 
-                <div className="project-modal__actions" style={{ display: 'flex', gap: '16px', borderTop: '1px solid var(--border)', paddingTop: '20px' }}>
+                <div className="project-modal__actions" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 16px', borderTop: '1px solid var(--border)', paddingTop: '20px' }}>
                   {selectedProject.liveUrl && (
                     <a
                       href={selectedProject.liveUrl}
@@ -239,6 +239,18 @@ export default function Projects() {
                       <ExternalLink size={14} /> {liveLinkLabel(selectedProject.liveUrl)}
                     </a>
                   )}
+                  {selectedProject.links?.map(l => (
+                    <a
+                      key={l.href}
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-btn project-btn--ghost"
+                      aria-label={`${selectedProject.title} ${l.label.replace(' ↗', '')} (opens in a new tab)`}
+                    >
+                      {l.label}
+                    </a>
+                  ))}
                   {selectedProject.repoUrl && (
                     <a
                       href={selectedProject.repoUrl}

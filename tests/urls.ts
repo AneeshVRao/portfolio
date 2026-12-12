@@ -9,6 +9,7 @@ export async function collectUrls(): Promise<{ where: string; url: string }[]> {
   const out: { where: string; url: string }[] = []
   for (const p of projects) {
     if (p.liveUrl) out.push({ where: `project ${p.id} live`, url: p.liveUrl })
+    for (const l of p.links ?? []) out.push({ where: `project ${p.id} ${l.label}`, url: l.href })
     if (p.repoUrl) out.push({ where: `project ${p.id} repo`, url: p.repoUrl })
   }
   for (const e of experienceData) {

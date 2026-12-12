@@ -183,3 +183,18 @@ test('link check covers footer, GitHub card and experience links', async () => {
     ...experienceData.flatMap(e => e.links?.map(l => l.href) ?? [])]
   for (const u of expected) assert.ok(urls.includes(u), `not link-checked: ${u}`)
 })
+
+test('Uktam.ai links: Play Store, website and repo', async () => {
+  const uktam = projects.find(p => p.id === 'uktam')!
+  assert.equal(uktam.liveUrl, 'https://play.google.com/store/apps/details?id=ai.uktam')
+  assert.deepEqual(uktam.links, [{ label: 'Website ↗', href: 'https://uktam-web.vercel.app' }])
+  assert.equal(uktam.repoUrl, 'https://github.com/Uktam-ai/uktam-web')
+  const exp = experienceData.find(e => e.id === 'uktam-cofounder')!
+  assert.deepEqual(exp.links, [
+    { label: 'Play Store', href: 'https://play.google.com/store/apps/details?id=ai.uktam' },
+    { label: 'Website', href: 'https://uktam-web.vercel.app' },
+  ])
+  const { collectUrls } = await import('./urls.ts')
+  const urls = (await collectUrls()).map(u => u.url)
+  for (const p of projects) for (const l of p.links ?? []) assert.ok(urls.includes(l.href), `not link-checked: ${l.href}`)
+})

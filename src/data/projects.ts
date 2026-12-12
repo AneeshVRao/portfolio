@@ -17,6 +17,7 @@ export interface Project {
   status: ProjectStatus
   year: number
   liveUrl?: string          // optional — live-link button, label from liveLinkLabel()
+  links?: { label: string; href: string }[]  // optional — extra link pills between the live link and GitHub
   repoUrl?: string          // optional — shows "GitHub" button
   image?: string            // path relative to /src/assets/images/
   featured: boolean         // featured = larger card in grid
@@ -61,6 +62,7 @@ export const projects: Project[] = [
     status: 'shipped',
     year: 2026,
     liveUrl: 'https://play.google.com/store/apps/details?id=ai.uktam',
+    links: [{ label: 'Website ↗', href: 'https://uktam-web.vercel.app' }],
     repoUrl: 'https://github.com/Uktam-ai/uktam-web',
     image: 'projects/uktam.webp',
     featured: true,
