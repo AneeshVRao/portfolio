@@ -75,7 +75,8 @@ export const skills: Skill[] = [
   { id: 'hls',             name: 'Vitis HLS',             category: 'Hardware & Systems' },
   { id: 'xilinx-vivado',   name: 'Xilinx Vivado',         category: 'Hardware & Systems' },
   { id: 'microblaze',      name: 'MicroBlaze',            category: 'Hardware & Systems'                       },
-  { id: 'fpga',            name: 'FPGA',                  category: 'Hardware & Systems'                       },
+  { id: 'fpga',            name: 'FPGA',                  category: 'Hardware & Systems',      featured: true  },
+  { id: 'embedded-c',      name: 'Embedded C',            category: 'Hardware & Systems',      featured: true  },
   { id: 'imc',             name: 'In-Memory Computing',   category: 'Hardware & Systems'                       },
 ]
 

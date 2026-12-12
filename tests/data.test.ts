@@ -50,10 +50,11 @@ test('featured projects', () => {
 })
 
 test('featured skills', () => {
-  // owner, 2026-12-12: featured = "what I use most"; cap 9. FPGA / Vivado and Embedded C are not existing pills.
+  // owner, 2026-12-12: featured = "what I use most"; cap 9. Later the same day: FPGA featured, Embedded C added (Hardware & Systems).
   const featured = skills.filter(s => s.featured).map(s => s.name)
   assert.ok(featured.length <= 9)
-  assert.deepEqual(featured.sort(), ['Docker', 'FastAPI', 'LLMs', 'PostgreSQL', 'Python', 'RAG', 'Verilog'])
+  assert.deepEqual(featured.sort(), ['Docker', 'Embedded C', 'FPGA', 'FastAPI', 'LLMs', 'PostgreSQL', 'Python', 'RAG', 'Verilog'])
+  assert.equal(skills.find(s => s.name === 'Embedded C')?.category, 'Hardware & Systems')
 })
 
 test('resume facts', () => {
