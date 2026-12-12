@@ -119,6 +119,10 @@ function CertCard({ c, award = false }: { c: Certification; award?: boolean }) {
   )
 }
 
+// Awards lead the carousel (SIH, then Olympiad), then the 13 course certificates.
+const cards = [...awards, ...certifications]
+const awardIds = new Set(awards.map(a => a.id))
+
 export default function Certifications() {
   const reduceMotion = useReducedMotion()
   const [paused, setPaused] = useState(false)
@@ -132,9 +136,6 @@ export default function Certifications() {
           <h2 className="section-heading">{certificationsSection.heading}</h2>
           <p className="section-sub">{certificationsSection.sub}</p>
         </FadeUp>
-        <div className="certifications-awards">
-          {awards.map(c => <CertCard key={c.id} c={c} award />)}
-        </div>
       </div>
 
       <div className="certifications-marquee">
@@ -143,9 +144,9 @@ export default function Certifications() {
         )}
         {/* copy 1 is the real list; copies 2 and 3 only make the loop seamless */}
         <div className={`certifications-track ${paused ? 'is-paused' : ''}`} onClick={reduceMotion ? undefined : e => { if (!(e.target as Element).closest('a')) toggle() }}>
-          {certifications.map(c => <CertCard key={c.id} c={c} />)}
+          {cards.map(c => <CertCard key={c.id} c={c} award={awardIds.has(c.id)} />)}
           <div className="certifications-clones" aria-hidden="true" inert>
-            {[1, 2].flatMap(n => certifications.map(c => <CertCard key={`${c.id}-${n}`} c={c} />))}
+            {[1, 2].flatMap(n => cards.map(c => <CertCard key={`${c.id}-${n}`} c={c} award={awardIds.has(c.id)} />))}
           </div>
         </div>
       </div>

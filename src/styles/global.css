@@ -1439,13 +1439,6 @@ button {
   border-bottom: 1px solid var(--border);
 }
 
-.certifications-awards {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-bottom: 24px;
-}
-
 .certifications-marquee {
   width: 100%;
   overflow: hidden;

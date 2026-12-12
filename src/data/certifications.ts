@@ -19,7 +19,7 @@ export const certificationsSection = {
   play: 'Play scrolling certificates',
 }
 
-// Awards: shown as a static row above the certificate marquee
+// Awards: shown first in the certificate carousel, with an Award badge
 export const awards: Certification[] = [
   {
     id: 'sih-2025',
