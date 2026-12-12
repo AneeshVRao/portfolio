@@ -198,3 +198,9 @@ test('Uktam.ai links: Play Store, website and repo', async () => {
   const urls = (await collectUrls()).map(u => u.url)
   for (const p of projects) for (const l of p.links ?? []) assert.ok(urls.includes(l.href), `not link-checked: ${l.href}`)
 })
+
+test('cards matched by the LLMs filter show the LLMs tag', () => {
+  const llm = projects.filter(p => p.tags.includes('LLMs'))
+  assert.deepEqual(llm.map(p => p.id).sort(), ['dev-saarathi', 'humanify', 'stratos', 'uktam'])
+  for (const p of llm) assert.ok(p.tags.slice(0, 5).includes('LLMs'), `${p.id}: ${p.tags}`)
+})
