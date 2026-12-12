@@ -311,3 +311,13 @@ test('certifications: sub leads with the awards, no inline marks, hex or placeho
   assert.ok(!src.includes('Placeholder'), 'no hidden spacer')
   assert.ok(!src.includes('(opens in a new tab)'), 'new-tab hint from site.ts')
 })
+
+test('faq: short intro, three questions, availability and FPGA agree with the rest of the site', async () => {
+  const { faqSection } = await import('../src/data/faqs.ts')
+  assert.ok(faqSection.sub.split(/\s+/).length <= 20, faqSection.sub)
+  assert.equal(faqs.length, 3)
+  assert.ok(faqs.every(f => !/freelance/i.test(f.q + f.a)))
+  assert.ok(faqs.some(f => f.a.includes('Available Jan–Jul 2027: remote from January, remote or on-site from May. Open to relocating.')))
+  assert.ok(faqs.some(f => /simulated and implemented on the Nexys 4 DDR board/.test(f.a)), 'FPGA wording matches the project card')
+  assert.ok(!read('src/components/FAQ.tsx').includes('style={{'), 'no inline styles')
+})

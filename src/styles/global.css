@@ -721,13 +721,29 @@ button {
 .faq-grid {
   display: grid;
   grid-template-columns: 1fr 1.5fr;
-  gap: 64px;
+  grid-template-areas:
+    "head list"
+    "cta  list";
+  grid-template-rows: auto 1fr;
+  column-gap: 64px;
+}
+
+.faq-grid__head { grid-area: head; }
+.faq-grid__cta { grid-area: cta; }
+.faq-list { grid-area: list; }
+
+.faq-grid .faq-grid__sub {
+  margin-bottom: 32px;
+}
+
+.faq-grid__cta-btn {
+  margin-top: 0;
 }
 
 .faq-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 0;
 }
 
 .faq-item {
@@ -739,7 +755,7 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 0;
+  padding: 24px 0;
   text-align: left;
   font-family: var(--font-body);
   font-size: 16px;
@@ -748,13 +764,23 @@ button {
 }
 
 .faq-item__icon {
+  display: inline-block;
   color: var(--accent);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.faq-item__icon--open {
+  transform: rotate(135deg);
+}
+
+.faq-item__panel-motion {
+  overflow: hidden;
+}
+
 .faq-item__content {
-  padding-bottom: 20px;
-  font-size: var(--fs-ui);
+  padding-bottom: 24px;
+  font-size: 16px;
+  max-width: 62ch;
   line-height: 1.6;
   color: var(--text-secondary);
 }
@@ -1303,10 +1329,24 @@ button {
 
 /* ── Responsive Queries ─────────────────────── */
 @media (max-width: 1024px) {
-  .about-grid,
-  .faq-grid {
+  .about-grid {
     grid-template-columns: 1fr;
     gap: 40px;
+  }
+
+  /* stacked: heading, questions, then the CTA */
+  .faq-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: "head" "list" "cta";
+    grid-template-rows: auto;
+  }
+
+  .faq-grid .faq-grid__sub {
+    margin-bottom: var(--head-gap-content);
+  }
+
+  .faq-grid__cta {
+    margin-top: 32px;
   }
   
   .footer-grid {
