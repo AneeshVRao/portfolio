@@ -61,10 +61,12 @@ desktop.ini
 .vscode/*.code-snippets
 
 # ── Claude Code / Antigravity ────────────────────────────────
-# Keep .claude/ committed — contains rules, skills, and commands for the agent
+# Keep .claude/rules committed; agents and skills are local tool installs
 # Keep .agent/ committed — Antigravity skill mappings
 # Only ignore generated/cached agent outputs:
 .claude/cache/
+.claude/agents/
+.claude/skills/
 .agent/cache/
 .agents/
 
