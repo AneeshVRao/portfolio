@@ -149,14 +149,15 @@ export default function Projects() {
                 whileTap={{ scale: 0.97 }}
                 onClick={() => setIsExpanded(!isExpanded)}
                 className="projects-more-btn"
+                aria-expanded={isExpanded}
               >
                 {isExpanded ? (
                   <>
-                    {projectsSection.lessButton} <ChevronUp size={16} />
+                    {projectsSection.lessButton} <ChevronUp size={16} aria-hidden="true" />
                   </>
                 ) : (
                   <>
-                    {projectsSection.moreButton} <ChevronDown size={16} />
+                    {projectsSection.moreButton} <ChevronDown size={16} aria-hidden="true" />
                   </>
                 )}
               </motion.button>
