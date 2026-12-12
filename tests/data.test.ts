@@ -173,3 +173,13 @@ test('every project appears under a filter', async () => {
   for (const p of projects) assert.ok(p.tags.some(t => shared.includes(t)) || isOther(p, shared), p.id)
   assert.deepEqual(projects.filter(p => isOther(p, shared)).map(p => p.id), ['nexus'])
 })
+
+test('link check covers footer, GitHub card and experience links', async () => {
+  const { collectUrls } = await import('./urls.ts')
+  const urls = (await collectUrls()).map(u => u.url)
+  const { site } = await import('../src/data/site.ts')
+  const { projectsSection } = await import('../src/data/projects.ts')
+  const expected = [site.footer.social.linkedin.href, site.footer.social.github.href, projectsSection.githubCard.href,
+    ...experienceData.flatMap(e => e.links?.map(l => l.href) ?? [])]
+  for (const u of expected) assert.ok(urls.includes(u), `not link-checked: ${u}`)
+})
