@@ -4,7 +4,6 @@
 //  To remove: delete the object.
 //  To reorder: drag objects up/down (order = display order).
 //  To edit: change the properties of the objects.
-//  Portfolio is placed as the 10th project.
 // ─────────────────────────────────────────────────────────────
 
 export type ProjectStatus = 'shipped' | 'in-progress' | 'open-source' | 'archived'
@@ -14,17 +13,60 @@ export interface Project {
   title: string
   tagline: string           // one sentence — shown on card
   description: string       // 2–3 sentences — shown on expanded/modal view
-  tags: string[]            // tech stack tags, max 5
+  tags: string[]            // tech stack tags; card shows the first 5, dialog and filters use all
   status: ProjectStatus
   year: number
-  liveUrl?: string          // optional — shows "Live ↗" button
+  liveUrl?: string          // optional — live-link button, label from liveLinkLabel()
+  links?: { label: string; href: string }[]  // optional — extra link pills between the live link and GitHub
   repoUrl?: string          // optional — shows "GitHub" button
   image?: string            // path relative to /src/assets/images/
   featured: boolean         // featured = larger card in grid
 }
 
+export const STATUS_LABELS: Record<ProjectStatus, { label: string; color: string; bg: string }> = {
+  'shipped':     { label: 'Shipped',     color: 'var(--icon-teal-text)',  bg: 'var(--icon-teal-bg)' },
+  'in-progress': { label: 'In Progress', color: 'var(--accent)',     bg: 'var(--accent-light)' },
+  'open-source': { label: 'Open Source', color: 'var(--color-oss-text)',  bg: 'var(--color-oss-bg)' },
+  'archived':    { label: 'Archived',    color: 'var(--text-muted)', bg: 'var(--bg-tag)' },
+}
+
+export const projectsSection = {
+  eyebrow: 'Projects',
+  heading: "Things I've Built",
+  sub: 'A selection of real products, tools, and experiments.',
+  hint: 'Tap or click a card for details',
+  filterLabel: 'Filter projects by technology',
+  closeModal: 'Close modal',
+  sourceCode: 'Source Code',
+  moreButton: 'More Projects',
+  lessButton: 'Show Less',
+  // tags shown as filters even when only one project uses them (tags used by 2+ projects are always shown)
+  allFilter: 'All',
+  otherFilter: 'Other',
+  githubCard: {
+    href: 'https://github.com/AneeshVRao',
+    title: 'More on GitHub',
+    body: '20+ repositories, including coursework and experiments.',
+    cta: 'Open GitHub ↗',
+  },
+}
+
 export const projects: Project[] = [
   // ── Featured (4 Projects) ──────────────────────────────────
+  {
+    id: 'uktam',
+    title: 'Uktam.ai',
+    tagline: 'Offline, on-device speech-to-speech translation for Indian languages.',
+    description: 'Speech-to-speech translation across 8 Indian languages that runs entirely on the phone, so no audio leaves the device. Built on Sherpa-ONNX and llama.cpp with Sarvam Translate; the Android app is live and an iOS port is in progress.',
+    tags: ['Android', 'Sherpa-ONNX', 'llama.cpp', 'Sarvam Translate', 'On-device AI', 'LLMs'],
+    status: 'shipped',
+    year: 2026,
+    liveUrl: 'https://play.google.com/store/apps/details?id=ai.uktam',
+    links: [{ label: 'Website ↗', href: 'https://uktam-web.vercel.app' }],
+    repoUrl: 'https://github.com/Uktam-ai/uktam-web',
+    image: 'projects/uktam.webp',
+    featured: true,
+  },
   {
     id: 'contextcraft',
     title: 'ContextCraft',
@@ -32,36 +74,48 @@ export const projects: Project[] = [
     description: 'An autonomous codebase indexing and semantic search system. It parses source files into AST-aware chunks using tree-sitter, maps internal import dependency graphs, enriches nodes with git metadata, and stores vector embeddings in pgvector. Implements a hybrid lexical-semantic search query pipeline with Cohere reranking for precise developer contextual answers.',
     tags: ['Python', 'tree-sitter', 'pgvector', 'FastAPI', 'Cohere'],
     status: 'shipped',
-    year: 2025,
+    year: 2026,
     liveUrl: 'https://pypi.org/project/contextcraft-py/',
     repoUrl: 'https://github.com/AneeshVRao/ContextCraft',
-    image: 'projects/contextcraft.png',
+    image: 'projects/contextcraft.webp',
+    featured: true,
+  },
+  {
+    id: 'riskmesh',
+    title: 'RiskMesh',
+    tagline: 'Finds coordinated payment-abuse rings in a transaction graph and hands them to an analyst.',
+    description: 'Built for the Razorpay AI Buildathon (Track 02, AI Risk Manager). It links accounts, devices, IPs, cards and merchants into one graph and scores each connected group on eight signals; the rule-based scorer was benchmarked first, and the XGBoost and GraphSAGE versions tested after it did not beat it on held-out data.',
+    tags: ['Python', 'FastAPI', 'Graph analytics', 'XGBoost', 'React'],
+    status: 'open-source',
+    year: 2026,
+    repoUrl: 'https://github.com/AneeshVRao/RiskMesh',
     featured: true,
   },
   {
     id: 'shabdsetu',
     title: 'ShabdSetu',
-    tagline: 'AI-powered language learning platform for Indian languages.',
-    description: "An AI-powered Indic language learning platform built for Indian regional languages. It utilizes AI4Bharat's state-of-the-art IndicTrans2 models for translation, indic-transliteration for automated phonetic scripts, and the Web Speech API for real-time word-level pronunciation feedback. Integrates a gamified achievements engine, custom dashboards, and user-driven dialect contribution pipelines.",
-    tags: ['Next.js', 'FastAPI', 'TypeScript', 'Tailwind CSS', 'Clerk'],
-    status: 'open-source',
-    year: 2026,
+    tagline: 'Gamified language-learning platform for 10 Indian languages.',
+    description: 'A gamified language-learning platform for 10 Indian languages, built on a 3-tier translation fallback (local IndicTrans2, then the Hugging Face API, then Google Translate). It reaches 95%+ accuracy across 800+ curated phrases, with auto-romanization and pronunciation scoring.',
+    tags: ['Next.js', 'FastAPI', 'IndicTrans2', 'Whisper', 'Firebase'],
+    status: 'shipped',
+    year: 2025,
     liveUrl: 'https://shabdsetu.vercel.app',
-    repoUrl: 'https://github.com/AneeshVRao/ShabdSetu',
-    image: 'projects/shabdsetu.png',
+    image: 'projects/shabdsetu.webp',
     featured: true,
   },
+
+  // ── Standard ──────────────────────────────────────────────
   {
     id: 'dev-saarathi',
     title: 'Dev-Saarathi',
     tagline: 'VS Code AI Copilot supporting voice and text in 11 Indian languages.',
     description: 'A modern VS Code AI copilot supporting dual voice and text interactions in 11 Indian regional languages. Powered by Amazon Bedrock Nova Pro and Amazon Transcribe for highly accurate voice-to-text, it acts as a localized developer companion. Features include syntax highlighting, localized explanations, and one-click code modification insertion.',
-    tags: ['TypeScript', 'VS Code Extension', 'AWS Lambda', 'Amazon Bedrock', 'Python'],
+    tags: ['TypeScript', 'VS Code Extension', 'AWS Lambda', 'Amazon Bedrock', 'Python', 'LLMs'],
     status: 'shipped',
-    year: 2025,
+    year: 2026,
     repoUrl: 'https://github.com/ashb155/dev-saarathi',
-    image: 'projects/dev-saarathi.png',
-    featured: true,
+    image: 'projects/dev-saarathi.webp',
+    featured: false,
   },
   {
     id: 'nexus',
@@ -71,23 +125,44 @@ export const projects: Project[] = [
     tags: ['Go', 'Load Balancing', 'Networking', 'Reverse Proxy', 'Concurrency'],
     status: 'open-source',
     year: 2025,
-    repoUrl: 'https://github.com/AneeshVRao/nexus-lb',
-    image: 'projects/nexus.png',
-    featured: true,
+    repoUrl: 'https://github.com/AneeshVRao/Nexus',
+    image: 'projects/nexus.webp',
+    featured: false,
+  },
+  {
+    id: 'stratos',
+    title: 'Stratos',
+    tagline: 'Football tactics explained at your level, in your language.',
+    description: 'A team project for the IBM AI Builders Challenge - AI Inside the Match: a D3 match timeline where any card, goal or formation change can be explained by a chat that answers in 10 languages. Runs IBM Granite on watsonx.ai with Docling, ChromaDB and Langflow.',
+    tags: ['IBM Granite', 'watsonx.ai', 'Docling', 'ChromaDB', 'Langflow', 'LLMs'],
+    status: 'open-source',
+    year: 2026,
+    repoUrl: 'https://github.com/ashb155/fifa-ibm',
+    featured: false,
+  },
+  {
+    id: 'mixxx-tap-tempo',
+    title: 'Mixxx tap-tempo study',
+    tagline: 'How accurately do tap-tempo estimators recover the BPM?',
+    description: 'A simulation plus recorded tapping data comparing BPM estimators for Mixxx issue #10010, proposed on the Mixxx issue tracker. On real taps the differences were modest: pooled RMS error of 1.91 to 2.20 BPM across 6 sessions by 2 tappers.',
+    tags: ['Python', 'NumPy', 'Matplotlib', 'Simulation', 'Statistics'],
+    status: 'open-source',
+    year: 2026,
+    repoUrl: 'https://github.com/AneeshVRao/mixxx-tap-tempo-sim',
+    featured: false,
   },
 
-  // ── Standard (7 Projects) ──────────────────────────────────
   {
     id: 'humanify',
     title: 'Humanify',
     tagline: 'Transform AI-generated text into natural, human-sounding writing instantly.',
     description: 'A web application designed to rewrite AI-generated text to improve readability and flow. Built with Next.js, TypeScript, and Supabase, it integrates Gemini and Claude APIs to route requests, customize output tones, and enforce rate limits.',
-    tags: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Gemini / Claude'],
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Gemini / Claude', 'LLMs'],
     status: 'shipped',
     year: 2025,
     liveUrl: 'https://humanify-kohl.vercel.app',
     repoUrl: 'https://github.com/AneeshVRao/Humanify',
-    image: 'projects/humanify.png',
+    image: 'projects/humanify.webp',
     featured: false,
   },
   {
@@ -99,7 +174,7 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2024,
     repoUrl: 'https://github.com/AneeshVRao/BayesianIMC-Core',
-    image: 'projects/bayesianimc-core.png',
+    image: 'projects/bayesianimc-core.webp',
     featured: false,
   },
   {
@@ -111,19 +186,19 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2025,
     repoUrl: 'https://github.com/AneeshVRao/Chrono',
-    image: 'projects/chrono.png',
+    image: 'projects/chrono.webp',
     featured: false,
   },
   {
     id: 'prodscrape',
     title: 'ProdScrape',
     tagline: 'Automated web scraper to find suppliers from Indian trade and export portals.',
-    description: 'An automated web scraping pipeline built to extract supplier information from public Indian trade portals. Built with BeautifulSoup and Scrapy, it features request throttling, user-agent rotation to handle rate limits, and automated duplicate removal. It parses raw HTML tables into cleaned CSV/Excel files for supplier analysis.',
-    tags: ['Python', 'BeautifulSoup', 'Scrapy', 'YAML', 'Pandas'],
+    description: 'Searches IndiaMART, the Indian Trade Portal and DGFT for manufacturers and suppliers, removes duplicates, and exports clean supplier lists with contact details to CSV or Excel. New sources are added through YAML configuration.',
+    tags: ['Python', 'BeautifulSoup', 'Requests', 'Pandas', 'YAML'],
     status: 'open-source',
     year: 2025,
-    repoUrl: 'https://github.com/AneeshVRao/product-supplier-scraper',
-    image: 'projects/prodscrape.png',
+    repoUrl: 'https://github.com/AVR-codes/ProdScrape',
+    image: 'projects/prodscrape.webp',
     featured: false,
   },
   {
@@ -135,7 +210,7 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2025,
     repoUrl: 'https://github.com/AneeshVRao/Glyph',
-    image: 'projects/glyph.png',
+    image: 'projects/glyph.webp',
     featured: false,
   },
   {
@@ -147,7 +222,7 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2026,
     repoUrl: 'https://github.com/AneeshVRao/portfolio',
-    image: 'projects/portfolio.png',
+    image: 'projects/portfolio.webp',
     featured: false,
   },
   {
@@ -159,7 +234,7 @@ export const projects: Project[] = [
     status: 'open-source',
     year: 2026,
     repoUrl: 'https://github.com/akulasahasra75/FPGA--Brain-Tumor-Segmentation',
-    image: 'projects/fpga-brain-tumor-segmentation.png',
+    image: 'projects/fpga-brain-tumor-segmentation.webp',
     featured: false,
   }
 ]

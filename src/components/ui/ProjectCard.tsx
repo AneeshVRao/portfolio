@@ -1,15 +1,8 @@
 import { ExternalLink } from 'lucide-react'
-import { motion } from 'framer-motion'
-import type { Project } from '../../data/projects'
+import { STATUS_LABELS, type Project } from '../../data/projects'
 import { GithubIcon } from './icons'
 import { getImageUrl } from '../../utils/images'
-
-const STATUS_LABELS = {
-  'shipped':      { label: 'Shipped',      color: 'var(--icon-teal)',  bg: 'var(--icon-teal-bg)'  },
-  'in-progress':  { label: 'In Progress',  color: 'var(--accent)',     bg: 'var(--accent-light)'  },
-  'open-source':  { label: 'Open Source',  color: 'var(--color-oss)',  bg: 'var(--color-oss-bg)'  },
-  'archived':     { label: 'Archived',     color: 'var(--text-muted)', bg: 'rgba(0,0,0,0.06)'     },
-}
+import { liveLinkLabel, liveLinkName } from '../../utils/links'
 
 interface Props {
   project: Project
@@ -21,27 +14,14 @@ export default function ProjectCard({ project, variant, onClick }: Props) {
   const status = STATUS_LABELS[project.status]
 
   return (
-    <motion.article 
-      whileTap={onClick ? { scale: 0.97 } : undefined}
-      className={`project-card project-card--${variant}`}
-      onClick={onClick}
-      onKeyDown={(e) => {
-        if (onClick && (e.key === 'Enter' || e.key === ' ')) {
-          e.preventDefault()
-          onClick()
-        }
-      }}
-      tabIndex={onClick ? 0 : undefined}
-      role={onClick ? 'button' : undefined}
-      aria-label={onClick ? `View details for ${project.title}` : undefined}
-      style={{ cursor: onClick ? 'pointer' : 'default' }}
-    >
+    <article className={`project-card project-card--${variant}`}>
       {project.image && (
         <div className="project-card__image-wrap">
           <img 
             src={getImageUrl(project.image)} 
             alt={project.title} 
             loading="lazy"
+            decoding="async"
             width={600}
             height={338}
           />
@@ -54,10 +34,16 @@ export default function ProjectCard({ project, variant, onClick }: Props) {
           </span>
           <span className="project-year">{project.year}</span>
         </div>
-        <h3 className="project-card__title">{project.title}</h3>
+        <h3 className="project-card__title">
+          {onClick ? (
+            <button type="button" className="project-card__open" onClick={onClick}>{project.title}</button>
+          ) : project.title}
+        </h3>
         <p className="project-card__tagline">{project.tagline}</p>
+        {/* featured card without a screenshot shows its description instead of an empty band */}
+        {variant === 'featured' && !project.image && <p className="project-card__desc">{project.description}</p>}
         <div className="project-card__tags">
-          {project.tags.map(t => <span key={t} className="project-tag">{t}</span>)}
+          {project.tags.slice(0, 5).map(t => <span key={t} className="project-tag">{t}</span>)}
         </div>
         <div className="project-card__actions">
           {project.liveUrl && (
@@ -66,12 +52,23 @@ export default function ProjectCard({ project, variant, onClick }: Props) {
               target="_blank" 
               rel="noopener noreferrer" 
               className="project-btn project-btn--primary"
-              aria-label={`View live demo of ${project.title} (opens in a new tab)`}
-              onClick={(e) => e.stopPropagation()}
+              aria-label={liveLinkName(project.title, project.liveUrl)}
             >
-              <ExternalLink size={14} /> Live
+              <ExternalLink size={14} /> {liveLinkLabel(project.liveUrl)}
             </a>
           )}
+          {project.links?.map(l => (
+            <a
+              key={l.href}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-btn project-btn--ghost"
+              aria-label={`${project.title} ${l.label.replace(' ↗', '')} (opens in a new tab)`}
+            >
+              {l.label}
+            </a>
+          ))}
           {project.repoUrl && (
             <a 
               href={project.repoUrl} 
@@ -79,13 +76,12 @@ export default function ProjectCard({ project, variant, onClick }: Props) {
               rel="noopener noreferrer" 
               className="project-btn project-btn--ghost"
               aria-label={`View ${project.title} source code on GitHub (opens in a new tab)`}
-              onClick={(e) => e.stopPropagation()}
             >
               <GithubIcon size={14} /> GitHub
             </a>
           )}
         </div>
       </div>
-    </motion.article>
+    </article>
   )
 }

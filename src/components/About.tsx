@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react'
-import { useInView, motion, AnimatePresence } from 'framer-motion'
+import { formatContributions } from '../utils/format'
+import { useInView, useReducedMotion, motion, AnimatePresence } from 'framer-motion'
 import { aboutData } from '../data/about'
 import FadeUp from './ui/FadeUp'
 import SectionEyebrow from './ui/SectionEyebrow'
@@ -8,11 +9,12 @@ function StatCounter({ target, valueString }: { target: number; valueString: str
   const [count, setCount] = useState(0)
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, margin: '-50px' })
+  const reduceMotion = useReducedMotion()
 
-  const suffix = valueString.replace(/[0-9]/g, '')
+  const suffix = valueString.replace(/[0-9,]/g, '')
 
   useEffect(() => {
-    if (!inView) return
+    if (!inView || reduceMotion) return
     const end = target
     const duration = 1200
     const startTime = performance.now()
@@ -37,12 +39,11 @@ function StatCounter({ target, valueString }: { target: number; valueString: str
     return () => {
       if (frameId) cancelAnimationFrame(frameId)
     }
-  }, [inView, target])
+  }, [inView, target, reduceMotion])
 
   return (
     <span ref={ref} className="stat-val">
-      {count}
-      {suffix}
+      {reduceMotion ? valueString : <>{count.toLocaleString('en-US')}{suffix}</>}
     </span>
   )
 }
@@ -89,11 +90,17 @@ function GithubContributions({
   error,
 }: {
   data: GithubContributionsResponse | null
-  totalContributions: number
+  totalContributions: number | null
   loading: boolean
   error: boolean
 }) {
-  if (error) return null // Fail silently to keep layout clean
+  if (error) {
+    return (
+      <div className="github-contrib-card">
+        <p className="github-contrib-error">{aboutData.githubCard.error}</p>
+      </div>
+    )
+  }
 
   const lastYearContribs = data?.contributions
     ? [...data.contributions]
@@ -105,9 +112,9 @@ function GithubContributions({
   return (
     <div className="github-contrib-card">
       <div className="github-contrib-header">
-        <h4 className="github-contrib-title">Open Source Activity</h4>
+        <h4 className="github-contrib-title">{aboutData.githubCard.panelTitle}</h4>
         <span className="github-contrib-count">
-          {loading ? 'Fetching...' : `${totalContributions} contributions since first activity`}
+          {loading ? aboutData.githubCard.loadingShort : aboutData.githubCard.panelCaption.replace('{n}', formatContributions(totalContributions))}
         </span>
       </div>
 
@@ -115,7 +122,7 @@ function GithubContributions({
         {loading ? (
           <div className="github-contrib-loading">
             <div className="github-contrib-spinner"></div>
-            <span>Syncing activity with GitHub...</span>
+            <span>{aboutData.githubCard.loadingGrid}</span>
           </div>
         ) : (
           <div className="github-contrib-grid">
@@ -133,13 +140,13 @@ function GithubContributions({
       {!loading && (
         <div className="github-contrib-footer">
           <div className="github-contrib-legend">
-            <span>Less</span>
+            <span>{aboutData.githubCard.legendLess}</span>
             <div className="contrib-cell contrib-level-0" />
             <div className="contrib-cell contrib-level-1" />
             <div className="contrib-cell contrib-level-2" />
             <div className="contrib-cell contrib-level-3" />
             <div className="contrib-cell contrib-level-4" />
-            <span>More</span>
+            <span>{aboutData.githubCard.legendMore}</span>
           </div>
         </div>
       )}
@@ -155,11 +162,13 @@ export default function About() {
 
   const totalContributions = contribData?.total
     ? Object.values(contribData.total).reduce((sum, val) => sum + val, 0)
-    : 500
+    : null
 
   useEffect(() => {
     const controller = new AbortController()
-    fetch('https://github-contributions-api.jogruber.de/v4/AneeshVRao', { signal: controller.signal })
+    let timedOut = false
+    const timer = setTimeout(() => { timedOut = true; controller.abort() }, 10000)
+    fetch(`https://github-contributions-api.jogruber.de/v4/${aboutData.githubCard.user}`, { signal: controller.signal })
       .then(res => {
         if (!res.ok) throw new Error('API response error')
         return res.json()
@@ -174,13 +183,14 @@ export default function About() {
         }
       })
       .catch(err => {
-        if (err.name !== 'AbortError') {
+        if (err.name !== 'AbortError' || timedOut) {
           console.error('Error fetching contributions:', err)
           setError(true)
           setLoading(false)
         }
       })
-    return () => controller.abort()
+      .finally(() => clearTimeout(timer))
+    return () => { clearTimeout(timer); controller.abort() }
   }, [])
 
   return (
@@ -190,7 +200,7 @@ export default function About() {
           {/* Left Column: Headline copy */}
           <FadeUp>
             <SectionEyebrow>{aboutData.eyebrow}</SectionEyebrow>
-            <h2 id="about-heading" className="sr-only">About Me</h2>
+            <h2 id="about-heading" className="sr-only">{aboutData.heading}</h2>
             <h3 className="about__headline">
               {aboutData.headline.map((part, index) => (
                 part.bold ? (
@@ -229,20 +239,19 @@ export default function About() {
                 }}
                 aria-expanded={isExpanded}
                 aria-controls="github-contributions-panel"
-                aria-label="Toggle GitHub Contributions details"
               >
                 <div className="stat-val" style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
                   {loading ? (
-                    <span style={{ fontSize: '28px', color: 'var(--text-secondary)' }}>Syncing...</span>
-                  ) : error ? (
-                    <span>500+</span>
+                    <span style={{ fontSize: '28px', color: 'var(--text-secondary)' }}>{aboutData.githubCard.loading}</span>
+                  ) : error || totalContributions === null ? (
+                    <span>{formatContributions(null)}</span>
                   ) : (
-                    <StatCounter target={totalContributions} valueString={`${totalContributions}+`} />
+                    <StatCounter target={totalContributions} valueString={formatContributions(totalContributions)} />
                   )}
                 </div>
                 <div className="stat-label" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-                  <span>GitHub Activity</span>
-                  <span style={{ 
+                  <span>{aboutData.githubCard.label}</span>
+                  <span aria-hidden="true" style={{ 
                     fontSize: '10px', 
                     color: 'var(--accent)', 
                     transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
@@ -258,10 +267,11 @@ export default function About() {
         </div>
 
         {/* Collapsible GitHub Contribution Chart below About Grid */}
+        {/* wrapper stays mounted so aria-controls always resolves */}
+        <div id="github-contributions-panel">
         <AnimatePresence initial={false}>
           {isExpanded && (
             <motion.div
-              id="github-contributions-panel"
               initial={{ height: 0, opacity: 0, marginTop: 0 }}
               animate={{ height: 'auto', opacity: 1, marginTop: 48 }}
               exit={{ height: 0, opacity: 0, marginTop: 0 }}
@@ -272,6 +282,7 @@ export default function About() {
             </motion.div>
           )}
         </AnimatePresence>
+        </div>
       </div>
     </section>
   )

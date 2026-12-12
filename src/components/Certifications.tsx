@@ -1,5 +1,9 @@
-import { certifications } from '../data/certifications'
+import { useState } from 'react'
+import { useReducedMotion } from 'framer-motion'
+import { awards, certifications, certificationsSection, type Certification } from '../data/certifications'
 import { Award, Cloud, Cpu, Terminal, BookOpen, Trophy, Medal } from 'lucide-react'
+import { IbmIcon } from './ui/icons'
+import MarqueeToggle from './ui/MarqueeToggle'
 import FadeUp from './ui/FadeUp'
 import SectionEyebrow from './ui/SectionEyebrow'
 
@@ -42,16 +46,7 @@ const getIssuerIcon = (issuer: string) => {
   }
 
   if (lowercaseIssuer.includes('ibm')) {
-    return (
-      <svg viewBox="0 0 32 12" width="28" height="11" style={{ flexShrink: 0, marginRight: 2 }}>
-        <defs>
-          <pattern id="ibm-stripes-component" width="32" height="2" patternUnits="userSpaceOnUse">
-            <rect width="32" height="1" fill="#0f62fe" />
-          </pattern>
-        </defs>
-        <text x="0" y="10" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="900" fontSize="11" fill="url(#ibm-stripes-component)" letterSpacing="0">IBM</text>
-      </svg>
-    )
+    return <IbmIcon />
   }
 
   if (lowercaseIssuer.includes('hackathon')) {
@@ -70,76 +65,89 @@ const getIssuerIcon = (issuer: string) => {
   return <Award size={18} style={{ color: 'var(--accent)', flexShrink: 0 }} />
 }
 
+function CertCard({ c, award = false }: { c: Certification; award?: boolean }) {
+  return (
+    <div className="certifications-card">
+      <div className="cert-card__image-container">
+        <img 
+          src={`${import.meta.env.BASE_URL}images/certifications/${c.image}`} 
+          alt={c.title} 
+          className="cert-card__image"
+          loading="lazy"
+          decoding="async"
+          width={220}
+          height={110}
+        />
+      </div>
+      <div className="cert-card__body">
+        <div className="cert-card__meta">
+          {getIssuerIcon(c.issuer)}
+          <span className="cert-card__issuer">{c.issuer} · {c.date}</span>
+        </div>
+        <h3 className="cert-card__title" title={c.title}>{c.title}</h3>
+        {c.credentialId ? (
+          <div className="cert-card__credential-id">
+            ID: {c.credentialId}
+          </div>
+        ) : (
+          <div className="cert-card__credential-id" style={{ visibility: 'hidden' }}>
+            ID: Placeholder
+          </div>
+        )}
+        {c.skills && c.skills.length > 0 && (
+          <div className="cert-card__skills">
+            {c.skills.slice(0, 3).map(s => (
+              <span key={s} className="cert-card__skill-tag">{s}</span>
+            ))}
+          </div>
+        )}
+        {award ? (
+          <span className="cert-card__badge">{certificationsSection.awardBadge}</span>
+        ) : c.url && (
+          <a
+            href={c.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cert-card__link-btn"
+            aria-label={`${certificationsSection.verify}: ${c.title} (opens in a new tab)`}
+          >
+            {certificationsSection.verify}
+          </a>
+        )}
+      </div>
+    </div>
+  )
+}
+
+// Awards lead the carousel (SIH, then Olympiad), then the 13 course certificates.
+const cards = [...awards, ...certifications]
+const awardIds = new Set(awards.map(a => a.id))
+
 export default function Certifications() {
-  // Repeat the list to ensure seamless looping (3 times makes calc(-100% / 3) loop perfectly)
-  const duplicatedList = [...certifications, ...certifications, ...certifications]
+  const reduceMotion = useReducedMotion()
+  const [paused, setPaused] = useState(false)
+  const toggle = () => setPaused(p => !p)
 
   return (
     <section id="certifications" className="certifications" aria-label="Certifications">
       <div className="container">
         <FadeUp>
-          <SectionEyebrow>Credentials</SectionEyebrow>
-          <h2 className="section-heading">Certifications & Achievements</h2>
-          <p className="section-sub">
-            Verified credentials and achievements in product engineering, UX design, and quantitative problem solving.
-          </p>
+          <SectionEyebrow>{certificationsSection.eyebrow}</SectionEyebrow>
+          <h2 className="section-heading">{certificationsSection.heading}</h2>
+          <p className="section-sub">{certificationsSection.sub}</p>
         </FadeUp>
       </div>
 
       <div className="certifications-marquee">
-        <div className="certifications-track">
-          {duplicatedList.map((c, index) => (
-            <div key={`${c.id}-${index}`} className="certifications-card">
-              <div className="cert-card__image-container">
-                <img 
-                  src={`${import.meta.env.BASE_URL}images/certifications/${c.image}`} 
-                  alt={c.title} 
-                  className="cert-card__image"
-                  loading="lazy"
-                  width={220}
-                  height={110}
-                />
-              </div>
-              <div className="cert-card__body">
-                <div className="cert-card__meta">
-                  {getIssuerIcon(c.issuer)}
-                  <span className="cert-card__issuer">{c.issuer} · {c.date}</span>
-                </div>
-                <h3 className="cert-card__title" title={c.title}>{c.title}</h3>
-                {c.credentialId ? (
-                  <div className="cert-card__credential-id">
-                    ID: {c.credentialId}
-                  </div>
-                ) : (
-                  <div className="cert-card__credential-id" style={{ visibility: 'hidden' }}>
-                    ID: Placeholder
-                  </div>
-                )}
-                {c.skills && c.skills.length > 0 && (
-                  <div className="cert-card__skills">
-                    {c.skills.slice(0, 3).map(s => (
-                      <span key={s} className="cert-card__skill-tag">{s}</span>
-                    ))}
-                  </div>
-                )}
-                {c.url ? (
-                  <a 
-                    href={c.url} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="cert-card__link-btn"
-                    aria-label={`Verify credential for ${c.title} (opens in a new tab)`}
-                  >
-                    Verify Credential
-                  </a>
-                ) : (
-                  <div className="cert-card__link-btn cert-card__link-btn--disabled">
-                    Distinction Award
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
+        {!reduceMotion && (
+          <MarqueeToggle paused={paused} onToggle={toggle} pauseLabel={certificationsSection.pause} playLabel={certificationsSection.play} />
+        )}
+        {/* copy 1 is the real list; copies 2 and 3 only make the loop seamless */}
+        <div className={`certifications-track ${paused ? 'is-paused' : ''}`} onClick={reduceMotion ? undefined : e => { if (!(e.target as Element).closest('a')) toggle() }}>
+          {cards.map(c => <CertCard key={c.id} c={c} award={awardIds.has(c.id)} />)}
+          <div className="certifications-clones" aria-hidden="true" inert>
+            {[1, 2].flatMap(n => cards.map(c => <CertCard key={`${c.id}-${n}`} c={c} award={awardIds.has(c.id)} />))}
+          </div>
         </div>
       </div>
     </section>

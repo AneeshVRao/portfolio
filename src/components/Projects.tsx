@@ -1,43 +1,30 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ChevronDown, ChevronUp, X, ExternalLink } from 'lucide-react'
-import { projects } from '../data/projects'
-import type { Project } from '../data/projects'
+import { projects, projectsSection, STATUS_LABELS, type Project } from '../data/projects'
 import ProjectCard from './ui/ProjectCard'
 import FadeUp from './ui/FadeUp'
 import SectionEyebrow from './ui/SectionEyebrow'
 import { GithubIcon } from './ui/icons'
 import { getImageUrl } from '../utils/images'
-
-const STATUS_LABELS = {
-  'shipped':      { label: 'Shipped',      color: 'var(--icon-teal)',  bg: 'var(--icon-teal-bg)'  },
-  'in-progress':  { label: 'In Progress',  color: 'var(--accent)',     bg: 'var(--accent-light)'  },
-  'open-source':  { label: 'Open Source',  color: 'var(--color-oss)',  bg: 'var(--color-oss-bg)'  },
-  'archived':     { label: 'Archived',     color: 'var(--text-muted)', bg: 'rgba(0,0,0,0.06)'     },
-}
+import { liveLinkLabel, liveLinkName } from '../utils/links'
+import { sharedTags, isOther } from '../utils/filters'
 
 export default function Projects() {
   const [isExpanded, setIsExpanded] = useState(false)
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
-  const [activeTag, setActiveTag] = useState('All')
+  const [activeTag, setActiveTag] = useState(projectsSection.allFilter)
 
 
-  const tagCounts = projects.flatMap(p => p.tags).reduce<Record<string, number>>((acc, tag) => {
-    acc[tag] = (acc[tag] ?? 0) + 1
-    return acc
-  }, {})
+  const shared = sharedTags(projects)
+  const hasOther = projects.some(p => isOther(p, shared))
+  const allTags = [projectsSection.allFilter, ...shared, ...(hasOther ? [projectsSection.otherFilter] : [])]
 
-  const allTags = [
-    'All',
-    ...Object.entries(tagCounts)
-      .filter(([, count]) => count >= 2)
-      .sort((a, b) => b[1] - a[1])   // most common first
-      .map(([tag]) => tag)
-  ]
-
-  const filtered = activeTag === 'All'
+  const filtered = activeTag === projectsSection.allFilter
     ? projects
-    : projects.filter(p => p.tags.includes(activeTag))
+    : activeTag === projectsSection.otherFilter
+      ? projects.filter(p => isOther(p, shared))
+      : projects.filter(p => p.tags.includes(activeTag))
 
   const featured = filtered.filter(p => p.featured)
   const standard = filtered.filter(p => !p.featured)
@@ -46,79 +33,26 @@ export default function Projects() {
   const shouldShowStandard = !showMoreButton || isExpanded
 
   const reduceMotion = useReducedMotion()
-  const modalRef = useRef<HTMLDivElement>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
 
-  // Focus trap hook
+  // Native <dialog>: showModal() gives focus trap, inert background and Escape (cancel) for free.
+  // Closing runs the exit animation first, then dialog.close() in onExitComplete.
   useEffect(() => {
-    if (!selectedProject || !modalRef.current) return
-    const el = modalRef.current
-    const focusable = el.querySelectorAll<HTMLElement>(
-      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-    )
-    if (focusable.length === 0) return
-
-    const first = focusable[0]
-    const last = focusable[focusable.length - 1]
-
-    function handleKey(e: KeyboardEvent) {
-      if (e.key !== 'Tab') return
-      if (e.shiftKey) {
-        if (document.activeElement === first) {
-          e.preventDefault()
-          last.focus()
-        }
-      } else {
-        if (document.activeElement === last) {
-          e.preventDefault()
-          first.focus()
-        }
-      }
-    }
-
-    el.addEventListener('keydown', handleKey)
-    const previouslyFocused = document.activeElement as HTMLElement
-    first.focus()
-
-    return () => {
-      el.removeEventListener('keydown', handleKey)
-      if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
-        previouslyFocused.focus()
-      }
-    }
-  }, [selectedProject])
-
-  // Scroll lock hook
-  useEffect(() => {
-    if (!selectedProject) return
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = prev
-    }
-  }, [selectedProject])
-
-  // Escape key close hook
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') setSelectedProject(null)
-    }
-    if (selectedProject) {
-      window.addEventListener('keydown', onKey)
-    }
-    return () => window.removeEventListener('keydown', onKey)
+    const dialog = dialogRef.current
+    if (selectedProject && dialog && !dialog.open) dialog.showModal()
   }, [selectedProject])
 
   return (
     <section id="projects" aria-label="Projects" style={{ background: 'var(--bg-white)', padding: '80px 0' }}>
       <div className="container">
         <FadeUp>
-          <SectionEyebrow>Projects</SectionEyebrow>
-          <h2 className="section-heading">Things I've Built</h2>
-          <p className="section-sub">A selection of real products, tools, and experiments. Click any card to view detailed specifications.</p>
+          <SectionEyebrow>{projectsSection.eyebrow}</SectionEyebrow>
+          <h2 className="section-heading">{projectsSection.heading}</h2>
+          <p className="section-sub">{projectsSection.sub} <span className="projects-hint">{projectsSection.hint}.</span></p>
         </FadeUp>
 
         {/* Project Technology Filter Bar */}
-        <div className="project-filters" role="group" aria-label="Filter projects by technology">
+        <div className="project-filters" role="group" aria-label={projectsSection.filterLabel}>
           {allTags.map(tag => (
             <button
               key={tag}
@@ -189,21 +123,18 @@ export default function Projects() {
                         transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                       >
                         <a
-                          href="https://github.com/AneeshVRao"
+                          href={projectsSection.githubCard.href}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="project-card project-card--standard github-more-card"
-                          aria-label="Explore more repositories on GitHub (opens in a new tab)"
                         >
                           <div className="github-icon-circle">
                             <GithubIcon size={28} />
                           </div>
-                          <h3 className="project-card__title">For further more projects</h3>
-                          <p className="project-card__tagline">
-                            Click here to explore my other repositories, open-source work, and codebases on GitHub.
-                          </p>
+                          <h3 className="project-card__title">{projectsSection.githubCard.title}</h3>
+                          <p className="project-card__tagline">{projectsSection.githubCard.body}</p>
                           <span className="project-btn project-btn--ghost">
-                            Click Here
+                            {projectsSection.githubCard.cta}<span className="sr-only"> (opens in a new tab)</span>
                           </span>
                         </a>
                       </motion.div>
@@ -218,14 +149,15 @@ export default function Projects() {
                 whileTap={{ scale: 0.97 }}
                 onClick={() => setIsExpanded(!isExpanded)}
                 className="projects-more-btn"
+                aria-expanded={isExpanded}
               >
                 {isExpanded ? (
                   <>
-                    Show Less <ChevronUp size={16} />
+                    {projectsSection.lessButton} <ChevronUp size={16} aria-hidden="true" />
                   </>
                 ) : (
                   <>
-                    More Projects <ChevronDown size={16} />
+                    {projectsSection.moreButton} <ChevronDown size={16} aria-hidden="true" />
                   </>
                 )}
               </motion.button>
@@ -234,26 +166,28 @@ export default function Projects() {
         )}
       </div>
 
-      {/* Project Detail Modal */}
-      <AnimatePresence mode="wait">
-        {selectedProject && (
-          <div className="project-modal-backdrop" onClick={() => setSelectedProject(null)}>
+      {/* Project Detail Modal (native dialog; the dialog itself is the full-screen backdrop) */}
+      <dialog
+        ref={dialogRef}
+        className="project-modal"
+        aria-labelledby="project-modal-title"
+        onCancel={(e) => { e.preventDefault(); setSelectedProject(null) }}
+        onClick={(e) => { if (e.target === e.currentTarget) setSelectedProject(null) }}
+      >
+        <AnimatePresence mode="wait" onExitComplete={() => dialogRef.current?.close()}>
+          {selectedProject && (
             <motion.div
-              ref={modalRef}
+              key={selectedProject.id}
               className="project-modal-content"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="project-modal-title"
               initial={reduceMotion ? { opacity: 0 } : { scale: 0.95, opacity: 0, y: 16 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={reduceMotion ? { opacity: 0 } : { scale: 0.95, opacity: 0, y: 16 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              onClick={(e) => e.stopPropagation()}
             >
               <button
                 className="project-modal__close-btn"
                 onClick={() => setSelectedProject(null)}
-                aria-label="Close modal"
+                aria-label={projectsSection.closeModal}
               >
                 <X size={18} />
               </button>
@@ -266,6 +200,7 @@ export default function Projects() {
                     width={800}
                     height={450}
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
               )}
@@ -292,18 +227,30 @@ export default function Projects() {
                   ))}
                 </div>
 
-                <div className="project-modal__actions" style={{ display: 'flex', gap: '16px', borderTop: '1px solid var(--border)', paddingTop: '20px' }}>
+                <div className="project-modal__actions" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 16px', borderTop: '1px solid var(--border)', paddingTop: '20px' }}>
                   {selectedProject.liveUrl && (
                     <a
                       href={selectedProject.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="project-btn project-btn--primary"
-                      aria-label={`View live demo of ${selectedProject.title} (opens in a new tab)`}
+                      aria-label={liveLinkName(selectedProject.title, selectedProject.liveUrl)}
                     >
-                      <ExternalLink size={14} /> Live Demo
+                      <ExternalLink size={14} /> {liveLinkLabel(selectedProject.liveUrl)}
                     </a>
                   )}
+                  {selectedProject.links?.map(l => (
+                    <a
+                      key={l.href}
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-btn project-btn--ghost"
+                      aria-label={`${selectedProject.title} ${l.label.replace(' ↗', '')} (opens in a new tab)`}
+                    >
+                      {l.label}
+                    </a>
+                  ))}
                   {selectedProject.repoUrl && (
                     <a
                       href={selectedProject.repoUrl}
@@ -312,15 +259,15 @@ export default function Projects() {
                       className="project-btn project-btn--ghost"
                       aria-label={`View ${selectedProject.title} source code on GitHub (opens in a new tab)`}
                     >
-                      <GithubIcon size={14} /> Source Code
+                      <GithubIcon size={14} /> {projectsSection.sourceCode}
                     </a>
                   )}
                 </div>
               </div>
             </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
+      </dialog>
     </section>
   )
 }

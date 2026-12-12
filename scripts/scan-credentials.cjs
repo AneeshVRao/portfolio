@@ -24,14 +24,8 @@ walkDir(path.join(__dirname, '../src'), (filePath) => {
   lines.forEach((line, index) => {
     // Match keys containing service_..., template_..., or Bearer ...
     if (/service_[a-zA-Z0-9]+|template_[a-zA-Z0-9]+|Bearer\s+[a-zA-Z0-9_-]+/.test(line)) {
-      const isOk = 
-        line.includes('import.meta.env') || 
-        line.includes('service_default') || 
-        line.includes('template_contact') ||
-        line.includes('service_id') || 
-        line.includes('template_id') || 
-        line.includes('template_params');
-        
+      const isOk = line.includes('import.meta.env');
+
       if (!isOk) {
         console.error(`❌ Potential hardcoded credentials found in ${filePath} at line ${index + 1}:`);
         console.error(`   > ${line.trim()}`);

@@ -11,12 +11,12 @@ Deployed on GitHub Pages with a custom domain.
 
 | Layer       | Technology                                  |
 |-------------|---------------------------------------------|
-| Framework   | React 18 + TypeScript                       |
-| Build       | Vite                                        |
+| Framework   | React 19 + TypeScript                       |
+| Build       | Vite 8                                      |
 | Animation   | Framer Motion                               |
 | Styling     | Plain CSS with CSS custom properties        |
 | Icons       | Lucide React                                |
-| Testing     | Playwright (via test-portfolio.cjs)         |
+| Testing     | node:test (data integrity, link check)      |
 | Deploy      | GitHub Pages · GitHub Actions               |
 | Domain      | aneesh.codes (name.com)                     |
 
@@ -27,12 +27,11 @@ Deployed on GitHub Pages with a custom domain.
 - **Hero** — Animated photo blend, typewriter greeting, role badges, watermark
 - **About** — Bio, stats, GitHub contribution heatmap
 - **Technical Toolkit** — Skills grouped by category
-- **Method** — Approach and philosophy
-- **Certifications** — Infinite marquee of verified credentials
-- **Projects** — Featured + standard grid with expand/collapse, GitHub redirect card
-- **Experience** — Education and achievement timeline (NIT Warangal + DPS Doha)
+- **Experience** — Uktam.ai, NIT Warangal, freelance and open source, DPS
+- **Projects** — Four featured projects plus a filterable grid and modal details
+- **Certifications** — Awards plus a pausable marquee of verified course certificates
 - **FAQ** — Accordion
-- **Contact** — EmailJS form, marquee footer
+- **Contact** — mailto link, marquee footer
 
 ---
 
@@ -50,34 +49,19 @@ npm run preview    # preview production build
 ## Testing
 
 ```bash
-# Start dev server first, then:
-node test-portfolio.cjs
+npm test             # data-integrity checks (facts, images, copy rules, meta)
+npm run test:links   # every external link returns 200 (needs network)
 ```
-
-Playwright tests verify:
-- Page title and navbar
-- Hero section content
-- About stats
-- Projects expand/collapse (4 → 12 → 4)
-- FAQ accordion
-- Contact form submission
 
 ---
 
 ## Deployment
 
-Push to `main` → GitHub Actions builds → deploys to `gh-pages` branch →
-GitHub Pages serves at `aneesh.codes`.
+Push to `main` → GitHub Actions lints, tests and builds → deploys to GitHub Pages →
+served at `aneesh.codes`. Pull requests run the same checks without deploying.
 
 ```
-main branch  →  npm run build  →  gh-pages branch  →  aneesh.codes
-```
-
-Environment variables required (add as GitHub Actions secrets):
-```
-VITE_EMAILJS_SERVICE_ID
-VITE_EMAILJS_TEMPLATE_ID
-VITE_EMAILJS_PUBLIC_KEY
+main  →  lint + test + build  →  GitHub Pages  →  aneesh.codes
 ```
 
 ---
@@ -89,14 +73,15 @@ src/
   components/     # One file per section + ui/ sub-folder for primitives
   data/           # All content lives here — edit data files, not components
   styles/         # tokens.css (design tokens) + global.css
-  assets/         # Images, icons
+  assets/         # Hero photo and project images (WebP)
+tests/            # node:test suites
 public/           # Static files: CNAME, og-image, resume, robots.txt, sitemap
 .github/
   workflows/
-    deploy.yml    # Build + deploy to gh-pages on push to main
+    deploy.yml    # PR checks; build + deploy to Pages on push to main
 ```
 
-**To add a project:** edit `src/data/projects.ts` only — copy the template at the bottom.
+**To add a project:** edit `src/data/projects.ts` only — copy an existing entry.
 **To update skills:** edit `src/data/skills.ts` only.
 **To change colours:** edit `src/styles/tokens.css` only.
 

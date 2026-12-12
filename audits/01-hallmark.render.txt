@@ -1,0 +1,21 @@
+render tier: 5 screenshots in D:\Projects\ML\portfolio\.hallmark\shots (1280x800, 1440x900, 1920x1080 folds; 1440 and 375 full pages)
+http://localhost:5173
+  FAIL 40 :1 [1280px] computed contrast 3.40:1 < 4.5:1 on a.skip-link "Skip to main content" | fix: Raise the contrast to threshold
+  FAIL 40 :1 [1280px] contrast 3.40:1 against the pixels behind < 4.5:1 on a.navbar__cta "Resume"
+  FAIL 40 :1 [1280px] contrast 3.00:1 against the pixels behind < 4.5:1 on span.timeline-card__badge "EDUCATION"
+  FAIL 40 :1 [1280px] contrast 3.40:1 against the pixels behind < 4.5:1 on button.filter-pill.filter-pill--active "All"
+  FAIL 40 :1 [1280px] contrast 3.00:1 against the pixels behind < 4.5:1 on span.project-status-pill "SHIPPED"
+  FAIL 40 :1 [1280px] contrast 3.40:1 against the pixels behind < 4.5:1 on a.project-btn.project-btn--primary "Live"
+  FAIL 40 :1 [1280px] contrast 3.40:1 against the pixels behind < 4.5:1 on a.pain__checklist-btn "Ask a Question"
+  FAIL 40 :1 [1440px] a field's edge is under 3:1 against what surrounds it: input.footer-input 1.45:1 | fix: Draw the field in --color-muted, or fill it a step off the surface it sits on
+  FAIL 58 :1 [1440px] 750 words on one screen (from y=7100) | fix: One idea per screen: cut to about 80 words, make the section an object
+  REFLEX 39b :1 [1440px] control height outside 44 to 52px: button.stat-card 131px, button.filter-pill 33px, button.filter-pill 33px | fix: Marketing controls stand 44 to 52px; app UI 32 to 40px with a 44px hit target
+  REFLEX 44c :1 [1440px] hero ends at 270px of a 900px screen | fix: Fill the first screen with the visual or the headline, not with copy
+  REFLEX 59 :1 [1440px] smallest gap between sections is 80px (gaps: 80, 161, 160, 160, 161, 177, 80) | fix: 120px or more between sections, by the --section-gap steps
+  REFLEX 71 :1 [1440px] heads nearer what precedes them than what they head: h3.about__headline "I'm an ECE student" 20px over, 160px … | fix: At least twice the space above a head as below it
+  REFLEX 72 :1 [1440px] text crowds the edge of its box: div.certifications-card right 4px; div.certifications-card right -4px; div.ce… | fix: Pad the box: max(8px, 0.5em) at the sides, max(4px, 0.3em) above and below
+  REFLEX 75 :1 [1440px] text that strains the eye: span.cert-card__skill-tag at 9px, span.cert-card__skill-tag at 9px, span.cert-card_… | fix: Running text 12px or more (16px for body), functional text 11px or more, multi-line prose leaded 1.3 or more
+  REFLEX 79 :1 [1440px] 649px of nothing between the hero's last content (y 251) and the fold | fix: Centre the content in the screen and grow the visual or the head (layout.md § 6); never fill it with copy
+  REFLEX 85 :1 [1440px] the page closes on an email sign-up and the stamp names no job | fix: End on what the visitor came to do (the booking, the buy box, the download, the next date, the latest issue) or on the last strong section; an email close is for a subscribe or join page, and the stamp says job: (anatomy.md)
+  WARN F19 :1 [1440px] 5 font weights in running use (400, 500, 600, 700, 900) | fix: Three weights at most, display and body together, picked as extremes
+sloplint: 9 FAIL, 8 REFLEX, 1 WARN across 0 file(s) and 1 URL(s).

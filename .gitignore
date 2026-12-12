@@ -96,3 +96,13 @@ docs/screenshots/
 !public/og-image.jpg
 !src/assets/**/*.jpg
 !src/assets/**/*.png
+
+# local tool output
+.hallmark/
+.impeccable/
+.superpowers/
+
+# public/ images are deploy assets: re-include them after the global *.png/*.jpg rules
+!public/**/*.png
+!public/**/*.jpg
+!public/**/*.webp

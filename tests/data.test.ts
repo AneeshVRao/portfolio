@@ -1,0 +1,200 @@
+// Offline data-integrity suite: every fact, link shape, image and copy rule the site's data must keep.
+// Run: npm test   (Node 24 strips TypeScript types natively; no test framework needed.)
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import crypto from 'node:crypto'
+import { projects } from '../src/data/projects.ts'
+import { experienceData } from '../src/data/experience.ts'
+import * as certData from '../src/data/certifications.ts'
+import { skills } from '../src/data/skills.ts'
+import { aboutData } from '../src/data/about.ts'
+import { faqs } from '../src/data/faqs.ts'
+
+const root = path.resolve(import.meta.dirname, '..')
+const read = (p: string) => fs.readFileSync(path.join(root, p), 'utf8')
+const walk = (dir: string): string[] =>
+  fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap(e =>
+    e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)])
+
+// awards is introduced when awards are split from course certificates
+const certifications = certData.certifications
+const awards: typeof certifications = (certData as Record<string, unknown>).awards as typeof certifications ?? []
+
+test('every project image exists', () => {
+  const missing = projects.filter(p => p.image && !fs.existsSync(path.join(root, 'src/assets/images', p.image)))
+  assert.deepEqual(missing.map(p => p.image), [])
+})
+
+test('every certification and award image exists', () => {
+  const missing = [...certifications, ...awards].filter(c => !fs.existsSync(path.join(root, 'public/images/certifications', c.image)))
+  assert.deepEqual(missing.map(c => c.image), [])
+})
+
+test('ids are unique', () => {
+  const ids = [...projects, ...experienceData, ...certifications, ...awards].map(x => x.id)
+  assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [])
+})
+
+test('counts', () => {
+  assert.equal(certifications.length, 13)
+  assert.equal(awards.length, 2)
+  const values = aboutData.stats.map(s => s.value)
+  assert.ok(values.includes('20+'), `stats ${values}`)
+  assert.ok(values.includes('13'), `stats ${values}`)
+})
+
+test('featured projects', () => {
+  assert.deepEqual(projects.filter(p => p.featured).map(p => p.id), ['uktam', 'contextcraft', 'riskmesh', 'shabdsetu'])
+})
+
+test('featured skills', () => {
+  assert.ok(skills.filter(s => s.featured).length <= 6)
+})
+
+test('resume facts', () => {
+  const byId = Object.fromEntries(projects.map(p => [p.id, p]))
+  assert.equal(byId.contextcraft.year, 2026)
+  assert.equal(byId.shabdsetu.year, 2025)
+  assert.equal(byId['dev-saarathi'].year, 2026)
+  assert.equal(byId.shabdsetu.repoUrl, undefined)
+  assert.equal(byId.shabdsetu.status, 'shipped')
+  assert.ok(byId.shabdsetu.tags.includes('Firebase'))
+  assert.ok(!byId.shabdsetu.tags.includes('Clerk'))
+  assert.equal(byId.nexus.repoUrl, 'https://github.com/AneeshVRao/Nexus')
+  assert.equal(byId.prodscrape.repoUrl, 'https://github.com/AVR-codes/ProdScrape')
+})
+
+test('owner-confirmed facts', () => {
+  const byId = Object.fromEntries(projects.map(p => [p.id, p]))
+  assert.match(byId.uktam.description, /\b8 Indian languages\b/)
+  assert.match(byId.stratos.description, /IBM AI Builders Challenge - AI Inside the Match/)
+  assert.match(byId.stratos.description, /\b10 languages\b/)
+  const sih = certData.awards.find(a => a.id === 'sih-2025')
+  assert.ok(sih?.skills.includes('Team co-lead and lead web app'), `sih skills ${sih?.skills}`)
+  const src = walk('src').filter(f => /\.(ts|tsx)$/.test(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n')
+  assert.ok(!src.includes('TODO(Aneesh)'), 'owner TODOs resolved')
+})
+
+test('banned copy', () => {
+  const files = [...walk('src/data'), ...walk('src/components')].filter(f => /\.(ts|tsx)$/.test(f))
+  const banned = ['Sophomore', '2nd Year', '30+', '10+', 'Kubeflow', 'coordinator', '500+', 'state-of-the-art',
+    'Yes!', 'For further more', 'Click Here', 'Click here', '75K+', 'EmailJS', 'emailjs', 'alert(']
+  const hits = files.flatMap(f => banned.filter(b => read(f).includes(b)).map(b => `${f}: ${b}`))
+  assert.deepEqual(hits, [])
+})
+
+test('no emoji in data', () => {
+  // U+2197 (↗) is a text arrow used in link labels, not an emoji
+  const hits = walk('src/data').filter(f => /(?!\u2197)\p{Extended_Pictographic}/u.test(read(f)))
+  assert.deepEqual(hits, [])
+})
+
+test('imagelab PR linked', () => {
+  const hrefs = experienceData.flatMap(e => ((e as { links?: { href: string }[] }).links ?? []).map(l => l.href))
+  assert.ok(hrefs.includes('https://github.com/c2siorg/imagelab/pull/256'), `links ${hrefs}`)
+})
+
+test('mixxx wording', () => {
+  const p = projects.find(x => x.id === 'mixxx-tap-tempo')
+  assert.ok(p, 'mixxx-tap-tempo project exists')
+  const text = `${p.title} ${p.tagline} ${p.description}`
+  assert.ok(text.includes('proposed on the Mixxx issue tracker'))
+  assert.ok(!/contribut/i.test(text))
+})
+
+test('availability', async () => {
+  const { hero } = await import('../src/data/hero.ts')
+  assert.equal(hero.availability, 'Open to AI / backend internships in 2027')
+  assert.ok(faqs.some(f => f.a.includes('Open to AI / backend internships in 2027')))
+})
+
+test('index.html meta', () => {
+  const html = read('index.html')
+  assert.ok(!html.includes('api.emailjs.com'), 'emailjs in CSP')
+  for (const s of ["object-src 'none'", "base-uri 'self'", 'rel="canonical" href="https://aneesh.codes/"',
+    'name="theme-color"', 'og:image:width" content="1200"', 'og:image:height" content="630"']) {
+    assert.ok(html.includes(s), `missing ${s}`)
+  }
+  assert.ok(!html.includes('name="title"'), 'bogus meta title')
+})
+
+test('resume pdf', t => {
+  const src = 'D:/Portfolio/Resume/Aneesh_Rao_NITW_ECE.pdf'
+  if (!fs.existsSync(src)) return t.skip('source resume not on this machine')
+  const sha = (p: string) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex')
+  assert.equal(sha(path.join(root, 'public/resume.pdf')), sha(src))
+})
+
+test('formatContributions', async () => {
+  const { formatContributions } = await import('../src/utils/format.ts')
+  assert.equal(formatContributions(null), '—')
+  assert.equal(formatContributions(undefined), '—')
+  assert.equal(formatContributions(2909), '2,909')
+})
+
+test('liveLinkLabel', async () => {
+  const { liveLinkLabel } = await import('../src/utils/links.ts')
+  assert.equal(liveLinkLabel('https://pypi.org/project/contextcraft-py/'), 'PyPI ↗')
+  assert.equal(liveLinkLabel('https://play.google.com/store/apps/details?id=ai.uktam'), 'Play Store ↗')
+  assert.equal(liveLinkLabel('https://x.vercel.app'), 'Live ↗')
+})
+
+test('liveLinkName', async () => {
+  const { liveLinkName } = await import('../src/utils/links.ts')
+  assert.equal(liveLinkName('ContextCraft', 'https://pypi.org/project/contextcraft-py/'), 'ContextCraft on PyPI (opens in a new tab)')
+  assert.equal(liveLinkName('Uktam.ai', 'https://play.google.com/store/apps/details?id=ai.uktam'), 'Uktam.ai on Play Store (opens in a new tab)')
+  assert.equal(liveLinkName('Humanify', 'https://x.vercel.app'), 'Humanify live site (opens in a new tab)')
+})
+
+test('no hard-coded copy left in components', () => {
+  const dir = 'src/components'
+  const files = fs.readdirSync(dir, { recursive: true }).filter(f => String(f).endsWith('.tsx'))
+  const src = files.map(f => fs.readFileSync(path.join(dir, String(f)), 'utf8')).join('\n')
+  for (const s of ['+91', 'Journey', 'Experience & Timeline', 'Reveal Phone Number', 'Achievement & Work', "'Education'", '>\n              AVR\n', 'AVR\n            </', 'aria-label="Menu"', 'aria-label="Reveal phone number"']) {
+    assert.ok(!src.includes(s), `components still hard-code: ${JSON.stringify(s)}`)
+  }
+})
+
+test('nav résumé label matches the hero', async () => {
+  const { site } = await import('../src/data/site.ts')
+  const { hero } = await import('../src/data/hero.ts')
+  assert.equal(site.navCta, hero.ctas.resume.label)
+})
+
+test('every project appears under a filter', async () => {
+  const { sharedTags, isOther } = await import('../src/utils/filters.ts')
+  const shared = sharedTags(projects)
+  assert.ok(!shared.includes('On-device AI') && !shared.includes('IBM Granite'), `filters ${shared}`)
+  assert.ok(shared.every(t => projects.filter(p => p.tags.includes(t)).length >= 2), 'only shared tags become filters')
+  const byId = Object.fromEntries(projects.map(p => [p.id, p]))
+  for (const id of ['uktam', 'stratos', 'humanify', 'dev-saarathi']) assert.ok(byId[id].tags.includes('LLMs'), id)
+  for (const p of projects) assert.ok(p.tags.some(t => shared.includes(t)) || isOther(p, shared), p.id)
+  assert.deepEqual(projects.filter(p => isOther(p, shared)).map(p => p.id), ['nexus'])
+})
+
+test('link check covers footer, GitHub card and experience links', async () => {
+  const { collectUrls } = await import('./urls.ts')
+  const urls = (await collectUrls()).map(u => u.url)
+  const { site } = await import('../src/data/site.ts')
+  const { projectsSection } = await import('../src/data/projects.ts')
+  const expected = [site.footer.social.linkedin.href, site.footer.social.github.href, projectsSection.githubCard.href,
+    ...experienceData.flatMap(e => e.links?.map(l => l.href) ?? [])]
+  for (const u of expected) assert.ok(urls.includes(u), `not link-checked: ${u}`)
+})
+
+test('Uktam.ai links: Play Store, website and repo', async () => {
+  const uktam = projects.find(p => p.id === 'uktam')!
+  assert.equal(uktam.liveUrl, 'https://play.google.com/store/apps/details?id=ai.uktam')
+  assert.deepEqual(uktam.links, [{ label: 'Website ↗', href: 'https://uktam-web.vercel.app' }])
+  assert.equal(uktam.repoUrl, 'https://github.com/Uktam-ai/uktam-web')
+  const exp = experienceData.find(e => e.id === 'uktam-cofounder')!
+  assert.deepEqual(exp.links, [
+    { label: 'Play Store', href: 'https://play.google.com/store/apps/details?id=ai.uktam' },
+    { label: 'Website', href: 'https://uktam-web.vercel.app' },
+  ])
+  const { collectUrls } = await import('./urls.ts')
+  const urls = (await collectUrls()).map(u => u.url)
+  for (const p of projects) for (const l of p.links ?? []) assert.ok(urls.includes(l.href), `not link-checked: ${l.href}`)
+})

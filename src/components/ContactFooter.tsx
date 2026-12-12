@@ -1,95 +1,32 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { ArrowRight, Mail } from 'lucide-react'
+import { useReducedMotion } from 'framer-motion'
+import { Mail } from 'lucide-react'
+import { site } from '../data/site'
 import FadeUp from './ui/FadeUp'
 import { GithubIcon, LinkedinIcon } from './ui/icons'
+import MarqueeToggle from './ui/MarqueeToggle'
 
 export default function ContactFooter() {
-  const [email, setEmail] = useState('')
-  const [status, setStatus] = useState<'idle' | 'loading'>('idle')
   const [showPhone, setShowPhone] = useState(false)
-  const [honeypot, setHoneypot] = useState('')
-  const [lastSubmit, setLastSubmit] = useState(0)
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!email) return
-
-    if (honeypot) {
-      // Quietly reject bots
-      setEmail('')
-      return
-    }
-
-    if (Date.now() - lastSubmit < 30000) {
-      alert('Please wait 30 seconds before submitting again.')
-      return
-    }
-
-    setStatus('loading')
-    setLastSubmit(Date.now())
-
-    // EmailJS configuration keys (from vite environment variables)
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_default'
-    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_contact'
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-
-    // If public key is not set, simulate sending for a smooth local developer setup
-    if (!publicKey) {
-      setTimeout(() => {
-        alert(`Thank you! Signed up with: ${email}`)
-        setEmail('')
-        setStatus('idle')
-      }, 800)
-      return
-    }
-
-    try {
-      const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          service_id: serviceId,
-          template_id: templateId,
-          user_id: publicKey,
-          template_params: {
-            user_email: email,
-            message: `New contact request from: ${email}`,
-            reply_to: email,
-          },
-        }),
-      })
-
-      if (response.ok) {
-        alert(`Success! Thank you for reaching out. Aneesh will contact you at ${email} soon.`)
-        setEmail('')
-      } else {
-        setLastSubmit(0)
-        throw new Error('EmailJS send error')
-      }
-    } catch (err) {
-      setLastSubmit(0)
-      console.error('EmailJS Error:', err)
-      alert('Oops! There was a problem sending your message. Please try again later.')
-    } finally {
-      setStatus('idle')
-    }
-  }
-
+  const [paused, setPaused] = useState(false)
+  const toggle = () => setPaused(p => !p)
+  const reduceMotion = useReducedMotion()
+  const { footer, email } = site
 
   return (
     <section id="contact" aria-label="Contact" style={{ width: '100%' }}>
       {/* Marquee Banner */}
       <div className="marquee-banner">
-        <div className="marquee-track">
+        <div className={`marquee-track ${paused ? 'is-paused' : ''}`} onClick={reduceMotion ? undefined : toggle}>
           {[...Array(2)].map((_, i) => (
             <span key={i} className="marquee-text" aria-hidden="true">
-              {'Contact Me · '.repeat(10)}
+              {footer.marquee.repeat(10)}
             </span>
           ))}
         </div>
+        {!reduceMotion && (
+          <MarqueeToggle paused={paused} onToggle={toggle} pauseLabel={footer.marqueePause} playLabel={footer.marqueePlay} />
+        )}
       </div>
 
       {/* Footer Body */}
@@ -98,15 +35,15 @@ export default function ContactFooter() {
           <div className="footer-grid">
             {/* Column 1: Contact Details */}
             <FadeUp>
-              <div className="footer-col__title">Email</div>
+              <div className="footer-col__title">{footer.emailTitle}</div>
               <div className="footer-col__value" style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <a href="mailto:aneeshvrao2017@gmail.com">aneeshvrao2017@gmail.com</a>
+                <a href={email.href}>{email.address}</a>
               </div>
 
-              <div className="footer-col__title">Phone</div>
+              <div className="footer-col__title">{footer.phoneTitle}</div>
               <div className="footer-col__value">
                 {showPhone ? (
-                  <a href="tel:+919611476544">+91 9611476544</a>
+                  <a href={site.phone.href}>{site.phone.display}</a>
                 ) : (
                   <button 
                     onClick={() => setShowPhone(true)}
@@ -121,87 +58,53 @@ export default function ContactFooter() {
                       padding: 0,
                       textAlign: 'left'
                     }}
-                    aria-label="Reveal phone number"
                   >
-                    Reveal Phone Number
+                    {site.phone.reveal}
                   </button>
                 )}
               </div>
             </FadeUp>
 
             {/* Column 2: Empty or monogram logo */}
-            <div className="footer-logo">
-              AVR
+            <div className="footer-logo" aria-hidden="true">
+              {site.monogram}
             </div>
 
-            {/* Column 3: CTA + Form */}
+            {/* Column 3: CTA */}
             <FadeUp delay={0.1}>
-              <h3 className="footer-col__headline">Want to build something together?</h3>
-              <form onSubmit={handleSubmit} className="footer-form">
-                <input 
-                  type="email" 
-                  placeholder="Enter your email" 
-                  aria-label="Email address"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="footer-input"
-                  required
-                />
-                <input 
-                  type="text" 
-                  name="website" 
-                  value={honeypot}
-                  onChange={(e) => setHoneypot(e.target.value)}
-                  style={{ display: 'none' }} 
-                  tabIndex={-1} 
-                  autoComplete="off"
-                />
-                <motion.button 
-                  whileTap={{ scale: 0.95 }}
-                  type="submit" 
-                  className="footer-submit" 
-                  aria-label="Submit Form"
-                  disabled={status === 'loading'}
-                  style={{ 
-                    opacity: status === 'loading' ? 0.6 : 1,
-                    cursor: status === 'loading' ? 'not-allowed' : 'pointer'
-                  }}
-                >
-                  <ArrowRight size={18} />
-                </motion.button>
-
-              </form>
+              <h3 className="footer-col__headline">{footer.headline}</h3>
+              <a className="project-btn project-btn--primary" href={email.href}>{email.cta}</a>
             </FadeUp>
           </div>
 
           {/* Bottom Copyright and Social Links */}
           <div className="footer-bottom">
             <div>
-              © {new Date().getFullYear()} Aneesh Venkatesha Rao. All Rights Reserved.
+              © {new Date().getFullYear()} {footer.copyright}
             </div>
             <div className="footer-socials">
               <a 
-                href="https://www.linkedin.com/in/aneesh-venkatesha-rao/" 
+                href={footer.social.linkedin.href} 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="footer-social-link"
-                aria-label="LinkedIn Profile (opens in a new tab)"
+                aria-label={footer.social.linkedin.label}
               >
                 <LinkedinIcon size={16} />
               </a>
               <a 
-                href="https://github.com/AneeshVRao" 
+                href={footer.social.github.href} 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="footer-social-link"
-                aria-label="GitHub Profile (opens in a new tab)"
+                aria-label={footer.social.github.label}
               >
                 <GithubIcon size={16} />
               </a>
               <a 
-                href="mailto:aneeshvrao2017@gmail.com" 
+                href={email.href}
                 className="footer-social-link"
-                aria-label="Send Email"
+                aria-label={footer.social.email}
               >
                 <Mail size={16} />
               </a>

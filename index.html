@@ -7,10 +7,13 @@
     <meta http-equiv="Content-Security-Policy" content="
       default-src 'self';
       script-src 'self' 'unsafe-inline' https://plausible.io;
-      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-      font-src 'self' https://fonts.gstatic.com;
+      style-src 'self' 'unsafe-inline';
+      font-src 'self';
       img-src 'self' data:;
-      connect-src 'self' https://github-contributions-api.jogruber.de https://api.emailjs.com https://plausible.io;
+      connect-src 'self' https://github-contributions-api.jogruber.de https://plausible.io;
+      object-src 'none';
+      base-uri 'self';
+      form-action 'self';
     ">
     <script>
       (function() {
@@ -35,7 +38,6 @@
     <title>Aneesh Venkatesha Rao — Portfolio</title>
     
     <!-- Primary Meta Tags -->
-    <meta name="title" content="Aneesh Venkatesha Rao — Full-Stack & AI Engineer" />
     <meta name="description" content="Building AI-powered products, scalable systems, and open-source tools." />
     <meta name="keywords" content="Aneesh Venkatesha Rao, AI Systems Builder, Full-Stack Engineer, Machine Learning, Portfolio, React, TypeScript" />
     <meta name="author" content="Aneesh Venkatesha Rao" />
@@ -44,7 +46,12 @@
     <meta property="og:title"       content="Aneesh Venkatesha Rao — Full-Stack & AI Engineer" />
     <meta property="og:description" content="Building AI-powered products, scalable systems, and open-source tools." />
     <meta property="og:image"       content="https://aneesh.codes/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt"   content="Aneesh Venkatesha Rao: Full-Stack &amp; AI Engineer" />
     <meta property="og:url"         content="https://aneesh.codes/" />
+    <link rel="canonical" href="https://aneesh.codes/" />
+    <meta name="theme-color" content="#0d0d0d" />
     <meta property="og:type"        content="website" />
 
     <!-- Twitter -->
@@ -55,12 +62,8 @@
     <meta name="twitter:image"       content="https://aneesh.codes/og-image.jpg" />
 
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@700&display=swap" onload="this.rel='stylesheet'">
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@700&display=swap">
-    </noscript>
+    <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- SEO Structured Data -->
     <script type="application/ld+json">
@@ -70,6 +73,8 @@
       "name": "Aneesh Venkatesha Rao",
       "url": "https://aneesh.codes",
       "jobTitle": "ECE Student & AI Systems Builder",
+      "image": "https://aneesh.codes/og-image.jpg",
+      "worksFor": { "@type": "Organization", "name": "Uktam.ai" },
       "affiliation": {
         "@type": "EducationalOrganization",
         "name": "National Institute of Technology, Warangal",
