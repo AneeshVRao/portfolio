@@ -50,7 +50,10 @@ test('featured projects', () => {
 })
 
 test('featured skills', () => {
-  assert.ok(skills.filter(s => s.featured).length <= 6)
+  // owner, 2026-12-12: featured = "what I use most"; cap 9. FPGA / Vivado and Embedded C are not existing pills.
+  const featured = skills.filter(s => s.featured).map(s => s.name)
+  assert.ok(featured.length <= 9)
+  assert.deepEqual(featured.sort(), ['Docker', 'FastAPI', 'LLMs', 'PostgreSQL', 'Python', 'RAG', 'Verilog'])
 })
 
 test('resume facts', () => {
@@ -80,7 +83,7 @@ test('owner-confirmed facts', () => {
 test('banned copy', () => {
   const files = [...walk('src/data'), ...walk('src/components')].filter(f => /\.(ts|tsx)$/.test(f))
   const banned = ['Sophomore', '2nd Year', '30+', '10+', 'Kubeflow', 'coordinator', '500+', 'state-of-the-art',
-    'Yes!', 'For further more', 'Click Here', 'Click here', '75K+', 'EmailJS', 'emailjs', 'alert(']
+    'Yes!', 'For further more', 'Click Here', 'Click here', '75K+', 'EmailJS', 'emailjs', 'alert(', 'curated selection']
   const hits = files.flatMap(f => banned.filter(b => read(f).includes(b)).map(b => `${f}: ${b}`))
   assert.deepEqual(hits, [])
 })
@@ -237,4 +240,12 @@ test('about: short stat label and a heatmap caption that matches the grid', () =
 test('about: no inline layout styles', () => {
   const inline = read('src/components/About.tsx').match(/style=\{\{[^}]*\}\}/g) ?? []
   assert.deepEqual(inline.filter(s => /display|justifyContent|fontSize|cursor|textAlign|width/.test(s)), [])
+})
+
+test('toolkit: hardware second, Vercel under cloud, one name, sub explains the highlight', async () => {
+  const { categories, skillsSection } = await import('../src/data/skills.ts')
+  assert.equal(categories[1], 'Hardware & Systems')
+  assert.equal(skills.find(s => s.id === 'vercel')?.category, 'Cloud, Infra & Tools')
+  assert.equal(skillsSection.eyebrow, 'Toolkit')
+  assert.match(skillsSection.sub, /what I use most/)
 })

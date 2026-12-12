@@ -637,8 +637,19 @@ button {
 .skills-cats {
   display: flex;
   flex-direction: column;
-  gap: 40px;
-  margin-top: 48px;
+  gap: 24px;
+  margin-top: var(--head-gap-content);
+}
+
+/* two category cards per row on wide screens (REFINE OC-2); cards and pills unchanged */
+@media (min-width: 1024px) {
+  .skills-cats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .skills-cats > * { display: flex; }
+  .skills-cats .skills-cat { flex: 1; }
 }
 
 .skills-cat {
@@ -650,12 +661,19 @@ button {
 
 .skills-cat__title {
   font-family: var(--font-body);
-  font-size: var(--fs-body-s);
+  font-size: var(--fs-small);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   color: var(--text-muted);
   margin-bottom: 24px;
+}
+
+@media (max-width: 576px) {
+  .skills-cat { padding: 20px; }
+  .skills-cat__title { margin-bottom: 16px; }
+  .skills-cat__pills { gap: 8px; }
+  .skills-cat .skill-pill { padding: 8px 14px; font-size: var(--fs-small); }
 }
 
 .skills-cat__pills {

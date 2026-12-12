@@ -59,6 +59,7 @@ export const skills: Skill[] = [
   { id: 'github',          name: 'GitHub',                category: 'Cloud, Infra & Tools'                     },
   { id: 'cicd',            name: 'CI/CD (GitHub Actions)',category: 'Cloud, Infra & Tools' },
   { id: 'railway',         name: 'Railway',               category: 'Cloud, Infra & Tools'                     },
+  { id: 'vercel',          name: 'Vercel',                category: 'Cloud, Infra & Tools'                     },
 
   // Frontend & Design
   { id: 'nextjs',          name: 'Next.js',               category: 'Frontend & Design' },
@@ -67,10 +68,9 @@ export const skills: Skill[] = [
   { id: 'vite',            name: 'Vite',                  category: 'Frontend & Design'                        },
   { id: 'framer-motion',   name: 'Framer Motion',         category: 'Frontend & Design'                        },
   { id: 'figma',           name: 'Figma',                 category: 'Frontend & Design'                        },
-  { id: 'vercel',          name: 'Vercel',                category: 'Frontend & Design'                        },
 
   // Hardware & Systems
-  { id: 'verilog',         name: 'Verilog',               category: 'Hardware & Systems' },
+  { id: 'verilog',         name: 'Verilog',               category: 'Hardware & Systems',      featured: true  },
   { id: 'vhdl',            name: 'VHDL',                  category: 'Hardware & Systems'                       },
   { id: 'hls',             name: 'Vitis HLS',             category: 'Hardware & Systems' },
   { id: 'xilinx-vivado',   name: 'Xilinx Vivado',         category: 'Hardware & Systems' },
@@ -79,17 +79,18 @@ export const skills: Skill[] = [
   { id: 'imc',             name: 'In-Memory Computing',   category: 'Hardware & Systems'                       },
 ]
 
+// Display order: hardware sits second because it is half the positioning (REFINE OC-3)
 export const categories = [
   'Programming Languages',
+  'Hardware & Systems',
   'AI & Machine Learning',
   'Backend & Databases',
   'Cloud, Infra & Tools',
   'Frontend & Design',
-  'Hardware & Systems',
 ] as const
 
 export const skillsSection = {
-  eyebrow: 'Skills',
+  eyebrow: 'Toolkit',
   heading: 'Technical Toolkit',
-  sub: 'A curated selection of frameworks, languages, and tools I build with.',
+  sub: 'Grouped by layer; highlighted ones are what I use most.',
 }
