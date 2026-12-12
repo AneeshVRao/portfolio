@@ -228,3 +228,13 @@ test('résumé links share one PDF/new-tab hint from site.ts', async () => {
     assert.ok(!read(f).includes('(PDF, opens in a new tab)'), `${f} hard-codes the hint`)
   }
 })
+
+test('about: short stat label and a heatmap caption that matches the grid', () => {
+  assert.ok(aboutData.stats.some(s => s.label === 'Years coding'), aboutData.stats.map(s => s.label).join(', '))
+  assert.equal((aboutData.githubCard as Record<string, string>).heatmapCaption, 'Last 12 months')
+})
+
+test('about: no inline layout styles', () => {
+  const inline = read('src/components/About.tsx').match(/style=\{\{[^}]*\}\}/g) ?? []
+  assert.deepEqual(inline.filter(s => /display|justifyContent|fontSize|cursor|textAlign|width/.test(s)), [])
+})
