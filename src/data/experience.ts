@@ -67,7 +67,7 @@ export const experienceData: TimelineItem[] = [
       'Built ProdScrape: a Python scraper that finds manufacturers and suppliers on Indian trade and export portals',
       'Built a Zoom-like video conferencing web app with real-time WebRTC peer connections and room management',
       'Open source: merged a Laplacian edge-detection operator with unit tests into ImageLab (c2siorg/imagelab#256)',
-      'Posted a tap-tempo accuracy study (simulation plus my own recorded taps) on Mixxx issue #10010, proposed on the Mixxx issue tracker; no pull request yet',
+      'Posted a tap-tempo accuracy study (a simulation plus recorded taps) on Mixxx issue #10010, proposed on the Mixxx issue tracker; no pull request yet',
     ],
     links: [
       { label: 'ImageLab PR #256', href: 'https://github.com/c2siorg/imagelab/pull/256' },
