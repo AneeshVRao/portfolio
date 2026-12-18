@@ -436,7 +436,7 @@ test('content review: SIH figures are the Ministry of Education ones', () => {
 
 test('content review: hero, about, experience and meta copy', async () => {
   const { hero } = await import('../src/data/hero.ts')
-  assert.equal(hero.bio, 'Uktam.ai co-founder. I build AI tools, full-stack apps and FPGA hardware.')
+  assert.equal(hero.bio, "I'm building Uktam.ai so phones can translate between Indian languages with no internet. I also make AI tools, web apps and FPGA hardware.")
   assert.deepEqual(hero.roles, ['AI & Full-Stack Developer', '3rd-year ECE @ NIT Warangal', 'Co-founder, Uktam.ai'])
   assert.equal(hero.location, 'Warangal, India')
   assert.deepEqual(aboutData.stats.map(s => s.value), ['20+', '13', '6+'])
@@ -471,4 +471,19 @@ test('content review fixes: Chrono chart, Stratos and off-site wording', () => {
   assert.match(offsite, /I built the frontend and the AI pipeline: RAG over ChromaDB with IBM Granite on watsonx\.ai, orchestrated in Langflow/)
   assert.doesNotMatch(offsite, /live demo/i)
   assert.match(offsite, /our pipeline held voice-to-response latency to 3–6 s/)
+})
+
+test('about story: Doha origin, language thread, counts match the projects', async () => {
+  const { projects } = await import('../src/data/projects.ts')
+  const headline = aboutData.headline.map(p => p.text).join('')
+  assert.match(headline, /I grew up in Doha, far from home soil/)
+  const story = aboutData.story.join(' ')
+  assert.ok(aboutData.story.length >= 3, 'story has paragraphs')
+  const tag = (id: string) => projects.find(p => p.id === id)!.tagline
+  assert.match(tag('shabdsetu'), /10 Indian languages/)
+  assert.match(story, /teaches 10 Indian languages/)
+  assert.match(tag('dev-saarathi'), /11 languages/)
+  assert.match(story, /by voice or text in 11/)
+  assert.match(story, /team of six/)
+  assert.doesNotMatch(story, /[\u2014\u2013]/, 'no dashes in the story')
 })

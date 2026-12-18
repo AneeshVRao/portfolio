@@ -530,6 +530,18 @@ button {
   color: var(--accent);
 }
 
+.about__story {
+  margin-top: 24px;
+  max-width: 62ch;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: var(--font-body);
+  font-size: clamp(var(--fs-body-s), 1.2vw, 17px);
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1516,17 +1528,19 @@ button {
   .hero {
     height: auto;
     min-height: 100svh;
-    padding: 100px 20px 80px;
+    padding: 100px 20px 40px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-end; /* content under the face, not over it */
     align-items: center;
     gap: 20px;
   }
 
   .hero-greeting-wrapper {
-    left: 20px;
-    right: 20px;
+    position: relative; /* in flow, so .hero's flex-end puts it below the face */
+    top: auto;
+    left: auto;
+    right: auto;
     max-width: 420px;
     margin-inline: auto;
     width: auto;
@@ -1590,19 +1604,18 @@ button {
     display: none;
   }
 
-  /* Photo stays as blended background */
+  /* Photo fills the top of the screen and fades out above the card */
   .hero-photo {
     position: absolute;
-    inset: 0;
+    inset: 0 0 auto;
     width: 100%;
-    height: 100%;
+    height: 60svh;
     object-fit: cover;
     max-width: none;
-    object-position: center top;
-    mask-image: none;
-    -webkit-mask-image: none;
+    object-position: center 60%; /* only bites on short phones, lifts the face above the card */
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
     mix-blend-mode: normal;
-    opacity: 0.35;
     transform: none !important; /* disable parallax on mobile */
   }
 }

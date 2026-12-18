@@ -212,6 +212,9 @@ export default function About() {
                 )
               ))}
             </h3>
+            <div className="about__story">
+              {aboutData.story.map((p, i) => <p key={i}>{p}</p>)}
+            </div>
           </FadeUp>
 
           {/* Right Column: Statistics Grid */}
