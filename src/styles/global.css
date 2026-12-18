@@ -419,6 +419,7 @@ button {
 }
 
 .hero-greeting__title {
+  white-space: pre; /* each letter is its own flex item; keep the spaces */
   font-family: var(--font-script);
   font-size: 22px;
   font-weight: bold;
@@ -1640,6 +1641,16 @@ button {
   animation: cursorBlink 1s step-end infinite;
   margin-left: 2px;
   display: inline-block;
+}
+
+/* the cursor glyph lives in CSS with empty alt text, so it is never part of the heading's text */
+.typewriter-cursor::before {
+  content: '|' / '';
+}
+
+/* not yet typed: holds its space, stays in the accessibility tree */
+.hero-greeting__title .is-untyped {
+  opacity: 0;
 }
 
 @keyframes cursorBlink {

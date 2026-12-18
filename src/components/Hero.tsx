@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { Fragment, useState, useEffect } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import heroPhoto from '../assets/images/hero-photo.webp'
 import { hero } from '../data/hero'
@@ -126,11 +126,14 @@ export default function Hero() {
       >
         <div className="hero-greeting">
           <h1 className="hero-greeting__title">
-            <span className="sr-only">{hero.greeting}</span>
-            <span aria-hidden="true">
-              {typedText}
-              {showCursor && <span className="typewriter-cursor">|</span>}
-            </span>
+            {/* the greeting is in the DOM once; the typewriter only reveals letters, so readers and crawlers get it once */}
+            {[...phrase].map((ch, i) => (
+              <Fragment key={i}>
+                {i === typedText.length && showCursor && <span className="typewriter-cursor" aria-hidden="true" />}
+                <span className={i < typedText.length ? undefined : 'is-untyped'}>{ch}</span>
+              </Fragment>
+            ))}
+            {typedText.length === phrase.length && showCursor && <span className="typewriter-cursor" aria-hidden="true" />}
           </h1>
           <p className="hero-greeting__bio">{hero.bio}</p>
           <p className="hero-greeting__availability">{hero.availability}</p>
