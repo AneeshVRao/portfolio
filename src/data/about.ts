@@ -27,14 +27,14 @@ export const aboutData: AboutData = {
   headline: [
     { text: "I'm an " },
     { text: "ECE student at NIT Warangal", bold: true },
-    { text: " who builds things that are probably too ambitious for my year. I like the intersection of " },
-    { text: "AI systems and hardware", bold: true },
-    { text: ": you'll find Verilog and Go in the same repo list as TypeScript and Python. Currently exploring what LLM tooling looks like when you build it from the protocol layer up." }
+    { text: " and a co-founder of Uktam.ai. Most of what I build is " },
+    { text: "AI tooling", bold: true },
+    { text: ", from a code search engine on PyPI to a detector for payment-fraud rings. My lab courses keep me in hardware too, so Verilog and Go sit in my repo list next to TypeScript and Python." }
   ],
   stats: [
-    { value: '20+',  numericValue: 20,  label: 'Repositories Built'     },
+    { value: '20+',  numericValue: 20,  label: 'Public repositories'    },
     { value: '13',   numericValue: 13,  label: 'Certifications Earned'  },
-    { value: '4+',   numericValue: 4,   label: 'Years coding' },
+    { value: '6+',   numericValue: 6,   label: 'Years coding' }, // owner: coding since 2020
   ],
   // All three describe the API's all-time total; {n} is replaced with the number
   githubCard: {
