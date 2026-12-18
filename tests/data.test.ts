@@ -76,7 +76,7 @@ test('owner-confirmed facts', () => {
   assert.match(byId.stratos.description, /IBM AI Builders Challenge - AI Inside the Match/)
   assert.match(byId.stratos.description, /\b10 languages\b/)
   const sih = certData.awards.find(a => a.id === 'sih-2025')
-  assert.ok(sih?.skills.includes('Team co-lead and lead web app'), `sih skills ${sih?.skills}`)
+  assert.ok(sih?.skills.includes('Team co-lead; led the web app'), `sih skills ${sih?.skills}`) // content review R26, 2026-12-18
   const src = walk('src').filter(f => /\.(ts|tsx)$/.test(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n')
   assert.ok(!src.includes('TODO(Aneesh)'), 'owner TODOs resolved')
 })
@@ -84,7 +84,7 @@ test('owner-confirmed facts', () => {
 test('banned copy', () => {
   const files = [...walk('src/data'), ...walk('src/components')].filter(f => /\.(ts|tsx)$/.test(f))
   const banned = ['Sophomore', '2nd Year', '30+', '10+', 'Kubeflow', 'coordinator', '500+', 'state-of-the-art',
-    'Yes!', 'For further more', 'Click Here', 'Click here', '75K+', 'EmailJS', 'emailjs', 'alert(', 'curated selection', 'premium', 'glassmorphic', 'Sleek', 'utilizing']
+    'Yes!', 'For further more', 'Click Here', 'Click here', '75K+', 'EmailJS', 'emailjs', 'alert(', 'curated', 'premium', '1.4 lakh', '2,587', 'did not beat', 'glassmorphic', 'Sleek', 'utilizing']
   const hits = files.flatMap(f => banned.filter(b => read(f).includes(b)).map(b => `${f}: ${b}`))
   assert.deepEqual(hits, [])
 })
@@ -101,11 +101,13 @@ test('imagelab PR linked', () => {
 })
 
 test('mixxx wording', () => {
-  const p = projects.find(x => x.id === 'mixxx-tap-tempo')
-  assert.ok(p, 'mixxx-tap-tempo project exists')
-  const text = `${p.title} ${p.tagline} ${p.description}`
-  assert.ok(text.includes('proposed on the Mixxx issue tracker'))
-  assert.ok(!/contribut/i.test(text))
+  // owner, 2026-12-18 (Q17): the card is folded into the open-source bullet
+  assert.equal(projects.find(x => x.id === 'mixxx-tap-tempo'), undefined)
+  const oss = experienceData.find(e => e.id === 'freelance')!
+  const bullet = oss.highlights!.find(h => h.includes('Mixxx'))
+  assert.ok(bullet?.includes('proposed on the Mixxx issue tracker'), bullet)
+  assert.ok(!/contribut/i.test(JSON.stringify(oss)), 'Mixxx is never a contribution')
+  assert.ok(oss.links!.some(l => l.href === 'https://github.com/AneeshVRao/mixxx-tap-tempo-sim'))
 })
 
 test('availability', async () => {
@@ -192,8 +194,12 @@ test('link check covers footer, GitHub card and experience links', async () => {
 test('Uktam.ai links: Play Store, website and repo', async () => {
   const uktam = projects.find(p => p.id === 'uktam')!
   assert.equal(uktam.liveUrl, 'https://play.google.com/store/apps/details?id=ai.uktam')
-  assert.deepEqual(uktam.links, [{ label: 'Website', href: 'https://uktam-web.vercel.app' }])
-  assert.equal(uktam.repoUrl, 'https://github.com/Uktam-ai/uktam-web')
+  // owner, 2026-12-18 (Q22): the website repo is not the app's source
+  assert.deepEqual(uktam.links, [
+    { label: 'Website', href: 'https://uktam-web.vercel.app' },
+    { label: 'Website source', href: 'https://github.com/Uktam-ai/uktam-web' },
+  ])
+  assert.equal(uktam.repoUrl, undefined)
   const exp = experienceData.find(e => e.id === 'uktam-cofounder')!
   assert.deepEqual(exp.links, [
     { label: 'Play Store', href: 'https://play.google.com/store/apps/details?id=ai.uktam' },
@@ -301,8 +307,14 @@ test('projects copy: plain link labels, one source string, results label, roles,
   assert.deepEqual(roles, {
     uktam: 'Co-founder; built the website, leads Android QA, scoped the iOS port',
     shabdsetu: 'Team co-lead; led the web app',
-    'dev-saarathi': "Duo project; helped in the distributed backend (AWS Lambda, Bedrock, DynamoDB, S3) and the extension's packaging and release",
-    stratos: 'Duo project',
+    contextcraft: 'Solo',
+    riskmesh: 'Solo',
+    'dev-saarathi': 'Duo project; I worked on the AWS backend (Lambda, Bedrock, DynamoDB, S3) and packaged and released the extension',
+    nexus: 'Solo',
+    stratos: 'Duo project; I built the frontend and the ML models',
+    'bayesianimc-core': 'Team of 3 (Digital Circuit Design Lab); I wrote most of the code and the team did the testing',
+    'fpga-brain-tumor-segmentation': 'Team of 4 (Digital System Design Lab); I wrote most of the code and the team did the testing',
+    'c6748-hearing-aid': 'Team of 3 (DSP lab); I built the implementation',
   })
   const fpga = projects.find(p => p.id === 'fpga-brain-tumor-segmentation')!
   assert.match(fpga.tagline + ' ' + fpga.description, /simulated and implemented on (a|the) Nexys 4 DDR/i)
@@ -344,7 +356,8 @@ test('footer: résumé at the end, one email label, owner headline, no inline st
 })
 
 // ── project images: real captures or labelled illustrations ──
-const IMAGELESS: string[] = [] // projects intentionally shown without an image
+// owner, 2026-12-18 (Q21): the Chrono repo has no plot to show, so no image rather than an invented one
+const IMAGELESS: string[] = ['chrono'] // projects intentionally shown without an image
 
 test('every project has an image or is intentionally imageless', () => {
   assert.deepEqual(projects.filter(p => !p.image && !IMAGELESS.includes(p.id)).map(p => p.id), [])
@@ -383,4 +396,56 @@ test('every project image is a 16:9 WebP, 1024x576, at most 150 KB', () => {
     return b.toString('ascii', 8, 12) === 'WEBP' && w === 1024 && h === 576 && b.length <= 150 * 1024 ? [] : [`${p.id} ${w}x${h} ${b.length >> 10}KB`]
   })
   assert.deepEqual(bad, [])
+})
+
+// ── content review, owner answers 2026-12-18 (audits/CONTENT-REVIEW.md) ──
+test('content review: project facts match the repos', () => {
+  const byId = Object.fromEntries(projects.map(p => [p.id, p]))
+  const text = (id: string) => `${byId[id].tagline} ${byId[id].description}`
+  assert.match(text('riskmesh'), /80\.7%/)
+  assert.match(text('riskmesh'), /66\.5%/)
+  assert.equal(byId.riskmesh.status, 'in-progress')
+  assert.match(text('fpga-brain-tumor-segmentation'), /estimated 144–229x/)
+  assert.match(text('fpga-brain-tumor-segmentation'), /Dice of 0\.98/)
+  assert.match(text('dev-saarathi'), /10 Indian languages and English/)
+  assert.doesNotMatch(text('dev-saarathi'), /11 Indian/)
+  assert.match(text('contextcraft'), /95% of the time on 10 test questions, 3\.9 s P50/)
+  assert.match(text('uktam'), /Top 50 of 2,000\+/)
+  assert.match(text('uktam'), /scoped the iOS port/)
+  assert.doesNotMatch(text('uktam'), /in progress/)
+  assert.match(text('shabdsetu'), /800 phrases \(80 per language\)/)
+  assert.doesNotMatch(text('shabdsetu'), /95%/)
+  assert.deepEqual([byId.chrono.year, byId.glyph.year, byId['bayesianimc-core'].year], [2026, 2026, 2025])
+})
+
+test('content review: hearing aid card', () => {
+  const ha = projects.find(p => p.id === 'c6748-hearing-aid')
+  assert.ok(ha, 'hearing aid card exists')
+  assert.equal(ha.repoUrl, 'https://github.com/AneeshVRao/c6748-hearing-aid')
+  assert.match(ha.description, /within 2e-5/)
+  assert.equal(ha.imageKind, 'screenshot')
+})
+
+test('content review: SIH figures are the Ministry of Education ones', () => {
+  const sih = [experienceData.find(e => e.id === 'nitw')!.highlights!.join(' '), certData.awards.find(a => a.id === 'sih-2025')!.skills!.join(' ')]
+  for (const t of sih) assert.match(t, /68,766 teams/, t)
+  assert.match(sih[0], /1,360 Grand Finale teams from 72,165 ideas submitted by 68,766 teams/)
+  assert.match(sih[0], /Our team of six built ShabdSetu/)
+})
+
+test('content review: hero, about, experience and meta copy', async () => {
+  const { hero } = await import('../src/data/hero.ts')
+  assert.equal(hero.bio, 'Uktam.ai co-founder. I build AI tools, full-stack apps and FPGA hardware.')
+  assert.deepEqual(hero.roles, ['AI & Full-Stack Developer', '3rd-year ECE @ NIT Warangal', 'Co-founder, Uktam.ai'])
+  assert.equal(hero.location, 'Warangal, India')
+  assert.deepEqual(aboutData.stats.map(s => s.value), ['20+', '13', '6+'])
+  assert.equal(aboutData.stats[0].label, 'Public repositories')
+  const oss = experienceData.find(e => e.id === 'freelance')!
+  assert.equal(oss.title, 'Independent Projects & Open Source')
+  const uktam = experienceData.find(e => e.id === 'uktam-cofounder')!.highlights!
+  assert.ok(uktam.some(h => h.includes('Top 50 of 2,000+')), uktam.join(' | '))
+  const html = read('index.html')
+  assert.ok(html.includes('content="ECE student at NIT Warangal and co-founder of Uktam.ai. I build AI tools, full-stack apps and FPGA hardware. Open to internships, Jan–Jul 2027."'))
+  assert.ok(html.includes('"jobTitle": "Co-founder"'))
+  assert.ok(!html.includes('AI Systems Builder'))
 })

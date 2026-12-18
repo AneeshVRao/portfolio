@@ -1,6 +1,7 @@
 {
   "card": "chrono",
-  "imageKind": "illustration",
-  "generatedBy": "owner (generated image, supplied 2026-12-12; model and prompt not recorded here)",
-  "output": "src/assets/images/projects/chrono.webp (1024x576, padded, not cropped)"
+  "image": "none",
+  "decision": "2026-12-18: the owner-supplied generated image (src/assets/images/projects/chrono.webp, 2026-12-12) was removed. Its visible text showed numbers the repo does not publish (Sharpe 1.82, CAGR 18.4%, max drawdown -11.6%, '65 engineered features' where the README says 85) and app controls (Sign In, Launch App, Explore Live Backtest) for a product that is not hosted.",
+  "replacementRequested": "the real feature-importance plot from the repo",
+  "whyNoReplacement": "AneeshVRao/Chrono has no image files on its only branch (main); the README publishes the feature importances as a table only. The card is listed in IMAGELESS in tests/data.test.ts until the owner supplies a plot the pipeline itself produced."
 }

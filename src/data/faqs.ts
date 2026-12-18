@@ -8,7 +8,7 @@ export const faqs: FAQItem[] = [
   {
     id: 'faq-1',
     q: "What do you work on, and with what stack?",
-    a: "Where AI systems, backend software and hardware meet. On the web I use Vite, React and TypeScript on the frontend, and Go or Python/FastAPI on the backend. For hardware I write synthesizable Verilog and check it with simulation testbenches; the FPGA segmentation project was simulated and implemented on the Nexys 4 DDR board."
+    a: "Mostly AI tooling and backends, plus digital hardware from my ECE labs. On the web I use Vite, React and TypeScript on the frontend, and Go or Python/FastAPI on the backend. For hardware I write synthesizable Verilog and check it with simulation testbenches; the FPGA segmentation project was simulated and implemented on the Nexys 4 DDR board."
   },
   {
     id: 'faq-2',
@@ -18,7 +18,7 @@ export const faqs: FAQItem[] = [
   {
     id: 'faq-3',
     q: "How do you manage development projects alongside college?",
-    a: "Fixed coding blocks after classes and on weekends, and CI (lint, type checks, tests) so mistakes surface before I do."
+    a: "I code in fixed blocks after classes and on weekends, and I rely on CI (lint, type checks, tests) to catch mistakes early."
   }
 ]
 

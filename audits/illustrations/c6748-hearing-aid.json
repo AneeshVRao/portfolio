@@ -1,0 +1,7 @@
+{
+  "card": "c6748-hearing-aid",
+  "imageKind": "screenshot",
+  "source": "https://github.com/AneeshVRao/c6748-hearing-aid/blob/main/results/phase4/p4_board_vs_python.png (850x424, made by python/p4_board_figs.py from committed board readouts)",
+  "output": "src/assets/images/projects/c6748-hearing-aid.webp (scaled to 1024 wide, padded white top and bottom to 1024x576, not cropped)",
+  "date": "2026-12-18"
+}

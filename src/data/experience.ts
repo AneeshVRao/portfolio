@@ -34,7 +34,8 @@ export const experienceData: TimelineItem[] = [
     highlights: [
       'Co-founded an Indic AI startup shipping offline, on-device speech translation built on Sarvam and AI4Bharat models',
       'Lead QA for the Android app: pre-merge code review and 20+ filed issues (bugs, performance, accessibility, security)',
-      'Built the company website; scoped the iOS port'
+      'Built the company website; scoped the iOS port',
+      'Uktam made the Top 50 of 2,000+ entries at the Y Combinator × Symphony Voice AI Buildathon (Nov 2026)'
     ],
     icon: 'rocket',
     links: [
@@ -50,7 +51,7 @@ export const experienceData: TimelineItem[] = [
     subtitle: 'B.Tech, Electronics & Communication Engineering (3rd Year)',
     description: 'Relevant coursework: Data Structures, Digital System Design, Digital Circuit Design, Signals and Systems, Probability and Stochastic Processes, Digital Signal Processing, Microcontrollers, Data Networks.',
     highlights: [
-      'Smart India Hackathon 2025 National Finalist: selected among 1,360 Grand Finale teams from 1.4 lakh+ nationwide (2,587 institutions); ranked Top 5 within our problem statement. Built ShabdSetu'
+      'Smart India Hackathon 2025 National Finalist: one of 1,360 Grand Finale teams from 72,165 ideas submitted by 68,766 teams; ranked Top 5 within our problem statement. Our team of six built ShabdSetu; I was co-lead and led the web app'
     ],
     tags: ['C++', 'Digital Design', 'Data Structures & Algorithms', 'Embedded Systems'],
     icon: 'graduation-cap'
@@ -59,15 +60,19 @@ export const experienceData: TimelineItem[] = [
     id: 'freelance',
     type: 'work',
     period: '2024 — Present',
-    title: 'Freelance & Open Source',
-    subtitle: 'Independent Developer',
-    description: 'Building custom web utilities, database scrapers, and contributing to open-source software packages.',
+    title: 'Independent Projects & Open Source',
+    subtitle: 'Self-directed',
+    description: 'Tools I built on my own, and my first merged open-source pull request.',
     highlights: [
       'Built ProdScrape: a Python scraper that finds manufacturers and suppliers on Indian trade and export portals',
       'Built a Zoom-like video conferencing web app with real-time WebRTC peer connections and room management',
       'Open source: merged a Laplacian edge-detection operator with unit tests into ImageLab (c2siorg/imagelab#256)',
+      'Posted a tap-tempo accuracy study (simulation plus my own recorded taps) on Mixxx issue #10010, proposed on the Mixxx issue tracker; no pull request yet',
     ],
-    links: [{ label: 'ImageLab PR #256', href: 'https://github.com/c2siorg/imagelab/pull/256' }],
+    links: [
+      { label: 'ImageLab PR #256', href: 'https://github.com/c2siorg/imagelab/pull/256' },
+      { label: 'Mixxx tap-tempo study', href: 'https://github.com/AneeshVRao/mixxx-tap-tempo-sim' },
+    ],
     tags: ['React', 'Node.js', 'TypeScript', 'Web Scraping', 'CI/CD'],
     icon: 'briefcase'
   },

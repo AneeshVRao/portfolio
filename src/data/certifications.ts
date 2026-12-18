@@ -26,7 +26,7 @@ export const awards: Certification[] = [
     title: 'Smart India Hackathon 2025 (National Finalist)',
     issuer: 'Smart India Hackathon',
     date: 'Dec 2025',
-    skills: ['1,360 finalists of 1.4 lakh+ teams', 'Top 5 in problem statement', 'Team co-lead and lead web app'],
+    skills: ['1,360 finalists from 68,766 teams', 'Top 5 in problem statement', 'Team co-lead; led the web app'],
     image: 'sih-hackathon.webp'
   },
   {
