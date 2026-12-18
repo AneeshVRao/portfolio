@@ -78,7 +78,7 @@ export default function Hero() {
         src={heroPhoto}
         alt="Aneesh Venkatesha Rao"
         initial={isMobile ? { opacity: 0, scale: 1.1, x: '-50%' } : { opacity: 0, scale: 1.35, x: '-50%' }}
-        animate={isMobile ? { opacity: 0.3, scale: 1.15, x: '-50%' } : { opacity: 0.9, scale: 1.2, x: '-50%' }}
+        animate={isMobile ? { opacity: 0.75, scale: 1.15, x: '-50%' } : { opacity: 0.9, scale: 1.2, x: '-50%' }}
         transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
         fetchPriority="high"
         loading="eager"
