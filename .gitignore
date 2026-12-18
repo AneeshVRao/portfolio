@@ -28,6 +28,8 @@ coverage/
 playwright-report/
 test-results/
 screenshots/
+# committed audit evidence
+!audits/screenshots/
 
 # ── Logs ─────────────────────────────────────────────────────
 logs/
@@ -103,6 +105,7 @@ docs/screenshots/
 .hallmark/
 .impeccable/
 .superpowers/
+.codex/
 
 # public/ images are deploy assets: re-include them after the global *.png/*.jpg rules
 !public/**/*.png
