@@ -257,6 +257,11 @@ Developed a VS Code extension with two AI interaction modes, typed queries and l
 Worked on the serverless AWS backend (API Gateway, Lambda, Bedrock Nova Pro) in a duo, with a browser-mic fallback for sandboxed environments like Codespaces; held voice-to-response latency to 3-6s while cutting Lambda invocations 45% and compute cost 35%. Packaged and released the extension.
 ```
 
+**Projects → ShabdSetu, bullet 1** (drops "95%+" and "curated" per Q16; says it was a team)
+```
+Co-led a six-person team building a language-learning platform for 10 Indian languages with a 3-tier translation fallback (local IndicTrans2, Hugging Face API, Google Translate), covering 800 phrases (80 per language) with auto-romanization and pronunciation scoring; I led the web app.
+```
+
 **Awards & Honors → Smart India Hackathon 2025, description**
 ```
 Selected among 1,360 Grand Finale teams from 72,165 ideas submitted by 68,766 teams; ranked Top 5 within our problem statement.
@@ -268,4 +273,4 @@ Y Combinator × Symphony Voice AI Buildathon -- Top 50                          
 Uktam.ai placed in the Top 50 of 2,000+ voice AI submissions.
 ```
 
-After you replace `public/resume.pdf`, `npm test` checks it matches `D:\Portfolio\Resume\Aneesh_Rao_NITW_ECE.pdf` byte for byte.
+Replace `public/resume.pdf` before merging `content/review`: pushing to `main` deploys, and the current résumé still has the old SIH, Dev-Saarathi, ContextCraft and ShabdSetu figures. After you replace it, `npm test` checks it matches `D:\Portfolio\Resume\Aneesh_Rao_NITW_ECE.pdf` byte for byte.

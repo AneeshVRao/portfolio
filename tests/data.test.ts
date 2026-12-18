@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
-import { projects } from '../src/data/projects.ts'
+import { projects, STATUS_LABELS } from '../src/data/projects.ts'
 import { experienceData } from '../src/data/experience.ts'
 import * as certData from '../src/data/certifications.ts'
 import { skills } from '../src/data/skills.ts'
@@ -448,4 +448,8 @@ test('content review: hero, about, experience and meta copy', async () => {
   assert.ok(html.includes('content="ECE student at NIT Warangal and co-founder of Uktam.ai. I build AI tools, full-stack apps and FPGA hardware. Open to internships, Jan–Jul 2027."'))
   assert.ok(html.includes('"jobTitle": "Co-founder"'))
   assert.ok(!html.includes('AI Systems Builder'))
+})
+
+test('status pills: accent text on a tint uses --accent-text (WCAG AA, CLAUDE.md rule 2)', () => {
+  for (const [status, style] of Object.entries(STATUS_LABELS)) assert.notEqual(style.color, 'var(--accent)', status)
 })
