@@ -172,7 +172,7 @@ export const projects: Project[] = [
     year: 2026,
     repoUrl: 'https://github.com/ashb155/fifa-ibm',
     featured: false,
-    role: 'Duo project; I built the frontend and the ML models',
+    role: 'Duo project; I built the frontend and the AI pipeline: RAG over ChromaDB with IBM Granite on watsonx.ai, orchestrated in Langflow',
   },
 
   {
@@ -207,7 +207,9 @@ export const projects: Project[] = [
   },
   {
     id: 'chrono',
-    // no image: the repo has no plot, and the earlier generated image showed numbers the repo doesn't (audits/illustrations/chrono.json)
+    image: 'projects/chrono.webp', // drawn from the README's feature-importance table (audits/illustrations/chrono.json)
+    imageKind: 'screenshot',
+    imageAlt: "Bar chart of Chrono's feature importances, from its README",
     title: 'Chrono',
     tagline: 'An ML trading research pipeline with walk-forward backtests on 10 US stocks.',
     description: 'A Python pipeline for testing trading strategies on 10 US stocks with 85 engineered features. Walk-forward validation retrains at every step and fits the scaler per fold, so no future data reaches training. A soft-voting ensemble of logistic regression, random forest and XGBoost produces signals, and volatility targeting sizes positions to 15% annual volatility.',
@@ -278,7 +280,7 @@ export const projects: Project[] = [
     id: 'c6748-hearing-aid',
     image: 'projects/c6748-hearing-aid.webp', // the repo's own plot (results/phase4/p4_board_vs_python.png), padded to 16:9
     imageKind: 'screenshot',
-    imageAlt: "Plot from the repo's board test: the gap between the DSP board's output and the Python reference over 2 seconds of tones and noise, below 1e-5 throughout in both modes",
+    imageAlt: "Plot from the repo's board test: the gap between the DSP board's output and the Python reference over 2 seconds of tones and noise, within 2e-5 in both modes",
     title: 'Real-Time Hearing Aid',
     tagline: 'A hearing aid running in real time on a TI C6748 DSP board.',
     description: 'A DSP lab project by a team of three on the TI LCDK C6748. At 48 kHz it runs either a 5-band multirate filter bank or FFT-256 overlap-add, with gains from the half-gain rule capped at 30 dB. On the board its output matches the Python reference to within 2e-5, at 10.5% and 4.2% CPU load at 300 MHz for the two modes.',

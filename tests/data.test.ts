@@ -105,7 +105,7 @@ test('mixxx wording', () => {
   assert.equal(projects.find(x => x.id === 'mixxx-tap-tempo'), undefined)
   const oss = experienceData.find(e => e.id === 'freelance')!
   const bullet = oss.highlights!.find(h => h.includes('Mixxx'))
-  assert.ok(bullet?.includes('proposed on the Mixxx issue tracker'), bullet)
+  assert.equal(bullet, 'Posted a tap-tempo accuracy study on Mixxx issue #10010 (no pull request yet)')
   assert.ok(!/contribut/i.test(JSON.stringify(oss)), 'Mixxx is never a contribution')
   assert.ok(oss.links!.some(l => l.href === 'https://github.com/AneeshVRao/mixxx-tap-tempo-sim'))
 })
@@ -311,7 +311,7 @@ test('projects copy: plain link labels, one source string, results label, roles,
     riskmesh: 'Solo',
     'dev-saarathi': 'Duo project; I worked on the AWS backend (Lambda, Bedrock, DynamoDB, S3) and packaged and released the extension',
     nexus: 'Solo',
-    stratos: 'Duo project; I built the frontend and the ML models',
+    stratos: 'Duo project; I built the frontend and the AI pipeline: RAG over ChromaDB with IBM Granite on watsonx.ai, orchestrated in Langflow',
     'bayesianimc-core': 'Team of 3 (Digital Circuit Design Lab); I wrote most of the code and the team did the testing',
     'fpga-brain-tumor-segmentation': 'Team of 4 (Digital System Design Lab); I wrote most of the code and the team did the testing',
     'c6748-hearing-aid': 'Team of 3 (DSP lab); I built the implementation',
@@ -356,8 +356,7 @@ test('footer: résumé at the end, one email label, owner headline, no inline st
 })
 
 // ── project images: real captures or labelled illustrations ──
-// owner, 2026-12-18 (Q21): the Chrono repo has no plot to show, so no image rather than an invented one
-const IMAGELESS: string[] = ['chrono'] // projects intentionally shown without an image
+const IMAGELESS: string[] = [] // projects intentionally shown without an image
 
 test('every project has an image or is intentionally imageless', () => {
   assert.deepEqual(projects.filter(p => !p.image && !IMAGELESS.includes(p.id)).map(p => p.id), [])
@@ -423,6 +422,8 @@ test('content review: hearing aid card', () => {
   assert.ok(ha, 'hearing aid card exists')
   assert.equal(ha.repoUrl, 'https://github.com/AneeshVRao/c6748-hearing-aid')
   assert.match(ha.description, /within 2e-5/)
+  assert.match(ha.imageAlt!, /within 2e-5/)
+  assert.doesNotMatch(ha.imageAlt!, /1e-5/)
   assert.equal(ha.imageKind, 'screenshot')
 })
 
@@ -452,4 +453,22 @@ test('content review: hero, about, experience and meta copy', async () => {
 
 test('status pills: accent text on a tint uses --accent-text (WCAG AA, CLAUDE.md rule 2)', () => {
   for (const [status, style] of Object.entries(STATUS_LABELS)) assert.notEqual(style.color, 'var(--accent)', status)
+})
+
+test('content review fixes: Chrono chart, Stratos and off-site wording', () => {
+  // owner, 2026-12-18: Chrono's image is a bar chart of the README's own feature-importance table
+  const chrono = projects.find(p => p.id === 'chrono')!
+  assert.equal(chrono.image, 'projects/chrono.webp')
+  assert.equal(chrono.imageKind, 'screenshot')
+  assert.equal(chrono.imageAlt, "Bar chart of Chrono's feature importances, from its README")
+  const src = JSON.parse(read('audits/illustrations/chrono.json'))
+  assert.equal(src.values.length, 10)
+  assert.deepEqual(src.values[0], { feature: 'realized_vol_5d', importance: 0.0525 })
+  // "ML models" is gone from the site and the off-site text
+  assert.ok(!/ML models/i.test(JSON.stringify(projects)), 'no "ML models" on the site')
+  const offsite = read('audits/OFFSITE-EDITS.md')
+  assert.doesNotMatch(offsite, /ML models/i)
+  assert.match(offsite, /I built the frontend and the AI pipeline: RAG over ChromaDB with IBM Granite on watsonx\.ai, orchestrated in Langflow/)
+  assert.doesNotMatch(offsite, /live demo/i)
+  assert.match(offsite, /our pipeline held voice-to-response latency to 3–6 s/)
 })

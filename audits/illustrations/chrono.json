@@ -1,7 +1,51 @@
 {
   "card": "chrono",
-  "image": "none",
-  "decision": "2026-12-18: the owner-supplied generated image (src/assets/images/projects/chrono.webp, 2026-12-12) was removed. Its visible text showed numbers the repo does not publish (Sharpe 1.82, CAGR 18.4%, max drawdown -11.6%, '65 engineered features' where the README says 85) and app controls (Sign In, Launch App, Explore Live Backtest) for a product that is not hosted.",
-  "replacementRequested": "the real feature-importance plot from the repo",
-  "whyNoReplacement": "AneeshVRao/Chrono has no image files on its only branch (main); the README publishes the feature importances as a table only. The card is listed in IMAGELESS in tests/data.test.ts until the owner supplies a plot the pipeline itself produced."
+  "image": "src/assets/images/projects/chrono.webp",
+  "kind": "screenshot",
+  "alt": "Bar chart of Chrono's feature importances, from its README",
+  "source": "AneeshVRao/Chrono README.md, table 'Top Predictive Features' (commit c908697 on main)",
+  "method": "2026-12-18: drawn with matplotlib 3.11 from exactly the ten README values below; 1024x576 WebP; night background #0d0d0d, bars #e06820, text #f5f0eb; title 'Feature importance (from the README table)'.",
+  "values": [
+    {
+      "feature": "realized_vol_5d",
+      "importance": 0.0525
+    },
+    {
+      "feature": "log_ret_1d_lag_3",
+      "importance": 0.0477
+    },
+    {
+      "feature": "portfolio_avg_return",
+      "importance": 0.0456
+    },
+    {
+      "feature": "rolling_ret_10d",
+      "importance": 0.0451
+    },
+    {
+      "feature": "close_to_sma_10",
+      "importance": 0.0373
+    },
+    {
+      "feature": "bb_bandwidth",
+      "importance": 0.0361
+    },
+    {
+      "feature": "atr_pct",
+      "importance": 0.0328
+    },
+    {
+      "feature": "corr_with_portfolio_20d",
+      "importance": 0.0318
+    },
+    {
+      "feature": "volume_change_pct",
+      "importance": 0.0315
+    },
+    {
+      "feature": "close_to_sma_20",
+      "importance": 0.0314
+    }
+  ],
+  "history": "The owner-supplied generated image (2026-12-12) was removed earlier on 2026-12-18: its visible text showed numbers the repo does not publish (Sharpe 1.82, CAGR 18.4%, max drawdown -11.6%, '65 engineered features' where the README says 85) and app controls for a product that is not hosted."
 }

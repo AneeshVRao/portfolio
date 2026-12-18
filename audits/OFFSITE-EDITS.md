@@ -59,7 +59,7 @@ Duo project; I worked on the AWS backend (Lambda, Bedrock, DynamoDB, S3) and pac
 
 **Stratos** · Jun 2026 · Link: https://github.com/ashb155/fifa-ibm
 ```
-Duo project; I built the frontend and the ML models. A two-person entry for the IBM AI Builders Challenge - AI Inside the Match. Click a card, goal or formation change on the D3 match timeline and a chat explains it at beginner, casual or tactical depth, in any of 10 languages. IBM Granite on watsonx.ai answers from the Laws of the Game and team profiles, which Docling parses into ChromaDB; Langflow and an MCP gateway connect the pieces.
+Duo project; I built the frontend and the AI pipeline: RAG over ChromaDB with IBM Granite on watsonx.ai, orchestrated in Langflow. A two-person entry for the IBM AI Builders Challenge - AI Inside the Match. Click a card, goal or formation change on the D3 match timeline and a chat explains it at beginner, casual or tactical depth, in any of 10 languages. IBM Granite on watsonx.ai answers from the Laws of the Game and team profiles, which Docling parses into ChromaDB; Langflow and an MCP gateway connect the pieces.
 ```
 
 **ShabdSetu** · 2025 (set the months yourself) · Associated with: National Institute of Technology Warangal · Link: https://shabdsetu.vercel.app
@@ -115,7 +115,7 @@ Team BisiGitBaath, NIT Warangal. Our project ShabdSetu, a multilingual AI learni
 ### L11 Featured (add two links)
 
 - https://pypi.org/project/contextcraft-py/ · Title: `ContextCraft on PyPI` · Description: `AST-aware code search I built alone. Finds the right source file 95% of the time on 10 test questions.`
-- https://github.com/AneeshVRao/RiskMesh · Title: `RiskMesh` · Description: `Benchmark and live demo for finding coordinated payment-fraud rings in a transaction graph.`
+- https://github.com/AneeshVRao/RiskMesh · Title: `RiskMesh` · Description: `Benchmark and local demo for finding coordinated payment-fraud rings in a transaction graph.`
 
 ### L12 Location
 
@@ -175,7 +175,7 @@ A real-time hearing aid on a TI C6748 DSP board, built by a team of three; I bui
 | Repo | Description | Topics | Homepage |
 |---|---|---|---|
 | ContextCraft | `AST-aware code search: tree-sitter chunks, hybrid RRF over pgvector and Postgres full-text, Cohere rerank. On PyPI as contextcraft-py.` | rag, code-search, pgvector, tree-sitter, fastapi, python | https://pypi.org/project/contextcraft-py/ |
-| RiskMesh | `Benchmark and live demo for finding coordinated payment-fraud rings in a transaction graph. Razorpay AI Buildathon entry.` | fraud-detection, graph-ml, benchmark, fastapi, react | |
+| RiskMesh | `Benchmark and local demo for finding coordinated payment-fraud rings in a transaction graph. Razorpay AI Buildathon entry.` | fraud-detection, graph-ml, benchmark, fastapi, react | |
 | Chrono | `ML trading research pipeline: walk-forward backtests on 10 US stocks, soft-voting ensemble, volatility targeting.` | quantitative-finance, backtesting, xgboost, scikit-learn | |
 | Glyph | `Terminal-style, local-first notes app in the browser (React, TypeScript, Dexie/IndexedDB).` | notes, local-first, react, typescript | |
 | BayesianIMC-Core | `Bayesian in-memory computing core in Verilog: SRAM weights, LFSR sampling, Kogge-Stone popcount. Team of three.` | verilog, rtl, in-memory-computing, vivado | |
@@ -254,7 +254,7 @@ Developed a VS Code extension with two AI interaction modes, typed queries and l
 
 **Projects → Dev-Saarathi, bullet 2** (role per your Q7 answer; the "Architected" claim is gone)
 ```
-Worked on the serverless AWS backend (API Gateway, Lambda, Bedrock Nova Pro) in a duo, with a browser-mic fallback for sandboxed environments like Codespaces; held voice-to-response latency to 3-6s while cutting Lambda invocations 45% and compute cost 35%. Packaged and released the extension.
+Worked on the serverless AWS backend (API Gateway, Lambda, Bedrock Nova Pro) in a duo, with a browser-mic fallback for sandboxed environments like Codespaces; our pipeline held voice-to-response latency to 3–6 s while cutting Lambda invocations 45% and compute cost 35%. Packaged and released the extension.
 ```
 
 **Projects → ShabdSetu, bullet 1** (drops "95%+" and "curated" per Q16; says it was a team)
